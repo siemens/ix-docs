@@ -47,7 +47,7 @@ Directives use the [generic directives syntax](https://talk.commonmark.org/t/gen
 | `:::callout{type=warning heading="Heads up"}` | [Message bar](../messagebar) (container only)      | `type`, `heading`           |
 
 - **Actions:** When a button with an `action` attribute is clicked, `ix-markdown` emits `actionClick` with `{ name, attributes }`. `name` is the value of `action`, `attributes` contains `variant`, `icon` and `action`.
-- **Callout types:** `info` (also `note`), `success` (also `tip`), `warning` (also `caution`), `danger` (shown as alarm) and `critical`. Unknown types fall back to `info`.
+- **Callout types:** `info` (also `note`), `success` (also `tip`), `warning` (also `caution`), `danger` and `critical`. Unknown types fall back to `info`.
 - **Icons:** Icons used in Directives must be [registered](../../icons/developing-with-icons.md#reference-icons-by-name) by the application. Icons without `label` are hidden from assistive technologies.
 - **Unknown Directives:** Directives without a mapping show their content. Directives without label or content keep their source text, so prose like `Ask me:later` is not affected.
 
