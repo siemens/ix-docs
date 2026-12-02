@@ -16,7 +16,7 @@ Workflows guide users through ordered tasks where each step builds on the previo
 
 ## Options
 
-- **Vertical:** We recommend to aim for a horizontal orientation and choose vertical orientation for the following cases only:
+- **Vertical:** We recommend a horizontal orientation and choose vertical for the following cases only:
   - Long flows with more than 5 steps
   - Long step labels that lose clarity when truncated
   - Dense forms, to save vertical space which lets users scan the full content more easily
@@ -28,13 +28,13 @@ Workflows guide users through ordered tasks where each step builds on the previo
   - **Warning:** Requires attention that should be resolved
   - **Error:** Requires attention that must be resolved
 - **Selected:** Mark the current step in the workflow.
-- **Clickable:** We typically use clickable workflows. Use non-clickable to only inform about a process, or as alternative to disabled when users should be able to interpret step name or status.
+- **Clickable:** We typically use clickable workflows. Use non-clickable to only inform about a process, or as an alternative to disabled when users should be able to interpret step name or status.
 - **Disabled:** Disable steps to prevent interaction until earlier steps are complete. To enable users to interpret step name or status, use the non-clickable option instead.
 - **Custom icon:** Use custom icons only when it improves recognition of a step’s meaning or state
 - **Step name:** Use concise and descriptive labels for each step to help users understand the flow at a glance
 
 :::note
-When steps show warning or error state, or are temporraily disabled due to inmet prerequisites, pair them with a clear [message](../messagebar) explaining the issue and how to fix it.
+When steps show warning or error state, or are temporarily disabled due to unmet prerequisites, pair them with a clear [message](../messagebar) explaining the issue and how to fix it.
 :::
 
 ## Behavior in context
@@ -64,7 +64,7 @@ Workflow steps have five states: Default, hover, active, focused and disabled.
   <ul aria-label="Practices to avoid">
     <li>Don't use success on every completed step to make error and warning states better noticable</li>
     <li>Don’t use workflow steps for global page navigation, use [breadcrumbs](../breadcrumb) instead</li>
-    <li>Don’t use vague labels like “Step 1”</li>
+    <li>Don’t use vague labels like "Step 1"</li>
     <li>Don’t enable step jumping when later steps depend on unfinished required data</li>
     <li>Don’t rely on status color alone and pair state changes with clear text or messages</li>
     <li>Don't use workflows for system-driven, measurable processes that do not require user input, use [progress indicators](../progress-indicator/) instead</li>
