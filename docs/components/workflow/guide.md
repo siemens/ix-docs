@@ -30,8 +30,8 @@ Workflows guide users through ordered tasks where each step builds on the previo
 - **Selected:** Mark the current step in the workflow.
 - **Clickable:** We typically use clickable workflows. Use non-clickable to only inform about a process, or as an alternative to disabled when users should be able to interpret step name or status.
 - **Disabled:** Disable steps to prevent interaction until earlier steps are complete. To enable users to interpret step name or status, use the non-clickable option instead.
-- **Custom icon:** Use custom icons only when it improves recognition of a step’s meaning or state
-- **Step name:** Use concise and descriptive labels for each step to help users understand the flow at a glance
+- **Custom icon:** Use custom icons only when it improves recognition of a step’s meaning or state.
+- **Step name:** Use concise and descriptive labels for each step to help users understand the flow at a glance.
 
 :::note
 When steps show warning or error state, or are temporarily disabled due to unmet prerequisites, pair them with a clear [message](../messagebar) explaining the issue and how to fix it.
@@ -40,7 +40,7 @@ When steps show warning or error state, or are temporarily disabled due to unmet
 ## Behavior in context
 
 - **Interaction:** Workflow steps are triggered anywhere within the steps container. When focused, they can be triggered by pressing `Space` or `Enter`. Changing the selected step usually updates through buttons or other navigation controls in the content.
-- **Overflow:** Longer step names are truncated. Horizontal steps resize from 2 to 12.5rem width relative to their workflow container. Vertical steps resize from 2 to 12rem height relative to their workflow container.
+- **Overflow:** Longer step names are truncated. Horizontal steps resize within a minimum and maximum width relative to their workflow container. Vertical steps resize within a minimum and maximum height relative to their workflow container.
 
 ## States
 
@@ -57,7 +57,7 @@ Workflow steps have five states: Default, hover, active, focused and disabled.
     <li>Do provide a summary of all data input to review and confirm before final submission (see [WCAG G98](https://www.w3.org/WAI/WCAG22/Techniques/general/G98))</li>
     <li>Do keep step labels short and specific so users can scan the flow quickly</li>
     <li>Do use warning and error states to highlight steps that need attention before completion</li>
-    <li>Do communicate required ressources/information before the user begins (see [WCAG 3.0](https://www.w3.org/WAI/WCAG3/informative/process-and-task-completion/complete-tasks/information-requirements-available-at-start/))</li>
+    <li>Do communicate required resources/information before the user begins (see [WCAG 3.0](https://www.w3.org/WAI/WCAG3/informative/process-and-task-completion/complete-tasks/information-requirements-available-at-start/))</li>
   </ul>
 </div>
 <div className="donts">
