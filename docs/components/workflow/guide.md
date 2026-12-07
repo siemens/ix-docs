@@ -63,10 +63,9 @@ Workflow steps have five states: Default, hover, active, focused and disabled.
 <div className="donts">
   <ul aria-label="Practices to avoid">
     <li>Don't use success on every completed step to make error and warning states better noticeable</li>
-    <li>Don't use workflow steps for global page navigation, use [breadcrumbs](../breadcrumb) instead</li>
     <li>Don't use vague labels like "Step 1"</li>
     <li>Don't enable step jumping when later steps depend on unfinished required data</li>
-    <li>Don't rely on status color alone and pair state changes with clear text or messages</li>
+    <li>Don't rely on status color alone,  pair state changes with clear text or messages</li>
     <li>Don't use workflows for system-driven, measurable processes that do not require user input, use [progress indicators](../progress-indicator/) instead</li>
   </ul>
 </div>
