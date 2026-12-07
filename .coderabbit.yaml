@@ -42,6 +42,9 @@ reviews:
 
         Formatting:
         - Use sentence case for all headings and body text.
+        - Exception: In component guides, keep the heading "Dos and Don'ts" exactly as written. Do not flag it for title case; this exception applies only to that heading.
+        - Measurements: Put a space between each numeric value and its unit. (e.g., `200 kg`, `45 px`, `23 °C`). Do not omit the space (`200kg`, `45px`, `23°C`).
+        - Do not mix Markdown syntax into HTML or JSX elements. Do not add `markdown="true"` to elements or use Markdown formatting or escapes (e.g., `**Heading:**` or `\:`) in their contents; use HTML or JSX equivalents such as `<b>Description:</b>` instead.
         - Avoid the Oxford comma before "and"/"or" unless the sentence would be ambiguous without it; if ambiguous, simplify the sentence instead.
         - Apostrophe: Use ' (U+0027), not ’ (U+2019).
         - Ellipses: use … (U+2026), not three full stops.
@@ -51,6 +54,17 @@ reviews:
         General quality:
         - Flag any content that contradicts the style guide rules above.
         - Avoid redundancy; less is more.
+
+        Alternative text:
+        - Check text alternatives against https://ix.siemens.io/docs/guidelines/language/basics/accessibility-in-ux-writing#text-alternatives-alt-text. Flag missing, vague or misleading alternatives for meaningful non-text content.
+        - Use clear, descriptive text that conveys the same information as the content and makes sense out of context. Describe images and screenshots by their relevant content and context; icons by their action or purpose; charts by key data or trends; infographics by their main message; linked logos by their destination or action; diagrams by key relationships or flows; maps by location and what they show; and video thumbnails by their theme.
+        - Use empty alt text (`alt=""`) for decorative images. When the content cannot be inspected, ask for verification rather than inventing a description.
+
+        Links:
+        - Prefer relative paths for links to other documentation files whenever possible. Calculate the path from the current file, e.g., use `../../guidelines/language/messaging/error-messages.mdx` instead of `/docs/guidelines/language/messaging/error-messages`.
+        - When linking to iX component documentation, append " (component)" to the link text, e.g., `[Date picker (component)](link)`.
+        - Check that links to external pages, e.g., WCAG, have an external-link icon. Flag missing icons and use the existing pattern: `<IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>` after the link, with the necessary imports.
+
 
     - path: "docs/components/**"
       instructions: |
