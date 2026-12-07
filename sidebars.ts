@@ -348,6 +348,10 @@ const sidebars: SidebarsConfig = {
           label: 'Workflow',
           items: [
             {
+              id: 'components/workflow/guide',
+              label: 'Usage',
+            },
+            {
               id: 'components/workflow/code',
               label: 'Code',
             },

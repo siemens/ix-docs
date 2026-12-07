@@ -24,7 +24,7 @@ Chat attachments display files that users have uploaded to a chat prompt. They a
 
 - **Chat input context:** If attachments exceed the chat input's width, they overflow into a scrollable horizontal list.
 - **User message context:** If attachments exceed the user message container's width, a more button is visible.
-- **Text overflow:** If an attachment exceeds `20rem`, the file name is truncated at the end while preserving the file extension. A tooltip is shown on hover to display the full file name.
+- **Text overflow:** If an attachment exceeds `--si-sys-sizing-size-170`, the file name is truncated at the end while preserving the file extension. A tooltip is shown on hover to display the full file name.
 
 ## States
 
