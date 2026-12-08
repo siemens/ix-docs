@@ -61,8 +61,8 @@ reviews:
         - Use empty alt text (`alt=""`) for decorative images. When the content cannot be inspected, ask for verification rather than inventing a description.
 
         Links:
-        - Prefer relative paths for links to other documentation files whenever possible. Calculate the path from the current file, e.g., use `../../guidelines/language/messaging/error-messages.mdx` instead of `/docs/guidelines/language/messaging/error-messages`.
-        - When linking to iX component documentation, append " (component)" to the link text, e.g., `[Date picker (component)](link)`.
+        - Use relative paths for links to other sections within guidelines. Calculate the path from the current file, e.g., use `../../guidelines/language/messaging/error-messages.mdx` instead of `/docs/guidelines/language/messaging/error-messages`.
+        - When linking to iX component documentation, append "(component)" to the link text, e.g., `[Date picker (component)](link)`.
         - Check that links to external pages, e.g., WCAG, have an external-link icon. Flag missing icons and use the existing pattern: `<IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>` after the link, with the necessary imports.
 
     - path: "docs/components/**"
