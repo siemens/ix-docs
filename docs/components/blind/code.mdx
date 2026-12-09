@@ -54,7 +54,7 @@ The blind header is a button and needs an accessible name. Set one of these:
 
 An empty or whitespace-only `label` or `aria-label` is ignored. A blind without a `label`, `custom-header` content or `aria-label` has an unnamed header button. This configuration isn’t supported, and no warning is shown at runtime.
 
-When `label` or `aria-label` names the blind, the content section gets the same name and is exposed as a region. A blind named only by `custom-header` content has an unnamed content section.
+When the blind is named, the content section gets the same name and is exposed as a region. This applies whether the name comes from `aria-label`, `label` or `custom-header` content.
 
 Only `aria-label` is forwarded. Other ARIA attributes, including `aria-labelledby`, stay on `ix-blind` and don’t name the header button.
 
