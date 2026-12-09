@@ -33,6 +33,7 @@ Multiple blind variants are available:
 
 ## Options
 
+- **Label**: Screen readers announce the label as the name of the header, so users know which section they expand. If a blind uses a custom header instead, its content names the blind. If a design has no visible label, we recommend giving the blind a name in code.
 - **Icon**: Blinds can, but don’t have to, include an icon in the header section. The icon is positioned before the blind label.
 - **Sublabel**: A secondary label can be placed within the header section. The sublabel gives additional information about the blind's content.
 - **Header action**: The header section can contain an action area. We typically use the action area to include one or two buttons for actions directly related to the blind, e.g. to delete the blind or to navigate to additional content.
@@ -53,6 +54,7 @@ For all blind variants, a default, hover, active and focused state is available.
   <div class="dos">
     <ul aria-label="Recommended practices">
       <li>Do stay within the recommended number of blinds - between 3 and 7</li>
+      <li>Do give every blind a short label that describes its content</li>
     </ul>
   </div>
   <div class="donts">
