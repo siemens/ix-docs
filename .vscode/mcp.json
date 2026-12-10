@@ -1,9 +1,0 @@
-{
-  "servers": {
-    "@siemens/ix-mcp": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@siemens/ix-mcp@6.0.0-v.2.1.0"]
-    }
-  }
-}

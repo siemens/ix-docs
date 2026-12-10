@@ -54,19 +54,22 @@ reviews:
         General quality:
         - Avoid redundancy; less is more.
 
-        Alternative text:
-        - Check for missing text alternatives and obvious issues supported by the surrounding text.
-        - Use clear, descriptive text that conveys the same information as the content and makes sense out of context.
-        - For images or screenshots give a hint to the human reviewer to describe them by their relevant content and context.
-        - Describe icons by their action or purpose.
-        - Describe charts by key data or trends.
-        - Describe infographics by their main message.
-        - Describe logos with link by their destination or action.
-        - Describe diagrams by key relationships or flows.
-        - Describe maps by location and what they show.
-        - Describe video thumbnails by their theme.
-        - Use empty alt text (`alt=""`) for decorative images. When the content cannot be inspected, ask for verification rather than inventing a description.
-
+        Alternative text (alt text) validation:
+        - Decorative images: Verify that decorative images explicitly use an empty alt attribute (`alt=""`) Flag any missing or redundant alt text on decorative assets.
+        - Flag generic, meaningless, or placeholder alt texts (e.g., `alt="image"`, `alt="screenshot"`, `alt="logo"`, or raw filenames like `alt="img_1234.png"`).
+        - Missing alt text: Ensure every `<img>` tag, graphic element, or icon has an `alt` attribute. Flag any missing `alt` attributes. Advice to use clear, descriptive text that conveys the same information as the content and makes sense out of context.
+        - Never guess, assume, or invent alt text descriptions for unverified images. Escalate to a human reviewer when the visual content cannot be inspected from the code context alone.
+        - Alt text guidance for human reviewers to verify:
+          - Photograph / illustration / imagery: Describe content, relevance and context.
+          - Icon (standalone or in button):	Describe action or purpose, e.g. Close dialog.
+          - Chart / graph / data visualization:	Describe key data or trends.
+          - Infographic: Describe main message and key takeaways.
+          - Logo with link:	Describe destination or action, e.g. Homepage.
+          - Screenshot:	Describe content, relevance and context.
+          - Diagram / flowchart: Describe key relationships or flows.
+          - Map: Describe location and what it shows, e.g. Factory site areas in Europe.
+          - Video thumbnail: Describe video theme.
+        
         Links:
         - Use relative paths for links to other sections within guidelines. Calculate the path from the current file, e.g., use `../../guidelines/language/messaging/error-messages.mdx` instead of `/docs/guidelines/language/messaging/error-messages`.
         - When linking to iX component documentation, append "(component)" to the link text, e.g., `[Date picker (component)](link)`.
