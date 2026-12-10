@@ -42,6 +42,9 @@ reviews:
 
         Formatting:
         - Use sentence case for all headings and body text.
+        - Exception for upper case: In component guides, keep the heading "Dos and Don'ts" exactly as written. Do not flag it for title case; this exception applies only to that heading.
+        - Measurements: Put a space between each numeric value and its unit. (e.g., `200 kg`, `45 px`, `23 °C`). Do not omit the space (`200kg`, `45px`, `23°C`).
+        - Do not mix Markdown syntax into HTML or JSX elements. Do not add `markdown="true"` to elements or use Markdown formatting or escapes (e.g. `**Description:**` or `\:` or `{''}`) in their contents; use HTML or JSX equivalents such as `<b>Description:</b>` instead.
         - Avoid the Oxford comma before "and"/"or" unless the sentence would be ambiguous without it; if ambiguous, simplify the sentence instead.
         - Apostrophe: Use ' (U+0027), not ’ (U+2019).
         - Ellipses: use … (U+2026), not three full stops.
@@ -49,8 +52,28 @@ reviews:
         - No trailing whitespace at the end of lines.
 
         General quality:
-        - Flag any content that contradicts the style guide rules above.
         - Avoid redundancy; less is more.
+
+        Alternative text (alt text) validation:
+        - Decorative images: Verify that decorative images explicitly use an empty alt attribute (`alt=""`) Flag any missing or redundant alt text on decorative assets.
+        - Flag generic, meaningless, or placeholder alt texts (e.g., `alt="image"`, `alt="screenshot"`, `alt="logo"`, or raw filenames like `alt="img_1234.png"`).
+        - Missing alt text: Ensure every `<img>` tag, graphic element, or icon has an `alt` attribute. Flag any missing `alt` attributes. Advice to use clear, descriptive text that conveys the same information as the content and makes sense out of context.
+        - Never guess, assume, or invent alt text descriptions for unverified images. Escalate to a human reviewer when the visual content cannot be inspected from the code context alone.
+        - Alt text guidance for human reviewers to verify:
+          - Photograph / illustration / imagery: Describe content, relevance and context.
+          - Icon (standalone or in button):	Describe action or purpose, e.g. Close dialog.
+          - Chart / graph / data visualization:	Describe key data or trends.
+          - Infographic: Describe main message and key takeaways.
+          - Logo with link:	Describe destination or action, e.g. Homepage.
+          - Screenshot:	Describe content, relevance and context.
+          - Diagram / flowchart: Describe key relationships or flows.
+          - Map: Describe location and what it shows, e.g. Factory site areas in Europe.
+          - Video thumbnail: Describe video theme.
+        
+        Links:
+        - Use relative paths for links to other sections within guidelines. Calculate the path from the current file, e.g., use `../../guidelines/language/messaging/error-messages.mdx` instead of `/docs/guidelines/language/messaging/error-messages`.
+        - When linking to iX component documentation, append "(component)" to the link text, e.g., `[Date picker (component)](link)`.
+        - Check that links to external pages, e.g., WCAG, have an external-link icon. Flag missing icons and use the existing pattern: `<IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>` after the link, with the necessary imports.
 
     - path: "docs/components/**"
       instructions: |
