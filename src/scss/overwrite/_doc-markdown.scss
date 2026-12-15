@@ -6,9 +6,8 @@
     flex-grow: 1;
   }
 
-  // Marks links to other sites; add `.no-external-icon` to opt out
-  .markdown a[href^='http']:not([href^='https://ix.siemens.io']):not(:has(img))
-    ::after {
+  // Marks links to other sites
+  .markdown a[href^='http']:not([href^='https://ix.siemens.io']):not(:has(img))::after {
     content: '' / 'external';
     display: inline-block;
     width: 1rem;
