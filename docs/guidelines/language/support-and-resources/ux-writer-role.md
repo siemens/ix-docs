@@ -8,17 +8,14 @@ no_single_tab: true
 description: UX writers shape the language that bring our digital products to life. Through clear, consistent and accurate microcopy (the small, functional pieces of text within a digital interface that guide, support and reassure users), UX writers move users easily and confidently through complex workflows.
 ---
 
-import React from "react";
-import { IxIcon } from "@siemens/ix-react";
-import { iconOpenExternal } from "@siemens/ix-icons/icons";
 
 #
 
 ## Overview
 
-UX writers strengthen usability, reduce friction and ensure every interaction across a product feels supportive and human centered. They do this by shaping in-product language that supports a clear, seamless and intuitive user experience, in line with [ISO 9241-110:2020](https://www.iso.org/standard/75258.html) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"> </IxIcon> Interaction principles.
+UX writers strengthen usability, reduce friction and ensure every interaction across a product feels supportive and human centered. They do this by shaping in-product language that supports a clear, seamless and intuitive user experience, in line with [ISO 9241-110:2020](https://www.iso.org/standard/75258.html) Interaction principles.
 
-UX writers create user interface microcopy such as buttons, labels, tooltips, warnings, onboarding and chatbot messages to guide users through workflows in line with [ISO 9241-112:2025](https://www.iso.org/standard/87518.html) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>. Principles for the presentation of information.
+UX writers create user interface microcopy such as buttons, labels, tooltips, warnings, onboarding and chatbot messages to guide users through workflows in line with [ISO 9241-112:2025](https://www.iso.org/standard/87518.html). Principles for the presentation of information.
 
 UX writers are responsible for ensuring the voice and tone of every interaction is aligned with established brand guidelines, and all microcopy maintains a consistent voice that reflects the brand’s personality across all the whole product.
 

@@ -15,13 +15,13 @@ import { iconOpenExternal } from "@siemens/ix-icons/icons";
 import { iconApplicationScreen } from "@siemens/ix-icons/icons";
 
 :::info
-Many rules here direct you to further information and examples either within iX or the [Web Content Accessibility Guidelines (WCAG 2.2)](https://www.w3.org/TR/WCAG22/) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Many rules here direct you to further information and examples either within iX or the [Web Content Accessibility Guidelines (WCAG 2.2)](https://www.w3.org/TR/WCAG22/).
 
 Our accessibility target is conformance with WCAG 2.2 Level AA (the global standard). Where technically and contextually feasible, we additionally adopt selected Level AAA best practices, e.g. plain language and reduced reading complexity.
 :::
 
 ## General rules
-Use simple, plain language to make the text easier to read and understand. We aim to use language at a lower secondary / grade eight education level (about the reading level of a 13- or 14-year-old), to reach the WCAG 2.2 Level AAA standard (the gold standard). See [WCAG Reading Level](https://www.w3.org/TR/WCAG22/#reading-level) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Use simple, plain language to make the text easier to read and understand. We aim to use language at a lower secondary / grade eight education level (about the reading level of a 13- or 14-year-old), to reach the WCAG 2.2 Level AAA standard (the gold standard). See [WCAG Reading Level](https://www.w3.org/TR/WCAG22/#reading-level).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -87,7 +87,7 @@ Use concise, descriptive headings so users understand the content and purpose of
 </div>
 </div>
 
-Use short, descriptive form field labels so users know what information to enter. Aim to identify and remove unnecessary words. See [WCAG Headings and Labels](https://www.w3.org/TR/WCAG22/#headings-and-labels) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Use short, descriptive form field labels so users know what information to enter. Aim to identify and remove unnecessary words. See [WCAG Headings and Labels](https://www.w3.org/TR/WCAG22/#headings-and-labels).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -119,7 +119,7 @@ Break complex ideas, workflow, steps and instructions into shorter sentences.
 </div>
 </div>
 
-Use lists for two or more items. Choose ordered lists when steps must happen in a specific sequence, and unordered lists when the order does not matter. See [WCAG Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Use lists for two or more items. Choose ordered lists when steps must happen in a specific sequence, and unordered lists when the order does not matter. See [WCAG Info and Relationships](https://www.w3.org/TR/WCAG22/#info-and-relationships).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -187,7 +187,7 @@ Avoid generic phrases like "click here" or "read more". See [External links and 
 </div>
 </div>
 
-Make sure each link makes sense on its own, even out of context, as screen reader users often scan a list of links without reading the surrounding text. See [WCAG Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Make sure each link makes sense on its own, even out of context, as screen reader users often scan a list of links without reading the surrounding text. See [WCAG Link Purpose (In Context)](https://www.w3.org/TR/WCAG22/#link-purpose-in-context).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -204,7 +204,7 @@ Make sure each link makes sense on its own, even out of context, as screen reade
 
 ## Input fields / labels
 
-Provide descriptive labels with plain language to make the content's purpose clear. See [Forms and form fields](../forms-and-form-fields/overview.md) and [WCAG Identify Input Purpose](https://www.w3.org/TR/WCAG22/#identify-input-purpose) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Provide descriptive labels with plain language to make the content's purpose clear. See [Forms and form fields](../forms-and-form-fields/overview.md) and [WCAG Identify Input Purpose](https://www.w3.org/TR/WCAG22/#identify-input-purpose).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -217,7 +217,7 @@ Provide descriptive labels with plain language to make the content's purpose cle
 </div>
 </div>
 
-Group similar labels together. See [WCAG Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Group similar labels together. See [WCAG Labels or Instructions](https://www.w3.org/TR/WCAG22/#labels-or-instructions).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -267,7 +267,7 @@ When all form fields are required, add a clear statement below the form heading 
 
 ## Error identification and prevention
 
-Describe errors clearly in plain text, explain what happened, and provide solutions. See our template [Error messages](../messaging/error-messages.mdx) and [WCAG Error Identification](https://www.w3.org/TR/WCAG22/#error-identification) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Describe errors clearly in plain text, explain what happened, and provide solutions. See our template [Error messages](../messaging/error-messages.mdx) and [WCAG Error Identification](https://www.w3.org/TR/WCAG22/#error-identification).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -282,7 +282,7 @@ Describe errors clearly in plain text, explain what happened, and provide soluti
 </div>
 </div>
 
-Explain format requirements and constraints to prevent errors before they happen in helper texts. See [Forms and form fields](../forms-and-form-fields/overview.md) and [WCAG Error Identification](https://www.w3.org/TR/WCAG22/#error-identification) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Explain format requirements and constraints to prevent errors before they happen in helper texts. See [Forms and form fields](../forms-and-form-fields/overview.md) and [WCAG Error Identification](https://www.w3.org/TR/WCAG22/#error-identification).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -345,7 +345,7 @@ Provide clear and consistent wording for users to reverse actions and submission
 </div>
 </div>
 
-Warn users of any consequences before automatic or unexpected actions occur. See [Warning messages](../messaging/warning-messages.mdx) and [WCAG On Input](https://www.w3.org/TR/WCAG22/#on-input) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Warn users of any consequences before automatic or unexpected actions occur. See [Warning messages](../messaging/warning-messages.mdx) and [WCAG On Input](https://www.w3.org/TR/WCAG22/#on-input).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -389,7 +389,7 @@ Tell users when there are time limits. See [Time-related messages](../messaging/
 </div>
 </div>
 
-Provide options to extend time limits. See [WCAG Timing Adjustable](https://www.w3.org/TR/WCAG22/#timing-adjustable) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Provide options to extend time limits. See [WCAG Timing Adjustable](https://www.w3.org/TR/WCAG22/#timing-adjustable).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -401,7 +401,7 @@ Provide options to extend time limits. See [WCAG Timing Adjustable](https://www.
 
 ## Audio controls
 
-Write clear, descriptive button labels for audio controls. If a page has only one audio control, a short, simple label is acceptable. See [WCAG Audio Control](https://www.w3.org/TR/WCAG22/#audio-control) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Write clear, descriptive button labels for audio controls. If a page has only one audio control, a short, simple label is acceptable. See [WCAG Audio Control](https://www.w3.org/TR/WCAG22/#audio-control).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -468,7 +468,7 @@ Alternative text is part of UX writing and accessibility. It represents a text r
 | Map | Location and what it shows, e.g. Factory site areas in Europe |
 | Video thumbnail | Video theme |
 
-Write clear and descriptive ALT-text for non-text content. See [WCAG Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Write clear and descriptive ALT-text for non-text content. See [WCAG Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -531,7 +531,7 @@ ARIA [(Accessible Rich Internet Applications)](https://www.w3.org/TR/wai-aria/) 
 | Modal / dialog | Dialog purpose, e.g. Confirm additional users |
 | Navigation landmarks (banners, search, main menu, etc.) | Navigation type, e.g. Main navigation, Sidebar menu, Quick links, Banner |
 
-Write clear and concise ARIA labels for interactive controls without visible text. Labels should describe the action and the object, e.g. "Download report" instead of just "Download". See [WCAG Name, Role, and Value](https://www.w3.org/TR/WCAG22/#name-role-value) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Write clear and concise ARIA labels for interactive controls without visible text. Labels should describe the action and the object, e.g. "Download report" instead of just "Download". See [WCAG Name, Role, and Value](https://www.w3.org/TR/WCAG22/#name-role-value).
 
 <div className="dos-and-donts">
 <div className="dos">
@@ -622,11 +622,11 @@ Use unique ARIA labels when pages have more than one navigation landmark, e.g. b
 ## Related
 
 - [iX Accessibility guidelines](../../accessibility/overview.md)
-- [WCAG 2.2 official homepage](https://www.w3.org/TR/WCAG22/) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>
-- [WCAG 2.2 quick reference guide](https://www.w3.org/WAI/WCAG22/quickref/) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>
+- [WCAG 2.2 official homepage](https://www.w3.org/TR/WCAG22/)
+- [WCAG 2.2 quick reference guide](https://www.w3.org/WAI/WCAG22/quickref/)
 
 :::info
-Official Siemens accessibility resources are exclusively available for Siemens AG employees and partners and can be accessed on [Siemens Design Language Accessibility](https://design-language.siemens.io/accessibility/) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>.
+Official Siemens accessibility resources are exclusively available for Siemens AG employees and partners and can be accessed on [Siemens Design Language Accessibility](https://design-language.siemens.io/accessibility/).
 :::
 
 
