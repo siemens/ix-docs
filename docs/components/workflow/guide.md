@@ -16,12 +16,12 @@ Workflows guide users through ordered tasks where each step builds on the previo
 
 ## Options
 
-- **Vertical:** We recommend a horizontal orientation and choose vertical for the following cases only:
+- **Vertical:** We recommend a horizontal orientation. Choose vertical for the following cases only:
     - Long flows with more than 5 steps
     - Long step labels that lose clarity when truncated
     - Dense forms, to save vertical space which lets users scan the full content more easily
     - Small viewports or narrow containers to avoid truncation and horizontal scrolling
-- **Status:** Use step status to communicate progress and outcomes clearly
+- **Status:** Use step status to communicate progress and outcomes clearly:
     - **Open:** Not yet completed
     - **Done:** Completed successfully
     - **Success:** Completed successfully (explicit positive outcome from system checks, validations, tests or transactions)
@@ -39,7 +39,7 @@ When steps show warning or error state, or are temporarily disabled due to unmet
 
 ## Behavior in context
 
-- **Interaction:** Workflow steps are triggered anywhere within the steps container. When focused, they can be triggered by pressing `Space` or `Enter`. Changing the selected step usually updates through buttons or other navigation controls in the content.
+- **Interaction:** When focused, they can be triggered by pressing `Space` or `Enter`. Changing the selected step usually updates through buttons or other navigation controls in the content.
 - **Overflow:** Longer step names are truncated. Horizontal steps resize within a minimum and maximum width relative to their workflow container. Vertical steps resize within a minimum and maximum height relative to their workflow container.
 
 ## States
