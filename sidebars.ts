@@ -1035,6 +1035,20 @@ const sidebars: SidebarsConfig = {
           ],
         }),
         createTabItem({
+          id: 'components/inline-notification/index',
+          label: 'Inline notification',
+          items: [
+            {
+              id: 'components/inline-notification/guide',
+              label: 'Usage',
+            },
+            {
+              id: 'components/inline-notification/code',
+              label: 'Code',
+            },
+          ],
+        }),
+        createTabItem({
           id: 'components/loading-modal/index',
           label: 'Loading modal',
           items: [
@@ -1092,6 +1106,20 @@ const sidebars: SidebarsConfig = {
           items: [
             {
               id: 'components/spinner/code',
+              label: 'Code',
+            },
+          ],
+        }),
+        createTabItem({
+          id: 'components/system-banner/index',
+          label: 'System banner',
+          items: [
+            {
+              id: 'components/system-banner/guide',
+              label: 'Usage',
+            },
+            {
+              id: 'components/system-banner/code',
               label: 'Code',
             },
           ],
