@@ -38,7 +38,7 @@ Toasts are UI elements where an event causes a small text field to appear on scr
 
 - **Auto closure:** Toasts should only be displayed on the screen for a few seconds. A progress bar is displayed to visualize the time left until the toast disappears. We typically leave the toast on the screen from 3 to 8 seconds.
 - **Manual closure:** Toasts can be closed manually at any time. It's also possible to suppress the automatic closing so that the user has to actively close the toast. We normally use a purely manual closure of the toast if the workflow is continued by using the toast, e.g. downloading files.
-- **Updating toasts:** When the state of an ongoing task changes, update the open toast instead of showing a new one, e.g. from "Installing" to "Installed". We typically use this for progress steps and for replacing a warning with a success message once the problem is solved.
+- **Updates:** When the state of an ongoing task changes, update the open toast instead of showing a new one, e.g. from "Installing" to "Installed". We typically use this for progress steps and to replace a warning with a success message once the problem is solved. We recommend turning auto closure back on for the final state, so the toast closes on its own.
 - **Multiple toasts:** Toasts are stacked on top of each other with the newest at the bottom.
 - **Modal vs. toast:** When both the modal and the toast are triggered simultaneously, the toast appears below the modal. The toast is visible but blurred due to the transparent layer, and it eventually closes if not prevented by the auto-closing option.
 
