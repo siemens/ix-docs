@@ -24,14 +24,14 @@ importers:
         specifier: ^3.0.0
         version: 3.1.0(@types/react@18.3.22)(react@18.3.1)
       '@siemens/ix':
-        specifier: 6.0.0
-        version: 6.0.0(@floating-ui/dom@1.7.0)(@siemens/ix-icons@4.0.0)(@stencil/core@4.45.2)(luxon@3.6.1)
+        specifier: 6.1.0
+        version: 6.1.0(@siemens/ix-icons@4.0.1)(@stencil/core@4.45.2)(luxon@3.6.1)
       '@siemens/ix-icons':
-        specifier: 4.0.0
-        version: 4.0.0
+        specifier: 4.0.1
+        version: 4.0.1
       '@siemens/ix-react':
-        specifier: 6.0.0
-        version: 6.0.0(@floating-ui/dom@1.7.0)(@siemens/ix-icons@4.0.0)(@stencil/core@4.45.2)(@types/react@18.3.22)(luxon@3.6.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 6.1.0
+        version: 6.1.0(@siemens/ix-icons@4.0.1)(@stencil/core@4.45.2)(@types/react@18.3.22)(luxon@3.6.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@stackblitz/sdk':
         specifier: ^1.11.0
         version: 1.11.0
@@ -1498,15 +1498,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@floating-ui/core@1.7.0':
-    resolution: {integrity: sha512-FRdBLykrPPA6P76GGGqlex/e7fbe0F1ykgxHYNXQsH/iTEtjMj/f9bpY5oQqbjt5VgZvgz/uKXbGuROijh3VLA==}
-
-  '@floating-ui/dom@1.7.0':
-    resolution: {integrity: sha512-lGTor4VlXcesUMh1cupTUTDoCxMb0V6bm3CnxHzQcw8Eaf1jQbgQX4i02fYgT0vJ82tb5MZ4CZk1LRGkktJCzg==}
-
-  '@floating-ui/utils@0.2.9':
-    resolution: {integrity: sha512-MDWhGtE+eHw5JW7lq4qhc5yRLS11ERl1c7Z6Xd0a58DozHES6EnNNwUWbMiG4J9Cgj053Bhk8zvlhFYKVhULwg==}
-
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
 
@@ -1918,21 +1909,20 @@ packages:
   '@sideway/pinpoint@2.0.0':
     resolution: {integrity: sha512-RNiOoTPkptFtSVzQevY/yWtZwf/RxyVnPy/OcA9HBM3MlGDnBEYL5B41H0MTn0Uec8Hi+2qUtTfG2WWZBmMejQ==}
 
-  '@siemens/ix-icons@4.0.0':
-    resolution: {integrity: sha512-qoBUNTJZV28Fdlyu+cJDwl9kT2y+nsJqs1yGuXWz0ZqQ6VZpT6ppxlUJllVOmsqK0/ZTId2pz6tvhjSD9E4rvA==}
-    engines: {node: ^24.22.2, pnpm: '>=10.x.x'}
+  '@siemens/ix-icons@4.0.1':
+    resolution: {integrity: sha512-CTJf1qMvcRRGn8WWzRT4ggYUqhoSl38mEBmF3Tn+t03MW8q0To+Gc9hddaSOAERrK7QmK2d/ADSsSAeRaE3F9w==}
 
-  '@siemens/ix-react@6.0.0':
-    resolution: {integrity: sha512-+MRWYZO7v/GPB5vrHvAd6Fh8r1LIFQ3JjoNlAGvSSPmgS5/b9MPEFGYxwzoQpBYHmquLG+AegMvECAko5KZXIQ==}
+  '@siemens/ix-react@6.1.0':
+    resolution: {integrity: sha512-0qzhR2Zaoum8XgR3dgGJ12vWMx8rYPMNDcoH3QRNXwqmTLV62ietnt8d53OhivKSYLj8c/324DAI6MiN8e65Eg==}
     peerDependencies:
       '@siemens/ix-icons': ^4.0.0
       react: ^18 || ^19
       react-dom: ^18 || ^19
 
-  '@siemens/ix@6.0.0':
-    resolution: {integrity: sha512-ISEeK20hZJjuqtDLj4zE8cIkviNsEiI/t+lo9oR+7gaYSEkdpdWdy4eaFsrZCOtPmt/frG13VyItLSUhqTK/Fw==}
+  '@siemens/ix@6.1.0':
+    resolution: {integrity: sha512-I6rTjvHXL0C9Z2T8zdYr0IxjBLFcy5oaybg30p0J2zZ5sq5gku5bW44nzH0j1ai55c3RG0FpoXFqEcn574OXoA==}
     peerDependencies:
-      '@floating-ui/dom': ^1.6.13
+      '@floating-ui/dom': ^1.7.6
       '@siemens/ix-icons': ^4.0.0
       '@stencil/core': ^4.43.5
       luxon: ^3.4.4
@@ -8356,20 +8346,6 @@ snapshots:
   '@esbuild/win32-x64@0.25.4':
     optional: true
 
-  '@floating-ui/core@1.7.0':
-    dependencies:
-      '@floating-ui/utils': 0.2.9
-    optional: true
-
-  '@floating-ui/dom@1.7.0':
-    dependencies:
-      '@floating-ui/core': 1.7.0
-      '@floating-ui/utils': 0.2.9
-    optional: true
-
-  '@floating-ui/utils@0.2.9':
-    optional: true
-
   '@hapi/hoek@9.3.0': {}
 
   '@hapi/topo@5.1.0':
@@ -8811,12 +8787,12 @@ snapshots:
 
   '@sideway/pinpoint@2.0.0': {}
 
-  '@siemens/ix-icons@4.0.0': {}
+  '@siemens/ix-icons@4.0.1': {}
 
-  '@siemens/ix-react@6.0.0(@floating-ui/dom@1.7.0)(@siemens/ix-icons@4.0.0)(@stencil/core@4.45.2)(@types/react@18.3.22)(luxon@3.6.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@siemens/ix-react@6.1.0(@siemens/ix-icons@4.0.1)(@stencil/core@4.45.2)(@types/react@18.3.22)(luxon@3.6.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@siemens/ix': 6.0.0(@floating-ui/dom@1.7.0)(@siemens/ix-icons@4.0.0)(@stencil/core@4.45.2)(luxon@3.6.1)
-      '@siemens/ix-icons': 4.0.0
+      '@siemens/ix': 6.1.0(@siemens/ix-icons@4.0.1)(@stencil/core@4.45.2)(luxon@3.6.1)
+      '@siemens/ix-icons': 4.0.1
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.2)(@types/react@18.3.22)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -8827,11 +8803,10 @@ snapshots:
       - '@types/react'
       - luxon
 
-  '@siemens/ix@6.0.0(@floating-ui/dom@1.7.0)(@siemens/ix-icons@4.0.0)(@stencil/core@4.45.2)(luxon@3.6.1)':
+  '@siemens/ix@6.1.0(@siemens/ix-icons@4.0.1)(@stencil/core@4.45.2)(luxon@3.6.1)':
     dependencies:
-      '@siemens/ix-icons': 4.0.0
+      '@siemens/ix-icons': 4.0.1
     optionalDependencies:
-      '@floating-ui/dom': 1.7.0
       '@stencil/core': 4.45.2
       luxon: 3.6.1
 
