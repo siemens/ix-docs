@@ -71,7 +71,6 @@ reviews:
         
         Links:
         - Use relative paths for links to other sections within guidelines. Calculate the path from the current file, e.g., use `../../guidelines/language/messaging/error-messages.mdx` instead of `/docs/guidelines/language/messaging/error-messages`.
-        - Check that links to external pages, e.g., WCAG, have an external-link icon. Flag missing icons and use the existing pattern: `<IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>` after the link, with the necessary imports.
 
     - path: "docs/components/**"
       instructions: |
