@@ -664,7 +664,7 @@ Figma main component ID: `42365:39459` (node ID of the matching main component i
 | placeholder | { "placeholder of the input element" } | placeholder | string \| undefined |  |
 | readonly | { "Indicates if the field is read-only" } | readonly | boolean | false |
 | required | { "Indicates if the field is required. When required, empty values (undefined) are not accepted." } | required | boolean | false |
-| showStepperButtons | { "Indicates if the stepper buttons should be shown" } | show-stepper-buttons | boolean \| undefined |  |
+| showStepperButtons | { "Indicates if the stepper buttons should be shown.\n\nPressing and holding a stepper button keeps stepping the value\n\n(mouse, pen and touch), speeding up the longer the button is held." } | show-stepper-buttons | boolean \| undefined |  |
 | showTextAsTooltip | { "Indicates if the text should be shown as a tooltip" } | show-text-as-tooltip | boolean \| undefined |  |
 | step | { "Step value to increment or decrement the input value. Default step value is 1." } | step | number \| string \| undefined | 1 |
 | suppressSubmitOnEnter | { "If false, pressing Enter will submit the form (if inside a form).\n\nSet to true to suppress submit on Enter." } | suppress-submit-on-enter | boolean | false |
