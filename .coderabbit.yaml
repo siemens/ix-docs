@@ -44,7 +44,6 @@ reviews:
         - Use sentence case for all headings and body text.
         - Exception for upper case: In component guides, keep the heading "Dos and Don'ts" exactly as written. Do not flag it for title case; this exception applies only to that heading.
         - Measurements: Put a space between each numeric value and its unit. (e.g., `200 kg`, `45 px`, `23 °C`). Do not omit the space (`200kg`, `45px`, `23°C`).
-        - Do not mix Markdown syntax into HTML or JSX elements. Do not add `markdown="true"` to elements or use Markdown formatting or escapes (e.g. `**Description:**` or `\:` or `{''}`) in their contents; use HTML or JSX equivalents such as `<b>Description:</b>` instead.
         - Avoid the Oxford comma before "and"/"or" unless the sentence would be ambiguous without it; if ambiguous, simplify the sentence instead.
         - Apostrophe: Use ' (U+0027), not ’ (U+2019).
         - Ellipses: use … (U+2026), not three full stops.
@@ -72,7 +71,6 @@ reviews:
         
         Links:
         - Use relative paths for links to other sections within guidelines. Calculate the path from the current file, e.g., use `../../guidelines/language/messaging/error-messages.mdx` instead of `/docs/guidelines/language/messaging/error-messages`.
-        - When linking to iX component documentation, append "(component)" to the link text, e.g., `[Date picker (component)](link)`.
         - Check that links to external pages, e.g., WCAG, have an external-link icon. Flag missing icons and use the existing pattern: `<IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>` after the link, with the necessary imports.
 
     - path: "docs/components/**"
@@ -91,3 +89,11 @@ reviews:
 
         code.md structure:
         - Sections: Basic, (further examples), API for {component} > Properties, Events (if any), Slots (if any).
+
+    - path: "docs/guidelines/language/**"
+      instructions: |
+        Apply the IX documentation style guide for all files under docs/guidelines/language/.
+
+        Links:
+        - When linking to iX component documentation, append "(component)" to the link text, e.g., `[Date picker (component)](link)`.
+
