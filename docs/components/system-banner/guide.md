@@ -14,7 +14,7 @@ _Placeholder: Describe the status variants (information, success, warning, cauti
 
 ## Options
 
-_Placeholder: Describe the options, e.g. message, action, dismissible, hidden icon and custom message content._
+_Placeholder: Describe the options, e.g. message, action, dismissible, status icon (`hasIcon`, off by default) and custom message content._
 
 ## Behavior
 
