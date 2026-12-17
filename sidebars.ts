@@ -1279,6 +1279,16 @@ const sidebars: SidebarsConfig = {
           ],
         }),
         createTabItem({
+          id: 'components/markdown/index',
+          label: 'Markdown',
+          items: [
+            {
+              id: 'components/markdown/code',
+              label: 'Code',
+            },
+          ],
+        }),
+        createTabItem({
           id: 'components/chat-attachment/index',
           label: 'Chat attachment',
           items: [
