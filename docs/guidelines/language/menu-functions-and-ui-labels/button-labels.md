@@ -8,9 +8,6 @@ no_single_tab: true
 description: 'We ensure clear, actionable button instructions by crafting effective calls to action that enhance user interaction.'
 ---
 
-import React from "react";
-import { IxIcon } from "@siemens/ix-react";
-import { iconOpenExternal } from "@siemens/ix-icons/icons";
 
 # 
 
@@ -460,4 +457,4 @@ Make sure tooltips and aria-labels match. See [Accessibility guidelines](../../a
 - [UI terminology](../menu-functions-and-ui-labels/ui-terminology.md)
 - [External links and resources](../menu-functions-and-ui-labels/external-links-and-resources.md)
 - [Punctuation](../basics/punctuation.md)
-- [WCAG: Using aria-label to provide labels for objects](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6) <IxIcon name={iconOpenExternal} size="16" aria-label="external" role="img"></IxIcon>
+- [WCAG: Using aria-label to provide labels for objects](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6)

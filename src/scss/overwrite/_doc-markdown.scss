@@ -5,4 +5,17 @@
   .theme-doc-markdown {
     flex-grow: 1;
   }
+
+  // Marks links to other sites
+  .markdown a[href^='http']:not([href^='https://ix.siemens.io']):not(:has(img))::after {
+    content: '' / 'external';
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-inline-start: 0.25rem;
+    vertical-align: text-bottom;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath transform='translate(85.33 64)' d='M128 64v42.67H42.67V320H256v-85.33h42.67v128H0V64h128zM362.67 0v170.67H320V72.84L143.08 249.75l-30.17-30.17L289.83 42.67H192V0h170.67z'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+  }
 }
