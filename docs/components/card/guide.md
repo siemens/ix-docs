@@ -61,7 +61,7 @@ Each variant emphasizes different aspects to guide the user's attention. These v
 - **Card:**
   - **Outline:** Use the boolean property to show the card in an outline variant without any fill color.
   - **Selected:** Use the selected state to indicate that the corresponding action is currently active.
-  - **Content area:** Cards can contain various types of content, e.g. images, charts, key data. It is positioned below the heading and subheading. We recommend a padding of `1rem`.
+  - **Content area:** Cards can contain various types of content, e.g. images, charts, key data. It is positioned below the heading and subheading. We recommend a horizontal padding of `--si-sys-sizing-spacing-x-60` or vertical padding of `--si-sys-sizing-spacing-y-60`.
 - **Action card & push card**:
 	- **Selected (action card only):** Use the selected state in action cards to indicate that the corresponding action is currently active.
 	- **Icon:** Use icons that are widely recognized by users for the intended action.

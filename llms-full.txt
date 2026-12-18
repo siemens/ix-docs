@@ -853,7 +853,7 @@ Blinds consist of a header section on the top and a content section below. The h
 
 ## Types
 
-Multiple blinds can be placed below each other to create an accordion. The recommended distance between the blinds is `0.5rem`. Typically, only one blind can be opened within an accordion but users can be allowed to open multiple blinds at a time.
+Multiple blinds can be placed below each other to create an accordion. The recommended distance between the blinds is `--si-sys-sizing-spacing-y-40`. Typically, only one blind can be opened within an accordion but users can be allowed to open multiple blinds at a time.
 
 ![Accordion](https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Pattern-Illustrations?type=design&node-id=2-655&mode=design&t=9faEnH99BaAxqCGM-1)
 
@@ -1109,8 +1109,8 @@ Buttons initiate actions, apply actions to selected objects and activate/deactiv
 - **Interaction:** Buttons can be triggered by pressing anywhere within the button container. When buttons are focused, they can be triggered by pressing `Space`.
 - **Text truncation:** Button labels are not truncated. All text on buttons is one line only.
 - **Alignment:** Buttons can be left or right-aligned or fully span a container’s width.
-- **Button width:** Buttons dynamically adjust their width based on content, but have a default minimum width of `5rem` to ensure harmonious alignment for common pairs like "OK" and "Cancel". The minimum width can be customized for different needs.
-- **Cluster buttons:** Cluster buttons in groups with related functions. A cluster might include various types of buttons, e.g. primary, secondary and tertiary. We recommend a gap of `0.5rem` between buttons.
+- **Button width:** Buttons dynamically adjust their width based on content, but have a default minimum width of `--si-sys-sizing-size-120` to ensure harmonious alignment for common pairs like "OK" and "Cancel". The minimum width can be customized for different needs.
+- **Cluster buttons:** Cluster buttons in groups with related functions. A cluster might include various types of buttons, e.g. primary, secondary and tertiary. We recommend a gap of `--si-sys-sizing-spacing-x-40` between buttons.
 
 ![Cluster buttons](https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Documentation-illustrations?node-id=5773-6487&t=yk9Vv3HSXaEzBbQk-4)
 
@@ -1246,7 +1246,7 @@ Each variant emphasizes different aspects to guide the user's attention. These v
 - **Card:**
   - **Outline:** Use the boolean property to show the card in an outline variant without any fill color.
   - **Selected:** Use the selected state to indicate that the corresponding action is currently active.
-  - **Content area:** Cards can contain various types of content, e.g. images, charts, key data. It is positioned below the heading and subheading. We recommend a padding of `1rem`.
+  - **Content area:** Cards can contain various types of content, e.g. images, charts, key data. It is positioned below the heading and subheading. We recommend a horizontal padding of `--si-sys-sizing-spacing-x-60` or vertical padding of `--si-sys-sizing-spacing-y-60`.
 - **Action card & push card**:
 	- **Selected (action card only):** Use the selected state in action cards to indicate that the corresponding action is currently active.
 	- **Icon:** Use icons that are widely recognized by users for the intended action.
@@ -1580,7 +1580,7 @@ Chats are the outer containers that bring together the three building blocks of 
 - **Placement:** We recommend placing the chat either in the main content or in panes depending on the user goals:
   - [Main content](../content): Use when the chat is the main focus of the experience, e.g. standalone or workspace copilots
   - [Panes](../panes): Use when the chat is a secondary feature, e.g. for contextual help
-- **Responsiveness:** Chats will resize to a max-width of `45rem`.
+- **Responsiveness:** Chats will resize to a max-width of `--si-sys-sizing-size-200`.
 
 ## Dos and Don’ts
 
@@ -1634,7 +1634,7 @@ Chat attachments display files that users have uploaded to a chat prompt. They a
 
 - **Chat input context:** If attachments exceed the chat input's width, they overflow into a scrollable horizontal list.
 - **User message context:** If attachments exceed the user message container's width, a more button is visible.
-- **Text overflow:** If an attachment exceeds `20rem`, the file name is truncated at the end while preserving the file extension. A tooltip is shown on hover to display the full file name.
+- **Text overflow:** If an attachment exceeds `--si-sys-sizing-size-170`, the file name is truncated at the end while preserving the file extension. A tooltip is shown on hover to display the full file name.
 
 ## States
 
@@ -4354,7 +4354,7 @@ Commonly, the layout grid is based on a 12 column layout. Columns are nested in 
 
 - The default number of columns in a grid is 12. It is possible to choose any number of columns between 2 and 12.
 - Layout grids contain horizontal margins. For smaller viewports or when used within a component, the margin can be removed or reduced.
-- As a general rule, a gutter of `1.5rem` is applied. The gutter can be decreased to allow for a narrower grouping of columns.
+- As a general rule, a gutter of `--si-sys-sizing-spacing-x-80` is applied. The gutter can be decreased to allow for a narrower grouping of columns.
 
 ## Column options
 
@@ -5771,9 +5771,8 @@ For more information about writing effective helper texts or labels, see our [UX
 :::
 ## Behavior in context
 
-- **Resizing:** The total width of progress indicators is `24rem` by default. Customize it to your context.
 - **Text overflow:** If the helper text or label are too long for the available horizontal space, it has a line-break.
-- **Slot:** Slots in linear progress indicators have a min-width of `2.25rem` to accommodate using values from 0% to 100% without changing the width of the actual bar.
+- **Slot:** Slots in linear progress indicators have a min-width of `--si-sys-sizing-size-80` to accommodate using values from 0% to 100% without changing the width of the actual bar.
 
 ![progress indicator resizing](https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Documentation-illustrations?node-id=5650-16162&t=pq3AmdWOVOjIx4S4-4)
 
@@ -7137,6 +7136,81 @@ import WorkflowVerticalPlayground from '@site/docs/autogenerated/playground/work
 
 <WorkflowStepPropsApi />
 <WorkflowStepsPropsApi />
+
+---
+
+## Workflow - Usage
+
+
+Workflows guide users through ordered tasks where each step builds on the previous one, such as setup, commissioning, or approval flows. We recommend workflow steps when users need clear progress and sequence, but use [tabs](../tabs) for switching between independent views and [breadcrumbs](../breadcrumb) for hierarchical page navigation.
+
+![Workflow anatomy](https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Documentation-illustrations?node-id=9028-2117&t=vWZISo8B0eWnVmeC-11)
+
+1. Completed step
+2. Current step
+3. Upcoming enabled step
+4. Upcoming disabled step
+
+## Options
+
+- **Vertical:** We recommend a horizontal orientation. Choose vertical for the following cases only:
+    - Long flows with more than 5 steps
+    - Long step labels that lose clarity when truncated
+    - Dense forms, to save vertical space which lets users scan the full content more easily
+    - Small viewports or narrow containers to avoid truncation and horizontal scrolling
+- **Status:** Use step status to communicate progress and outcomes clearly:
+    - **Open:** Not yet completed
+    - **Done:** Completed successfully
+    - **Success:** Completed successfully (explicit positive outcome from system checks, validations, tests or transactions)
+    - **Warning:** Requires attention that should be resolved
+    - **Error:** Requires attention that must be resolved
+- **Selected:** Mark the current step in the workflow.
+- **Clickable:** We typically use clickable workflows. Use non-clickable to only inform about a process, or as an alternative to disabled when users should be able to interpret step name or status.
+- **Disabled:** Disable steps to prevent interaction until earlier steps are complete. To enable users to interpret step name or status, use the non-clickable option instead.
+- **Custom icon:** Use custom icons only when it improves recognition of a step's meaning or state.
+- **Step name:** Use concise and descriptive labels for each step to help users understand the flow at a glance.
+
+:::note
+When steps show warning or error state, or are temporarily disabled due to unmet prerequisites, pair them with a clear [message](../messagebar) explaining the issue and how to fix it.
+:::
+
+## Behavior in context
+
+- **Interaction:** When focused, they can be triggered by pressing `Space` or `Enter`. Changing the selected step usually updates through buttons or other navigation controls in the content.
+- **Overflow:** Longer step names are truncated. Horizontal steps resize within a minimum and maximum width relative to their workflow container. Vertical steps resize within a minimum and maximum height relative to their workflow container.
+
+## States
+
+Workflow steps have five states: Default, hover, active, focused and disabled.
+
+![Workflow states](https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Documentation-illustrations?node-id=9028-2243&t=vWZISo8B0eWnVmeC-11)
+
+## Dos and Don'ts
+
+  
+    Do support stepping backward and returning to the current step without data loss, except when not allowing it is essential (see [WCAG 3.0](https://www.w3.org/WAI/WCAG3/informative/process-and-task-completion/retain-information/going-back-supported/))
+    Do provide a summary of all data input to review and confirm before final submission (see [WCAG G98](https://www.w3.org/WAI/WCAG22/Techniques/general/G98))
+    Do keep step labels short and specific so users can scan the flow quickly
+    Do use warning and error states to highlight steps that need attention before completion
+    Do communicate required resources/information before the user begins (see [WCAG 3.0](https://www.w3.org/WAI/WCAG3/informative/process-and-task-completion/complete-tasks/information-requirements-available-at-start/))
+  
+
+  
+    Don't use success toasts on every completed step to avoid message fatigue 
+    Don't use vague labels like "Step 1"
+    Don't enable step jumping when later steps depend on unfinished required data
+    Don't rely on status color alone,  pair state changes with clear text or messages
+    Don't use workflows for system-driven, measurable processes that do not require user input, use [progress indicators](../progress-indicator/) instead
+  
+
+## Related
+
+- [Breadcrumb](../breadcrumb)
+- [Tabs](../tabs)
+- [Forms layout](../forms-layout)
+- [Progress indicator](../progress-indicator)
+- [Accessibility](../../guidelines/accessibility)
+- [Button labels](../../guidelines/language/menu-functions-and-ui-labels/button-labels.md)
 
 ---
 

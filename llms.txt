@@ -162,6 +162,7 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [User message - Code](https://ix.siemens.io//docs/components/user-message/code.md): Code examples and API documentation for user message.
 - [User message - Usage](https://ix.siemens.io//docs/components/user-message/guide.md): Usage guide for user message.
 - [Workflow - Code](https://ix.siemens.io//docs/components/workflow/code.md): Code examples and API documentation for the ix-workflow-step, ix-workflow-steps
+- [Workflow - Usage](https://ix.siemens.io//docs/components/workflow/guide.md): Usage guide for workflow steps
 - [Code](https://ix.siemens.io//docs/guidelines/accessibility/code.md): Developer-focused accessibility guidance for ix design system, with practical code examples and implementation patterns to meet WCAG requirements a...
 - [Overview](https://ix.siemens.io//docs/guidelines/accessibility/overview.md): Accessibility ensures that digital products are usable by everyone, including people with disabilities. It is crucial for creating inclusive soluti...
 - [Consistent](https://ix.siemens.io//docs/guidelines/cli/consistent.md): CLIs are the same across the whole product, follow our conventions and use our recommended frameworks.
