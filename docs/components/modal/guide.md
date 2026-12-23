@@ -43,6 +43,7 @@ Use custom modals when a task requires immediate attention and the user returns 
         - When pressing the Escape key.
         - If enabled, when clicking outside the modal (on the backdrop).
     - Focus moves into the modal when it opens and returns to the trigger when it closes.
+    - If you hide the close button (`hide-close`) and the first control is at the end of a long modal, focusing it can scroll the beginning out of view. To keep the top visible, add `tabindex="-1"` and `autofocus` to the first heading or paragraph. This lets it receive focus without adding a tab stop.
 - **Overflow:**
     - The modal height increases with content until reaching screen height, then a scrollbar appears.
     - We recommend implementing a sticky footer when content overflows.
