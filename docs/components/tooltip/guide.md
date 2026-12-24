@@ -26,7 +26,8 @@ Use tooltips to clarify the function of familiar icon-only controls or add brief
 
 ![Tooltip behavior](https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Documentation-illustrations?node-id=8196-111&t=PY7WtvFZYEs3ukFT-4)
 
-- **Interaction:** Tooltips appear when users hover over or focus the trigger and disappear when the pointer or focus moves away. By default, tooltips appear immediately and disappear after a short delay. Interactive tooltips stay visible slightly longer so users can move the pointer onto them. Adjust the delays only when needed, e.g. to avoid tooltips appearing while users move the pointer across a dense toolbar.
+- **Interaction:** By default, tooltips open immediately when users hover over or focus a trigger. They close shortly after users move the pointer or focus away. Interactive tooltips stay open a little longer so users can move the pointer onto them.
+- **On dense toolbars**, we recommend a short delay so tooltips don't open as users move the pointer across controls. By default, the next tooltip skips this delay if users hover over or focus another control within 500 ms after the previous tooltip closes.
 - **Overflow:** Tooltips wrap content within their predefined maximum width of 292 px. Their height adapts to the content and has no predefined maximum.
 - **Placement:** The position depends on the trigger element, e.g. a button. By default, tooltips appear above the trigger. When there isn’t enough space for the selected placement, the position is corrected automatically.
 - **Responsiveness:** Touch devices don’t provide a persistent hover state. Tapping a trigger can open its tooltip and activate the trigger’s primary action at the same time.
