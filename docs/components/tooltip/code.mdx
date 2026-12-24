@@ -24,8 +24,13 @@ Use `showDelay` and `hideDelay` to set how long tooltips wait before they open a
 Interactive tooltips wait `150` ms before closing by default. If you change `hideDelay`, give users enough time to move the pointer onto the tooltip. Pressing `Escape` closes tooltips immediately, regardless of `hideDelay`.
 
 ```html
-<ix-button id="delayed-trigger" aria-describedby="asset-tip">Asset details</ix-button>
-<ix-tooltip id="asset-tip" for="#delayed-trigger" show-delay="500" hide-delay="200">
+<ix-button
+  id="delayed-trigger"
+  aria-description="View the asset's location and serial number."
+>
+  Asset details
+</ix-button>
+<ix-tooltip for="#delayed-trigger" show-delay="500" hide-delay="200">
   View the asset's location and serial number.
 </ix-tooltip>
 ```
@@ -46,22 +51,26 @@ In this example, the **Status** tooltip has a `resetDelay` of one second. Focus 
 - If you wait at least one second before pressing `Tab`, the **History** tooltip opens after `800` ms.
 
 ```html
-<ix-button id="status" aria-describedby="status-tip">Status</ix-button>
-<ix-tooltip id="status-tip" for="#status" show-delay="800" reset-delay="1000">
+<ix-button id="status" aria-description="View the current operating state.">
+  Status
+</ix-button>
+<ix-tooltip for="#status" show-delay="800" reset-delay="1000">
   View the current operating state.
 </ix-tooltip>
 
-<ix-button id="history" aria-describedby="history-tip">History</ix-button>
-<ix-tooltip id="history-tip" for="#history" show-delay="800">
+<ix-button id="history" aria-description="View recent maintenance events.">
+  History
+</ix-button>
+<ix-tooltip for="#history" show-delay="800">
   View recent maintenance events.
 </ix-tooltip>
 ```
 
 ## A11y
 
-Set the `aria-describedby` attribute on the trigger element to the tooltip `id` attribute. This allows assistive technologies to establish a logical connection between the trigger and the tooltip.
+When you use `ix-button` as a trigger, set `aria-description` to the tooltip text, as in the [delay examples](#delay). The native button inside the shadow DOM can't resolve an `aria-describedby` reference to a tooltip outside its shadow root.
 
-See examples [above](#basic).
+If the trigger and the description share the same DOM tree, you can use `aria-describedby` on the trigger to reference the ID of the element that contains the description.
 
 [More information](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)
 

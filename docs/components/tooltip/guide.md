@@ -31,7 +31,7 @@ Use tooltips to clarify the function of familiar icon-only controls or add brief
 - **Overflow:** Tooltips wrap content within their predefined maximum width of 292 px. Their height adapts to the content and has no predefined maximum.
 - **Placement:** The position depends on the trigger element, e.g. a button. By default, tooltips appear above the trigger. When there isn’t enough space for the selected placement, the position is corrected automatically.
 - **Responsiveness:** Touch devices don’t provide a persistent hover state. Tapping a trigger can open its tooltip and activate the trigger’s primary action at the same time.
-- **Accessibility:** The `aria-describedby` attribute connects tooltips to their triggers as supplementary descriptions. Accessible names remain separate. Disabled elements don’t receive keyboard focus, so their tooltips don’t appear through focus.
+- **Accessibility:** Give each trigger an accessible name. If a tooltip adds information, provide that text as the trigger's accessible description so users can hear it without waiting for the tooltip to open. Disabled controls don't receive keyboard focus, so keyboard users can't open their tooltips.
 
 ## States
 
