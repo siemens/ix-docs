@@ -39,16 +39,19 @@ Interactive tooltips wait `150` ms before closing by default. If you change `hid
 
 <SinceTag message="6.2.0" />
 
-By default, the next tooltip opens immediately if users hover over or focus its trigger within `500` ms after another tooltip closes.
+When users hover over or focus another trigger while a tooltip is visible, the next tooltip opens immediately. This also works while the first tooltip waits for its `hideDelay` to end.
 
-Use `resetDelay` to change this interval in milliseconds. Each time a tooltip closes, it starts a new interval using its own `resetDelay`. Set `resetDelay` to `0` to make the next tooltip wait for its usual `showDelay`.
+After a tooltip closes, other tooltips skip their `showDelay` for another `500` ms by default. Use `resetDelay` to change this interval in milliseconds. Each time a tooltip closes, it starts a new interval using its own `resetDelay`.
 
-Tooltips use their usual `showDelay` when users reopen them. The next tooltip also keeps its delay if users reach its trigger before the first tooltip closes or after the interval ends.
+Set `resetDelay` to `0` to prevent this tooltip from making other tooltips open immediately. An earlier tooltip's interval can still apply while this tooltip is visible. When this tooltip closes, it clears any remaining interval without starting a new one.
 
-In this example, the **Status** tooltip has a `resetDelay` of one second. Focus **Status** and wait for its tooltip to open. Press `Escape` to close it.
+This behavior applies only to separate `ix-tooltip` elements. If several triggers share one `ix-tooltip`, moving between them still uses its configured `showDelay`.
 
-- If you press `Tab` within one second, the **History** tooltip opens immediately.
-- If you wait at least one second before pressing `Tab`, the **History** tooltip opens after `800` ms.
+In this example, focus **Status** and wait for its tooltip to open. The **Status** tooltip has a `resetDelay` of one second.
+
+- Press `Tab` to open the **History** tooltip immediately.
+- Press `Escape` to close the **Status** tooltip first, then press `Tab` within one second to open **History** immediately.
+- If you wait at least one second after closing **Status** before pressing `Tab`, **History** opens after `800` ms.
 
 ```html
 <ix-button id="status" aria-description="View the current operating state.">
