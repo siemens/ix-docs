@@ -97,7 +97,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'home/releases/roadmap',
         'home/releases/release-version',
-        'home/releases/compatibility-v5',
+        'home/releases/compatibility',
         {
           type: 'link',
           href: 'https://github.com/siemens/ix/releases',
@@ -347,6 +347,10 @@ const sidebars: SidebarsConfig = {
           id: 'components/workflow/index',
           label: 'Workflow',
           items: [
+            {
+              id: 'components/workflow/guide',
+              label: 'Usage',
+            },
             {
               id: 'components/workflow/code',
               label: 'Code',

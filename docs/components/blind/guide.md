@@ -16,7 +16,7 @@ Blinds consist of a header section on the top and a content section below. The h
 
 ## Types
 
-Multiple blinds can be placed below each other to create an accordion. The recommended distance between the blinds is `0.5rem`. Typically, only one blind can be opened within an accordion but users can be allowed to open multiple blinds at a time.
+Multiple blinds can be placed below each other to create an accordion. The recommended distance between the blinds is `--si-sys-sizing-spacing-y-40`. Typically, only one blind can be opened within an accordion but users can be allowed to open multiple blinds at a time.
 
 ![Accordion](https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Pattern-Illustrations?type=design&node-id=2-655&mode=design&t=9faEnH99BaAxqCGM-1)
 
