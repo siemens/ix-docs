@@ -45,9 +45,8 @@ For more information about writing effective helper texts or labels, see our [UX
 :::
 ## Behavior in context
 
-- **Resizing:** The total width of progress indicators is `24rem` by default. Customize it to your context.
 - **Text overflow:** If the helper text or label are too long for the available horizontal space, it has a line-break.
-- **Slot:** Slots in linear progress indicators have a min-width of `2.25rem` to accommodate using values from 0% to 100% without changing the width of the actual bar.
+- **Slot:** Slots in linear progress indicators have a min-width of `--si-sys-sizing-size-80` to accommodate using values from 0% to 100% without changing the width of the actual bar.
 
 ![progress indicator resizing](https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Documentation-illustrations?node-id=5650-16162&t=pq3AmdWOVOjIx4S4-4)
 
