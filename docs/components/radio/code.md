@@ -80,6 +80,29 @@ import { IxRadio } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### radio.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radio example</title>
+  </head>
+  <body>
+    <ix-radio
+      label="256GB SSD storage"
+      value="1"
+      name="storage-256gb"
+    ></ix-radio>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Disabled
 
 ### React Examples
@@ -168,6 +191,30 @@ import { IxRadio } from '@siemens/ix-vue';
     disabled
   ></IxRadio>
 </template>
+```
+
+### HTML Examples
+
+#### radio-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radio disabled example</title>
+  </head>
+  <body>
+    <ix-radio
+      label="2TB SSD storage"
+      value="2048"
+      name="storage-2tb"
+      disabled
+    ></ix-radio>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Group
@@ -323,6 +370,47 @@ import { IxRadio, IxRadioGroup } from '@siemens/ix-vue';
     ></IxRadio>
   </IxRadioGroup>
 </template>
+```
+
+### HTML Examples
+
+#### radio-group.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radio group example</title>
+  </head>
+  <body>
+    <ix-radio-group label="Storage options">
+      <ix-radio
+        label="256GB SSD storage"
+        value="256"
+        name="storage-256gb"
+      ></ix-radio>
+      <ix-radio
+        label="512GB SSD storage"
+        value="512"
+        name="storage-512gb"
+      ></ix-radio>
+      <ix-radio
+        label="1TB SSD storage"
+        value="1024"
+        name="storage-1tb"
+      ></ix-radio>
+      <ix-radio
+        label="2TB SSD storage"
+        value="2048"
+        name="storage-2tb"
+        disabled
+      ></ix-radio>
+    </ix-radio-group>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Validation
@@ -640,6 +728,68 @@ import { IxRadio, IxRadioGroup } from '@siemens/ix-vue';
     </IxRadioGroup>
   </div>
 </template>
+```
+
+### HTML Examples
+
+#### radio-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radio validation example</title>
+  </head>
+  <style>
+    ix-radio-group {
+      margin-bottom: 1rem;
+    }
+  </style>
+  <body>
+    <div>
+      <ix-radio-group label="Storage options">
+        <ix-radio
+          label="256GB SSD storage"
+          value="256"
+          name="storage-256gb"
+          checked
+          class="ix-info"
+          info-text="Storage options might differ in speed."
+        ></ix-radio>
+        <ix-radio
+          label="512GB SSD storage"
+          value="512"
+          name="storage-512gb"
+          class="ix-warning"
+          warning-text="Storage options might not be available."
+        ></ix-radio>
+      </ix-radio-group>
+    </div>
+
+    <div>
+      <ix-radio-group label="Storage options">
+        <ix-radio
+          label="256GB SSD storage"
+          value="256"
+          name="storage-256gb"
+          checked
+          class="ix-valid"
+          valid-text="Storage option is available."
+        ></ix-radio>
+        <ix-radio
+          label="512GB SSD storage"
+          value="512"
+          name="storage-512gb"
+          class="ix-invalid"
+          invalid-text="Storage option is not available."
+        ></ix-radio>
+      </ix-radio-group>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-radio

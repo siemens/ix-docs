@@ -310,6 +310,100 @@ const options = {
 }
 ```
 
+### HTML Examples
+
+#### echarts-line-simple.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts line simple example</title>
+    <link rel="stylesheet" href="./echarts-line-simple.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const data = {
+        weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        value: [150, 230, 224, 218, 135, 147, 260],
+      };
+
+      const options = {
+        xAxis: {
+          type: 'category',
+          data: data.weekdays,
+        },
+        yAxis: {
+          type: 'value',
+        },
+        series: [
+          {
+            data: data.value,
+            type: 'line',
+          },
+        ],
+      };
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(options);
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(options);
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### echarts-line-simple.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
 ## Multi-y-axis line charts
 
 Multi-y-axis line charts are used to compare multiple data series that have different scales or units of measurement. By using multiple y-axes, you can display data with different ranges on the same chart, making it easier to compare trends and relationships between variables. Multi-y-axis line charts are particularly useful when visualizing data with distinct patterns or trends.
@@ -1120,6 +1214,217 @@ onBeforeUnmount(() => {
 }
 ```
 
+### HTML Examples
+
+#### echarts-line-multiple-y-axis.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts line multiple y-axis example</title>
+    <link rel="stylesheet" href="./echarts-line-multiple-y-axis.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        getComputedCSSProperty,
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const months = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
+      ];
+
+      const data = {
+        evaporation: months.map(() => (Math.random() * 100).toFixed(2)),
+        precipitation: months.map(() => (Math.random() * 200).toFixed(2)),
+        temperature: months.map(() => (Math.random() * 30).toFixed(2)),
+      };
+
+      function createYAxis(name, position, color, formatter, offset) {
+        return {
+          type: 'value',
+          name: name,
+          position: position,
+          offset: offset,
+          axisLabel: {
+            formatter: formatter,
+          },
+          axisTick: {
+            lineStyle: {
+              color: color,
+            },
+          },
+          axisLine: {
+            lineStyle: {
+              color: color,
+            },
+          },
+        };
+      }
+
+      function createSeries(name, yAxisIndex, data, color) {
+        return {
+          name: name,
+          type: 'line',
+          yAxisIndex: yAxisIndex,
+          data: data,
+          lineStyle: {
+            color: color,
+          },
+          itemStyle: {
+            color: color,
+          },
+        };
+      }
+
+      function getOptions() {
+        const themeChartList = [
+          getComputedCSSProperty('--si-sys-color-data-categorical-2'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-4'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-1'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-6'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-17'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-5'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-13'),
+          getComputedCSSProperty('--si-sys-color-data-sequential-royal-blue-4'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-8'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-7'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-9'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-11'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-12'),
+          getComputedCSSProperty('--si-sys-color-data-sequential-orange-4'),
+          getComputedCSSProperty('--si-sys-color-data-sequential-orange-1'),
+          getComputedCSSProperty('--si-sys-color-data-sequential-sand-1'),
+          getComputedCSSProperty('--si-sys-color-data-categorical-16'),
+        ];
+
+        return {
+          tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'cross' },
+          },
+          grid: {
+            right: '20%',
+          },
+          legend: {
+            show: true,
+            bottom: 0,
+          },
+          xAxis: [
+            {
+              type: 'category',
+              axisTick: { alignWithLabel: true },
+              data: months,
+            },
+          ],
+          yAxis: [
+            createYAxis(
+              'Evaporation',
+              'right',
+              themeChartList[0],
+              '{value} ml'
+            ),
+            createYAxis(
+              'Precipitation',
+              'right',
+              themeChartList[7],
+              '{value} ml',
+              80
+            ),
+            createYAxis(
+              'Temperature',
+              'left',
+              themeChartList[12],
+              '{value} °C'
+            ),
+          ],
+          series: [
+            createSeries('Evaporation', 0, data.evaporation, themeChartList[0]),
+            createSeries(
+              'Precipitation',
+              1,
+              data.precipitation,
+              themeChartList[7]
+            ),
+            createSeries(
+              'Temperature',
+              2,
+              data.temperature,
+              themeChartList[12]
+            ),
+          ],
+        };
+      }
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(getOptions());
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(getOptions());
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### echarts-line-multiple-y-axis.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
 ## Advanced line charts
 
 Advanced line charts are an enhanced version of basic line charts, designed to provide deeper insights and a more detailed analysis of data trends. These charts often incorporate features such as multiple data series, interactive elements, and additional annotations to highlight key points or events. Advanced line charts can also include trend lines, moving averages and other statistical tools to help identify patterns and correlations.
@@ -1552,6 +1857,143 @@ onBeforeUnmount(() => {
 <template>
   <VueECharts :theme="theme" :option="options" autoresize></VueECharts>
 </template>
+```
+
+#### echarts-line-advanced.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
+### HTML Examples
+
+#### echarts-line-advanced.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts line advanced example</title>
+    <link rel="stylesheet" href="./echarts-line-advanced.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        getComputedCSSProperty,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const dates = Array.from({ length: 2025 - 2013 }, (_, i) =>
+        (2013 + i).toString()
+      );
+
+      const stockData = [
+        77.67, 82.81, 84.09, 91.75, 118.15, 107.48, 99.36, 93.07, 137.18,
+        104.38, 156.48, 168.52,
+      ];
+
+      function getOptions() {
+        return {
+          tooltip: { trigger: 'axis' },
+          xAxis: { type: 'category', data: dates },
+          yAxis: {
+            type: 'value',
+            splitLine: { lineStyle: { type: 'dashed' } },
+          },
+          series: [
+            {
+              type: 'line',
+              data: stockData,
+              smooth: true,
+              lineStyle: { width: 4, shadowBlur: 10 },
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  {
+                    offset: 0,
+                    color: getComputedCSSProperty(
+                      '--si-sys-color-background-accent'
+                    ),
+                  },
+                  { offset: 1, color: 'transparent' },
+                ]),
+              },
+              markPoint: {
+                data: [
+                  {
+                    type: 'max',
+                    name: 'Max',
+                    symbol: 'circle',
+                    symbolSize: 60,
+                  },
+                  {
+                    type: 'min',
+                    name: 'Min',
+                    symbol: 'circle',
+                    symbolSize: 60,
+                  },
+                ],
+                label: {
+                  fontWeight: 'bold',
+                  color: getComputedCSSProperty('--si-sys-color-text-inverse'),
+                },
+              },
+              markLine: {
+                data: [{ type: 'average', name: 'Avg' }],
+                lineStyle: { type: 'dashed' },
+              },
+            },
+          ],
+        };
+      }
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(getOptions());
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(getOptions());
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### echarts-line-advanced.css

@@ -76,6 +76,25 @@ import { IxCheckbox } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### form-checkbox.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form checkbox example</title>
+  </head>
+  <body>
+    <ix-checkbox label="I agree everything" name="agreed"></ix-checkbox>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Disabled
 
 ### React Examples
@@ -144,6 +163,29 @@ import { IxCheckbox } from '@siemens/ix-vue';
 <template>
   <IxCheckbox label="I agree everything" name="agreed" disabled></IxCheckbox>
 </template>
+```
+
+### HTML Examples
+
+#### form-checkbox-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form checkbox disabled example</title>
+  </head>
+  <body>
+    <ix-checkbox
+      label="I agree everything"
+      name="agreed"
+      disabled
+    ></ix-checkbox>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Group
@@ -227,6 +269,28 @@ import { IxCheckbox, IxCheckboxGroup } from '@siemens/ix-vue';
     <IxCheckbox label="I agree with most of it" name="most"></IxCheckbox>
   </IxCheckboxGroup>
 </template>
+```
+
+### HTML Examples
+
+#### form-checkbox-group.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form checkbox group example</title>
+  </head>
+  <body>
+    <ix-checkbox-group label="Terms of something">
+      <ix-checkbox label="I agree everything" name="agreed"></ix-checkbox>
+      <ix-checkbox label="I agree with most of it" name="most"></ix-checkbox>
+    </ix-checkbox-group>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Indeterminate group
@@ -557,6 +621,78 @@ watch(childCheckboxesState, () => {
 }
 ```
 
+### HTML Examples
+
+#### form-checkbox-group-indeterminate.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form checkbox group indeterminate example</title>
+    <link rel="stylesheet" href="./form-checkbox-group-indeterminate.css" />
+  </head>
+  <body>
+    <ix-checkbox-group>
+      <ix-checkbox label="Option group"></ix-checkbox>
+      <ix-checkbox
+        checked
+        label="Sub option one"
+        class="cb-padding"
+      ></ix-checkbox>
+      <ix-checkbox
+        checked
+        label="Another sub option"
+        class="cb-padding"
+      ></ix-checkbox>
+      <ix-checkbox label="Another sub option" class="cb-padding"></ix-checkbox>
+    </ix-checkbox-group>
+
+    <script>
+      (async function () {
+        await customElements.whenDefined('ix-checkbox');
+
+        const [parent, ...children] = Array.from(
+          document.querySelectorAll('ix-checkbox')
+        );
+        const checkboxGroup = document.querySelector('ix-checkbox-group');
+
+        function checkedChange() {
+          const checkedCount = children.filter((cb) => cb.checked).length;
+          const totalCount = children.length;
+          parent.checked = checkedCount === totalCount;
+          parent.indeterminate = checkedCount > 0 && checkedCount < totalCount;
+        }
+        function parentCheckedChange(event) {
+          const { target } = event;
+          event.stopPropagation();
+          target.indeterminate = false;
+
+          const checked = target.checked;
+          children.forEach((cb) => {
+            cb.checked = checked;
+          });
+        }
+
+        checkboxGroup.addEventListener('checkedChange', checkedChange);
+        parent.addEventListener('checkedChange', parentCheckedChange);
+
+        checkedChange();
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### form-checkbox-group-indeterminate.css
+```css
+.cb-padding {
+  padding-left: 1rem;
+}
+```
+
 ## Validation
 
 ### React Examples
@@ -838,6 +974,71 @@ import { IxCheckbox, IxCheckboxGroup } from '@siemens/ix-vue';
   margin-bottom: 1rem;
 }
 </style>
+```
+
+### HTML Examples
+
+#### form-checkbox-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form checkbox validation example</title>
+    <style>
+      .checkbox-group-wrapper {
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="checkbox-group-wrapper">
+      <ix-checkbox-group label="Terms of something" info-text="Info text">
+        <ix-checkbox
+          label="I agree everything"
+          name="agreed"
+          class="ix-info"
+        ></ix-checkbox>
+      </ix-checkbox-group>
+    </div>
+
+    <div class="checkbox-group-wrapper">
+      <ix-checkbox-group label="Terms of something" warning-text="Warning text">
+        <ix-checkbox label="I agree everything" name="agreed"></ix-checkbox>
+        <ix-checkbox
+          label="I disagree everything"
+          name="agreed"
+          class="ix-warning"
+        ></ix-checkbox>
+      </ix-checkbox-group>
+    </div>
+
+    <div class="checkbox-group-wrapper">
+      <ix-checkbox-group label="Terms of something" invalid-text="Invalid text">
+        <ix-checkbox label="I agree everything" name="agreed"></ix-checkbox>
+        <ix-checkbox
+          label="I disagree everything"
+          name="agreed"
+          class="ix-invalid"
+        ></ix-checkbox>
+      </ix-checkbox-group>
+    </div>
+
+    <div class="checkbox-group-wrapper">
+      <ix-checkbox-group label="Terms of something" valid-text="Valid text">
+        <ix-checkbox label="I agree everything" name="agreed"></ix-checkbox>
+        <ix-checkbox
+          label="I disagree everything"
+          name="agreed"
+          class="ix-valid"
+        ></ix-checkbox>
+      </ix-checkbox-group>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-checkbox

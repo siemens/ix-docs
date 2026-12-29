@@ -733,6 +733,234 @@ onBeforeUnmount(() => {
 }
 ```
 
+### HTML Examples
+
+#### echarts-gauge.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts gauge example</title>
+    <link rel="stylesheet" href="./echarts-gauge.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        getComputedCSSProperty,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme, {
+          renderer: 'svg',
+        });
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      let dates = [];
+      for (let year = 2013; year < 2025; year++) {
+        dates.push(year.toString());
+      }
+
+      let value = 45.3;
+
+      function getGaugeColor(value) {
+        if (value > 60)
+          return getComputedCSSProperty('--si-sys-color-background-success');
+        else if (value > 25)
+          return getComputedCSSProperty('--si-sys-color-background-warning');
+        else {
+          return getComputedCSSProperty('--si-sys-color-background-danger');
+        }
+      }
+
+      function getOptions() {
+        return {
+          series: [
+            {
+              id: '1',
+              type: 'gauge',
+              axisLine: {
+                show: true,
+                lineStyle: {
+                  width: 18,
+                  color: [
+                    [
+                      1,
+                      getComputedCSSProperty(
+                        '--si-sys-color-data-sequential-deep-blue-4'
+                      ),
+                    ],
+                  ],
+                },
+              },
+              axisTick: {
+                show: false,
+              },
+              radius: '75%',
+              center: ['50%', '60%'],
+              startAngle: 180,
+              endAngle: 0,
+              splitNumber: 1,
+              splitLine: {
+                show: true,
+              },
+              axisLabel: {
+                show: true,
+                distance: 30,
+                fontSize: 16,
+                color: getComputedCSSProperty('--si-sys-color-text-primary'),
+              },
+              progress: {
+                show: true,
+                overlap: false,
+                width: 35,
+                itemStyle: {
+                  borderMiterLimit: 16,
+                  color: getGaugeColor(value),
+                },
+              },
+              pointer: {
+                show: false,
+              },
+              data: [
+                {
+                  value: value,
+                  title: {
+                    show: false,
+                  },
+                  detail: {
+                    show: true,
+                    offsetCenter: [0, -70],
+                    overflow: 'break',
+                    fontSize: '1.5rem',
+                    width: 250,
+                    lineHeight: 35,
+                    color: getComputedCSSProperty(
+                      '--si-sys-color-text-secondary'
+                    ),
+                    formatter: '{value}Mbps \nNetwork Speed',
+                  },
+                  pointer: {
+                    show: false,
+                  },
+                },
+              ],
+            },
+            {
+              id: '2',
+              type: 'gauge',
+              splitLine: {
+                show: false,
+              },
+              axisTick: {
+                show: false,
+              },
+              axisLabel: {
+                show: false,
+              },
+              axisLine: {
+                show: true,
+                lineStyle: {
+                  width: 5,
+                  color: [
+                    [
+                      0.25,
+                      getComputedCSSProperty(
+                        '--si-sys-color-background-danger'
+                      ),
+                    ],
+                    [
+                      0.6,
+                      getComputedCSSProperty(
+                        '--si-sys-color-background-warning'
+                      ),
+                    ],
+                    [
+                      1,
+                      getComputedCSSProperty(
+                        '--si-sys-color-background-success'
+                      ),
+                    ],
+                  ],
+                },
+              },
+              radius: '80%',
+              center: ['50%', '60%'],
+              startAngle: 180,
+              endAngle: 0,
+            },
+          ],
+        };
+      }
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      function waitForThemeAndInit(retries = 100) {
+        if (retries <= 0) {
+          return;
+        }
+
+        const colorValue = getComputedCSSProperty(
+          '--si-sys-color-text-primary'
+        );
+        if (!colorValue || colorValue.trim() === '') {
+          requestAnimationFrame(() => waitForThemeAndInit(retries - 1));
+          return;
+        }
+
+        var myChart = initChart(getOptions());
+
+        const disposer = themeSwitcher.themeChanged.on(() => {
+          myChart.dispose();
+          myChart = initChart(getOptions());
+        });
+
+        window.onresize = function () {
+          myChart.resize();
+        };
+
+        window.addEventListener('unload', () => {
+          disposer.dispose();
+        });
+      }
+      waitForThemeAndInit();
+    </script>
+  </body>
+</html>
+```
+
+#### echarts-gauge.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
 ## Circle gauge charts
 
 Circle gauge charts, also known as radial progress charts or circular progress bars, are a visually appealing way to represent data and track progress towards a goal. These charts use a circle to display the percentage of completion, making it easy to quickly grasp the status of a project or task. The circle is typically filled in proportion to the progress made, with the center often displaying the percentage value.
@@ -1305,6 +1533,165 @@ onBeforeUnmount(() => {
 }
 ```
 
+### HTML Examples
+
+#### echarts-progress-circle.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts progress circle example</title>
+    <link rel="stylesheet" href="./echarts-progress-circle.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts-gauge"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        getComputedCSSProperty,
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const value = 68;
+
+      function getOptions() {
+        return {
+          series: [
+            {
+              id: '1',
+              type: 'gauge',
+              axisLine: {
+                show: true,
+                lineStyle: {
+                  width: 15,
+                  color: [
+                    [
+                      1,
+                      getComputedCSSProperty(
+                        '--si-sys-color-data-sequential-deep-blue-4'
+                      ),
+                    ],
+                  ],
+                },
+              },
+              axisTick: {
+                show: false,
+              },
+              radius: '100%',
+              startAngle: 90,
+              endAngle: -270,
+              splitLine: {
+                show: false,
+              },
+              axisLabel: {
+                show: false,
+              },
+              progress: {
+                show: true,
+                overlap: false,
+                width: 35,
+                itemStyle: {
+                  borderMiterLimit: 16,
+                  color: getComputedCSSProperty(
+                    '--si-sys-color-background-success'
+                  ),
+                },
+              },
+              pointer: {
+                show: false,
+              },
+              data: [
+                {
+                  value: value,
+                  detail: {
+                    offsetCenter: [0, 0],
+                    fontSize: '2rem',
+                    fontWeight: 'normal',
+                    color: getComputedCSSProperty(
+                      '--si-sys-color-text-secondary'
+                    ),
+                    rich: {
+                      valueStyle: {
+                        fontSize: '2rem',
+                        color: getComputedCSSProperty(
+                          '--si-sys-color-text-secondary'
+                        ),
+                        fontWeight: 'bold',
+                      },
+                      textStyle: {
+                        fontSize: '1.5rem',
+                        color: getComputedCSSProperty(
+                          '--si-sys-color-text-secondary'
+                        ),
+                      },
+                    },
+                    formatter: `{valueStyle|{value}}/100\n{textStyle|completed}`,
+                  },
+                  pointer: {
+                    show: false,
+                  },
+                },
+              ],
+            },
+          ],
+        };
+      }
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(getOptions());
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(getOptions());
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### echarts-progress-circle.css
+```css
+.echarts-gauge {
+  position: relative;
+  width: 100%;
+  height: 20rem;
+  padding-top: 3rem;
+}
+```
+
 ## Arc gauge charts
 
 Arc gauge charts, also known as semi-circular progress bars, are a dynamic way to visualize data and track progress. Unlike circle charts, arc gauge charts use a semi-circle or arc to represent the percentage of completion. This design can be particularly effective in dashboards and user interfaces where users need a clear and engaging visual representation but space is limited.
@@ -1817,6 +2204,153 @@ onBeforeUnmount(() => {
     class="echarts-gauge"
   ></VueECharts>
 </template>
+```
+
+#### echarts-progress-arc.css
+```css
+.echarts-gauge {
+  position: relative;
+  width: 100%;
+  height: 20rem;
+  padding-top: 3rem;
+}
+```
+
+### HTML Examples
+
+#### echarts-progress-arc.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts progress arc example</title>
+    <link rel="stylesheet" href="./echarts-progress-arc.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts-gauge"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        getComputedCSSProperty,
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const value = 68;
+
+      function getOptions() {
+        return {
+          series: [
+            {
+              id: '1',
+              type: 'gauge',
+              axisLine: {
+                show: true,
+                lineStyle: {
+                  width: 15,
+                  color: [
+                    [
+                      1,
+                      getComputedCSSProperty(
+                        '--si-sys-color-data-sequential-deep-blue-4'
+                      ),
+                    ],
+                  ],
+                },
+              },
+              axisTick: {
+                show: false,
+              },
+              radius: '100%',
+              startAngle: 200,
+              endAngle: -20,
+              splitLine: {
+                show: false,
+              },
+              axisLabel: {
+                show: false,
+              },
+              progress: {
+                show: true,
+                overlap: false,
+                width: 35,
+                itemStyle: {
+                  borderMiterLimit: 16,
+                  color: getComputedCSSProperty(
+                    '--si-sys-color-background-success'
+                  ),
+                },
+              },
+              pointer: {
+                show: false,
+              },
+              data: [
+                {
+                  value: value,
+                  detail: {
+                    offsetCenter: [0, 0],
+                    overflow: 'break',
+                    fontSize: '2rem',
+                    fontWeight: 'normal',
+                    color: getComputedCSSProperty(
+                      '--si-sys-color-text-secondary'
+                    ),
+                    width: 250,
+                    lineHeight: 35,
+                    formatter: '{value} / 100 \n completed',
+                  },
+                  pointer: {
+                    show: false,
+                  },
+                },
+              ],
+            },
+          ],
+        };
+      }
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(getOptions());
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(getOptions());
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### echarts-progress-arc.css

@@ -168,6 +168,64 @@ import { iconCheckboxes } from '@siemens/ix-icons/icons';
 </template>
 ```
 
+### HTML Examples
+
+#### application-header.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application header example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconCheckboxes } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconCheckboxes,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-application-header name="My Application">
+      <div class="placeholder-logo" slot="logo"></div>
+
+      <ix-icon-button
+        aria-label="Button 1"
+        variant="tertiary"
+        icon="checkboxes"
+      ></ix-icon-button>
+      <ix-icon-button
+        aria-label="Button 2"
+        variant="tertiary"
+        icon="checkboxes"
+      ></ix-icon-button>
+      <ix-icon-button
+        aria-label="Button 3"
+        variant="tertiary"
+        icon="checkboxes"
+      ></ix-icon-button>
+
+      <ix-dropdown-button variant="subtle-tertiary" label="Select config">
+        <ix-dropdown-item label="Config 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Config 2"></ix-dropdown-item>
+        <ix-dropdown-item label="Config 3"></ix-dropdown-item>
+      </ix-dropdown-button>
+
+      <ix-avatar
+        aria-label="John Doe"
+        username="John Doe"
+        extra="Administrator"
+      >
+        <ix-dropdown-item label="Action 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Action 2"></ix-dropdown-item>
+      </ix-avatar>
+    </ix-application-header>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Avatar
 
 Enhance the interactivity of your application-header by placing the avatar component as part of the content. This not only makes the avatar clickable, but also enables the addition of dropdown-item's directly within the avatar component.

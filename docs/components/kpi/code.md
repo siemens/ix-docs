@@ -215,6 +215,63 @@ import { IxKpi } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### kpi.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kpi example</title>
+    <link rel="stylesheet" href="./kpi.css" />
+  </head>
+  <body>
+    <div class="example">
+      <ix-kpi label="Motor speed" value="Nominal"></ix-kpi>
+      <ix-kpi label="Motor speed" value="122.6" unit="rpm"></ix-kpi>
+      <ix-kpi label="Motor speed" value="122.6" state="warning"></ix-kpi>
+      <ix-kpi label="Motor speed" value="122.6" state="danger"></ix-kpi>
+      <ix-kpi label="Motor speed" value="122.6" state="caution"></ix-kpi>
+      <ix-kpi label="Motor speed" value="122.6" state="success"></ix-kpi>
+      <ix-kpi label="Motor speed" value="122.6" state="information"></ix-kpi>
+      <ix-kpi label="Motor speed" value="122.6" state="accent"></ix-kpi>
+      <ix-kpi label="Motor speed" value="122.6" state="critical"></ix-kpi>
+
+      <ix-kpi
+        label="Motor speed"
+        value="Nominal"
+        orientation="vertical"
+      ></ix-kpi>
+      <ix-kpi
+        label="Motor speed"
+        value="122.6"
+        unit="rpm"
+        state="danger"
+        orientation="vertical"
+      ></ix-kpi>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### kpi.css
+```css
+.kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  max-width: 20rem;
+}
+
+.kpi > ix-kpi {
+  margin: 0.5rem;
+}
+```
+
 ## API for ix-kpi
 
 Figma main component ID: `423:3986` (node ID of the matching main component in the IX Figma library; use it to map Figma design specs to this component).

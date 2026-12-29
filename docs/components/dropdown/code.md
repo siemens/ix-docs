@@ -125,6 +125,32 @@ import {
 </template>
 ```
 
+### HTML Examples
+
+#### dropdown.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropdown example</title>
+  </head>
+  <body>
+    <ix-button id="triggerId">Open</ix-button>
+    <ix-dropdown trigger="triggerId">
+      <ix-dropdown-header label="Category"></ix-dropdown-header>
+      <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      <ix-dropdown-item label="Item 3"></ix-dropdown-item>
+      <ix-dropdown-item label="Item 4"></ix-dropdown-item>
+      <ix-divider></ix-divider>
+      <ix-dropdown-item label="Item 5"></ix-dropdown-item>
+    </ix-dropdown>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Dropdown with icon
 
 ### React Examples
@@ -212,6 +238,42 @@ import { IxButton, IxDropdown, IxDropdownItem } from '@siemens/ix-vue';
     <IxDropdownItem label="Item 3" :icon="iconBulb"></IxDropdownItem>
   </IxDropdown>
 </template>
+```
+
+### HTML Examples
+
+#### dropdown-icon.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropdown icon example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconStar,
+        iconBulb,
+        iconDocument,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconStar,
+        iconBulb,
+        iconDocument,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-button id="iconTriggerId">Open</ix-button>
+    <ix-dropdown trigger="iconTriggerId">
+      <ix-dropdown-item label="Item 1" icon="star"></ix-dropdown-item>
+      <ix-dropdown-item label="Item 2" icon="document"></ix-dropdown-item>
+      <ix-dropdown-item label="Item 3" icon="bulb"></ix-dropdown-item>
+    </ix-dropdown>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Dropdown with quick actions menu
@@ -381,6 +443,55 @@ import {
 </template>
 ```
 
+### HTML Examples
+
+#### dropdown-quick-actions.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropdown quick actions example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconCut,
+        iconBulb,
+        iconTrashcan,
+        iconStar,
+        iconDocument,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconCut,
+        iconBulb,
+        iconTrashcan,
+        iconStar,
+        iconDocument,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-button id="iconTriggerId">Open</ix-button>
+
+    <ix-dropdown trigger="iconTriggerId">
+      <ix-dropdown-quick-actions>
+        <ix-icon-button variant="tertiary" icon="cut"></ix-icon-button>
+        <ix-icon-button variant="tertiary" icon="bulb"></ix-icon-button>
+        <ix-icon-button variant="tertiary" icon="trashcan"></ix-icon-button>
+      </ix-dropdown-quick-actions>
+
+      <ix-divider></ix-divider>
+
+      <ix-dropdown-item icon="star" label="Item 1"></ix-dropdown-item>
+      <ix-dropdown-item icon="document" label="Item 2"></ix-dropdown-item>
+      <ix-dropdown-item icon="bulb" label="Item 3"></ix-dropdown-item>
+    </ix-dropdown>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Dropdown with submenu
 
 ### React Examples
@@ -491,6 +602,47 @@ import { IxButton, IxDropdown, IxDropdownItem } from '@siemens/ix-vue';
     </IxDropdown>
   </div>
 </template>
+```
+
+### HTML Examples
+
+#### dropdown-submenu.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropdown submenu example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconStar,
+        iconDocument,
+        iconBulb,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconStar,
+        iconDocument,
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-button id="iconTriggerId">Open</ix-button>
+    <ix-dropdown trigger="iconTriggerId">
+      <ix-dropdown-item id="submenuTrigger" label="Submenu"></ix-dropdown-item>
+      <ix-dropdown-item icon="star" label="Item 1"></ix-dropdown-item>
+      <ix-dropdown-item icon="document" label="Item 2"></ix-dropdown-item>
+      <ix-dropdown-item icon="bulb" label="Item 3"></ix-dropdown-item>
+    </ix-dropdown>
+    <ix-dropdown trigger="submenuTrigger" placement="right-start">
+      <ix-dropdown-item icon="star" label="Item 1"></ix-dropdown-item>
+      <ix-dropdown-item icon="document" label="Item 2"></ix-dropdown-item>
+    </ix-dropdown>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Open a dropdown at a pointer location (e.g. context menu)

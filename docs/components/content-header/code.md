@@ -103,6 +103,32 @@ import { IxButton, IxContentHeader } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### content-header.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content header example</title>
+  </head>
+  <body>
+    <ix-content-header
+      has-back-button
+      header-title="Content title"
+      header-subtitle="Subtitle"
+    >
+      <ix-button variant="tertiary">Button1</ix-button>
+      <ix-button variant="tertiary">Button2</ix-button>
+      <ix-button variant="tertiary">Button3</ix-button>
+    </ix-content-header>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## No back button
 
 ### React Examples
@@ -230,6 +256,51 @@ import { IxContentHeader, IxIconButton } from '@siemens/ix-vue';
     </IxIconButton>
   </IxContentHeader>
 </template>
+```
+
+### HTML Examples
+
+#### content-header-no-back.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content header no back example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconPen,
+        iconTrashcan,
+        iconContextMenu,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconPen,
+        iconTrashcan,
+        iconContextMenu,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-content-header
+      variant="subtle-primary"
+      header-title="Content title"
+      header-subtitle="Subtitle"
+    >
+      <ix-icon-button icon="pen" variant="tertiary">
+        Button1
+      </ix-icon-button>
+      <ix-icon-button icon="trashcan" variant="tertiary">
+        Button2
+      </ix-icon-button>
+      <ix-icon-button icon="context-menu" variant="tertiary">
+        Button3
+      </ix-icon-button>
+    </ix-content-header>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## With header slot
@@ -372,6 +443,51 @@ import { iconInfo } from '@siemens/ix-icons/icons';
 }
 ```
 
+### HTML Examples
+
+#### content-header-with-slot.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content header with header slot examples</title>
+    <link rel="stylesheet" href="./content-header-with-slot.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconInfo } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconInfo,
+      });
+    </script>
+  </head>
+  <body>
+    <div>
+      <ix-content-header
+        has-back-button
+        header-title="Content title"
+        header-subtitle="Subtitle"
+      >
+        <ix-pill slot="header" icon="info" class="margin-top">Label</ix-pill>
+        <ix-button variant="tertiary">Button1</ix-button>
+        <ix-button variant="tertiary">Button2</ix-button>
+        <ix-button variant="tertiary">Button3</ix-button>
+      </ix-content-header>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### content-header-with-slot.css
+```css
+.margin-top {
+  margin-top: 0.375rem;
+}
+```
+
 ## Truncated text
 
 Titles and subtitles wrap by default when space is limited. Set `textOverflow` to `ellipsis` when the header must retain a compact height.
@@ -475,6 +591,33 @@ import { IxButton, IxContentHeader } from '@siemens/ix-vue';
     <IxButton variant="tertiary">Button3</IxButton>
   </IxContentHeader>
 </template>
+```
+
+### HTML Examples
+
+#### content-header-text-overflow.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content header text overflow example</title>
+  </head>
+  <body>
+    <ix-content-header
+      has-back-button
+      header-title="Content title that remains compact when horizontal space is limited"
+      header-subtitle="Supporting context is truncated independently when space is limited"
+      text-overflow="ellipsis"
+    >
+      <ix-button variant="tertiary">Button1</ix-button>
+      <ix-button variant="tertiary">Button2</ix-button>
+      <ix-button variant="tertiary">Button3</ix-button>
+    </ix-content-header>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-content-header

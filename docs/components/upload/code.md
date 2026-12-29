@@ -59,6 +59,24 @@ import { IxUpload } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### upload.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload example</title>
+  </head>
+  <body>
+    <ix-upload></ix-upload>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## API for ix-upload
 
 Figma main component ID: `1028:14676` (node ID of the matching main component in the IX Figma library; use it to map Figma design specs to this component).

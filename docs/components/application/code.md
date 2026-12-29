@@ -165,6 +165,47 @@ import {
 </template>
 ```
 
+### HTML Examples
+
+#### application.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application example</title>
+  </head>
+  <body>
+    <ix-application skip-link-main-target="main-content">
+      <ix-application-header name="My Application">
+        <div class="placeholder-logo" slot="logo"></div>
+      </ix-application-header>
+
+      <ix-menu>
+        <ix-menu-item>Item 1</ix-menu-item>
+        <ix-menu-item>Item 2</ix-menu-item>
+      </ix-menu>
+
+      <ix-content id="main-content" tabindex="-1">
+        <ix-content-header slot="header" header-title="My Content Page">
+        </ix-content-header>
+      </ix-content>
+      <button slot="bottom">Footer action</button>
+    </ix-application>
+
+    <script type="module">
+      (async () => {
+        await window.customElements.whenDefined('ix-application');
+        const menu = document.querySelector('ix-application');
+        menu.breakpoints = ['md'];
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Skip links
 
 `ix-application` includes a skip-link list with no configuration required. The list is the first focusable content owned by `ix-application`; focusable document content rendered before the component remains before it in the tab order. The links remain visually hidden until they receive focus. Moving focus between them replaces the visible link at the same top-start position, and the list does not create an additional navigation landmark.
@@ -512,6 +553,73 @@ export default {
 </template>
 ```
 
+### HTML Examples
+
+#### application-breakpoints.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application breakpoints example</title>
+  </head>
+  <body>
+    <ix-application application-name="Application name">
+      <ix-application-header name="My Application">
+        <div class="placeholder-logo" slot="logo"></div>
+
+        <ix-dropdown-button variant="subtle-tertiary" label="Select config">
+          <ix-dropdown-item label="Config 1"></ix-dropdown-item>
+          <ix-dropdown-item label="Config 2"></ix-dropdown-item>
+          <ix-dropdown-item label="Config 3"></ix-dropdown-item>
+        </ix-dropdown-button>
+
+        <ix-avatar>
+          <ix-dropdown-item label="Action 1"></ix-dropdown-item>
+          <ix-dropdown-item label="Action 2"></ix-dropdown-item>
+          <ix-dropdown-item label="Action 3"></ix-dropdown-item>
+        </ix-avatar>
+      </ix-application-header>
+
+      <ix-menu>
+        <ix-menu-item>Item 1</ix-menu-item>
+        <ix-menu-item>Item 2</ix-menu-item>
+      </ix-menu>
+
+      <ix-content>
+        <ix-content-header slot="header" header-title="Choose breakpoint">
+        </ix-content-header>
+        <ix-radio-group id="radio-group" value="md">
+          <ix-radio value="sm" label="Small"></ix-radio>
+          <ix-radio value="md" label="Medium"></ix-radio>
+          <ix-radio value="lg" label="Large"></ix-radio>
+        </ix-radio-group>
+      </ix-content>
+    </ix-application>
+
+    <script type="module">
+      (async () => {
+        const validBreakpoints = new Set(['sm', 'md', 'lg']);
+        await globalThis.customElements.whenDefined('ix-application');
+        await globalThis.customElements.whenDefined('ix-radio-group');
+
+        const nav = document.querySelector('ix-application');
+        nav.breakpoints = ['md'];
+
+        const radioGroup = document.getElementById('radio-group');
+        radioGroup.addEventListener('valueChange', ({ detail }) => {
+          if (validBreakpoints.has(detail)) {
+            nav.breakpoints = [detail];
+          }
+        });
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Application switch
 
 The navigation to another application is implemented via `window.open` (https://developer.mozilla.org/en-US/docs/Web/API/Window/open). Therefore you can control if the navigation should happen inside the current browser context `target: '_self'` or inside a new tab `target: '_blank'` (more information about target can be found [here](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target))
@@ -838,6 +946,98 @@ const appSwitchConfig: AppSwitchConfiguration = {
 </template>
 ```
 
+### HTML Examples
+
+#### application-app-switch.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application app switch example</title>
+  </head>
+  <body>
+    <ix-application>
+      <ix-application-header name="Calculator App">
+        <placeholder-logo slot="logo"></placeholder-logo>
+
+        <ix-dropdown-button variant="subtle-tertiary" label="Select config">
+          <ix-dropdown-item label="Config 1"></ix-dropdown-item>
+          <ix-dropdown-item label="Config 2"></ix-dropdown-item>
+          <ix-dropdown-item label="Config 3"></ix-dropdown-item>
+        </ix-dropdown-button>
+
+        <ix-avatar>
+          <ix-dropdown-item label="Action 1"></ix-dropdown-item>
+          <ix-dropdown-item label="Action 2"></ix-dropdown-item>
+          <ix-dropdown-item label="Action 3"></ix-dropdown-item>
+        </ix-avatar>
+      </ix-application-header>
+
+      <ix-menu>
+        <ix-menu-item>Item 1</ix-menu-item>
+        <ix-menu-item>Item 2</ix-menu-item>
+      </ix-menu>
+
+      <ix-content>
+        <ix-content-header slot="header" header-title="My Content Page">
+        </ix-content-header>
+      </ix-content>
+    </ix-application>
+
+    <script type="module">
+      const application = document.querySelector('ix-application');
+      application.appSwitchConfig = {
+        i18nAppSwitch: 'Switch to Application',
+        currentAppId: 'demo-app-2',
+        apps: [
+          {
+            id: 'demo-app-1',
+            name: 'Floor App',
+            iconSrc: 'https://www.svgrepo.com/show/530661/genetic-data.svg',
+            url: 'https://ix.siemens.io/',
+            description: 'Example description for Floor app',
+            target: '_self',
+          },
+          {
+            id: 'demo-app-2',
+            name: 'Calculator App',
+            iconSrc: 'https://www.svgrepo.com/show/530661/genetic-data.svg',
+            url: 'https://ix.siemens.io/',
+            description: 'Example description for Calculator app',
+            target: '_self',
+          },
+        ],
+      };
+    </script>
+
+    <script type="module">
+      import {
+        pulseOnElement,
+        waitForElement,
+        getElementPosition,
+      } from './utils.js';
+
+      pulseOnElement(() =>
+        document
+          .querySelector('ix-application-header')
+          .shadowRoot.querySelector('ix-icon-button.app-switch')
+      );
+    </script>
+
+    <script type="module">
+      (async () => {
+        await window.customElements.whenDefined('ix-application');
+        const menu = document.querySelector('ix-application');
+        menu.breakpoints = ['md'];
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Application advanced
 
 ### React Examples
@@ -1153,6 +1353,90 @@ const activeContent = ref('home');
     </IxContent>
   </IxApplication>
 </template>
+```
+
+### HTML Examples
+
+#### application-advanced.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application advanced example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconAlarmBell,
+        iconHome,
+        iconPiechart,
+        iconPlant,
+        iconNetworkDevice,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconAlarmBell,
+        iconHome,
+        iconPiechart,
+        iconPlant,
+        iconNetworkDevice,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-application>
+      <ix-application-header name="My Application">
+        <div class="placeholder-logo" slot="logo"></div>
+        <ix-avatar username="Example User" extra="Additional info"></ix-avatar>
+      </ix-application-header>
+
+      <ix-menu>
+        <ix-menu-item home icon="home" active>Home</ix-menu-item>
+        <ix-menu-item icon="alarm-bell">Alarm</ix-menu-item>
+        <ix-menu-category icon="piechart" label="Analysis">
+          <ix-menu-item icon="plant">Plant</ix-menu-item>
+          <ix-menu-item icon="network-device">Network</ix-menu-item>
+        </ix-menu-category>
+        <ix-menu-settings suppress-legacy-tabs></ix-menu-settings>
+        <ix-menu-about suppress-legacy-tabs></ix-menu-about>
+      </ix-menu>
+
+      <ix-content>
+        <ix-content-header
+          id="contentHeaderId"
+          header-title="Example home content"
+        ></ix-content-header>
+      </ix-content>
+    </ix-application>
+
+    <script type="module">
+      (async function () {
+        await window.customElements.whenDefined('ix-menu');
+        const menuItems = document.querySelectorAll('ix-menu-item');
+
+        function registerClickListener(itemElement) {
+          itemElement.addEventListener('click', () => {
+            for (const item of menuItems) {
+              item.removeAttribute('active');
+            }
+
+            itemElement.setAttribute('active', '');
+            document
+              .getElementById('contentHeaderId')
+              .setAttribute(
+                'header-title',
+                `Example ${itemElement.innerText.toLowerCase()} content`
+              );
+          });
+        }
+        for (const element of menuItems) {
+          registerClickListener(element);
+        }
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-application

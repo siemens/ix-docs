@@ -63,6 +63,24 @@ import { IxExpandingSearch } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### expanding-search.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expanding search example</title>
+  </head>
+  <body>
+    <ix-expanding-search placeholder="Search..."></ix-expanding-search>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## API for ix-expanding-search
 
 Figma main component ID: `680:9354` (node ID of the matching main component in the IX Figma library; use it to map Figma design specs to this component).

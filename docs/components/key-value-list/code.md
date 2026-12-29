@@ -113,6 +113,42 @@ import { IxKeyValue, IxKeyValueList } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### key-value-list.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value list example</title>
+  </head>
+  <body>
+    <ix-key-value-list>
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+    </ix-key-value-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## With custom value
 
 ### React Examples
@@ -296,6 +332,59 @@ import { IxKeyValue, IxKeyValueList } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### key-value-list-with-custom-value.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value list with custom value example</title>
+    <link rel="stylesheet" href="./key-value-list-with-custom-value.css" />
+  </head>
+  <body>
+    <ix-key-value-list>
+      <ix-key-value label="Label" label-position="left">
+        <input
+          class="ix-form-control"
+          placeholder="Enter text here"
+          type="text"
+          slot="custom-value"
+        />
+      </ix-key-value>
+
+      <ix-key-value label="Label" label-position="left">
+        <input
+          class="ix-form-control"
+          placeholder="Enter text here"
+          type="text"
+          slot="custom-value"
+        />
+      </ix-key-value>
+
+      <ix-key-value label="Label" label-position="left">
+        <input
+          class="ix-form-control"
+          placeholder="Enter text here"
+          type="text"
+          slot="custom-value"
+        />
+      </ix-key-value>
+    </ix-key-value-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### key-value-list-with-custom-value.css
+```css
+.ix-form-control {
+  width: 100% !important;
+}
+```
+
 ## With icon
 
 ### React Examples
@@ -439,6 +528,52 @@ import { IxKeyValue, IxKeyValueList } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### key-value-list-with-icon.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value list with icon example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconLocation } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconLocation,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-key-value-list>
+      <ix-key-value
+        icon="location"
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+
+      <ix-key-value
+        icon="location"
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+
+      <ix-key-value
+        icon="location"
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+    </ix-key-value-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Striped
 
 ### React Examples
@@ -542,6 +677,42 @@ import { IxKeyValue, IxKeyValueList } from '@siemens/ix-vue';
     <IxKeyValue label="Label" label-position="left" value="Value"></IxKeyValue>
   </IxKeyValueList>
 </template>
+```
+
+### HTML Examples
+
+#### key-value-list-striped.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value list striped example</title>
+  </head>
+  <body>
+    <ix-key-value-list striped="true">
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+    </ix-key-value-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Without divider
@@ -649,6 +820,42 @@ import { IxKeyValue, IxKeyValueList } from '@siemens/ix-vue';
     <IxKeyValue label="Label" label-position="left" value="Value"></IxKeyValue>
   </IxKeyValueList>
 </template>
+```
+
+### HTML Examples
+
+#### key-value-list-without-divider.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="classic" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value list without divider example</title>
+  </head>
+  <body>
+    <ix-key-value-list hide-dividers>
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+
+      <ix-key-value
+        label="Label"
+        label-position="left"
+        value="Value"
+      ></ix-key-value>
+    </ix-key-value-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-key-value-list

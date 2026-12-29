@@ -743,6 +743,197 @@ const options: EChartsOption = {
 }
 ```
 
+### HTML Examples
+
+#### echarts.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts example</title>
+    <link rel="stylesheet" href="./echarts.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const options = {
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: {
+            type: 'shadow',
+          },
+        },
+        legend: {
+          icon: 'rect',
+          bottom: 0,
+        },
+        grid: {
+          left: '3%',
+          right: '4%',
+          bottom: '7%',
+          containLabel: true,
+        },
+        xAxis: [
+          {
+            type: 'category',
+            data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          },
+        ],
+        yAxis: [
+          {
+            type: 'value',
+          },
+        ],
+        series: [
+          {
+            name: 'Direct',
+            type: 'bar',
+            emphasis: {
+              focus: 'series',
+            },
+            data: [320, 332, 301, 334, 390, 330, 320],
+          },
+          {
+            name: 'Email',
+            type: 'bar',
+            stack: 'Ad',
+            emphasis: {
+              focus: 'series',
+            },
+            data: [120, 132, 101, 134, 90, 230, 210],
+          },
+          {
+            name: 'Union Ads',
+            type: 'bar',
+            stack: 'Ad',
+            emphasis: {
+              focus: 'series',
+            },
+            data: [220, 182, 191, 234, 290, 330, 310],
+          },
+          {
+            name: 'Video Ads',
+            type: 'bar',
+            stack: 'Ad',
+            emphasis: {
+              focus: 'series',
+            },
+            data: [150, 232, 201, 154, 190, 330, 410],
+          },
+          {
+            name: 'Search Engine',
+            type: 'bar',
+            data: [862, 1018, 964, 1026, 1679, 1600, 1570],
+            emphasis: {
+              focus: 'series',
+            },
+            markLine: {
+              lineStyle: {
+                type: 'dashed',
+              },
+              data: [[{ type: 'min' }, { type: 'max' }]],
+            },
+          },
+          {
+            name: 'Baidu',
+            type: 'bar',
+            barWidth: 5,
+            stack: 'Search Engine',
+            emphasis: {
+              focus: 'series',
+            },
+            data: [620, 732, 701, 734, 1090, 1130, 1120],
+          },
+          {
+            name: 'Google',
+            type: 'bar',
+            stack: 'Search Engine',
+            emphasis: {
+              focus: 'series',
+            },
+            data: [120, 132, 101, 134, 290, 230, 220],
+          },
+          {
+            name: 'Bing',
+            type: 'bar',
+            stack: 'Search Engine',
+            emphasis: {
+              focus: 'series',
+            },
+            data: [60, 72, 71, 74, 190, 130, 110],
+          },
+          {
+            name: 'Others',
+            type: 'bar',
+            stack: 'Search Engine',
+            emphasis: {
+              focus: 'series',
+            },
+            data: [62, 82, 91, 84, 109, 110, 120],
+          },
+        ],
+      };
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(options);
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(options);
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### echarts.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
 ## Loading indicators
 
 A loading indicator provides users with visual feedback that the chart is being processed and will be displayed shortly. The loading indicator should be displayed when the chart is loading data or performing a long-running operation.
@@ -1097,6 +1288,156 @@ const options = {
     <VueECharts :theme="theme" :option="options" autoresize></VueECharts>
   </div>
 </template>
+```
+
+#### echarts-empty-state.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
+### HTML Examples
+
+#### echarts-empty-state.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts empty state example</title>
+    <link rel="stylesheet" href="./echarts-empty-state.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconInfo } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconInfo,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="echarts">
+      <div id="empty-state-container" class="empty-state-container">
+        <ix-empty-state
+          class="empty-state"
+          header="No elements available"
+          description="Failed to retrieve data"
+          icon="info"
+          action="Try again"
+        ></ix-empty-state>
+      </div>
+      <div class="echarts" id="main"></div>
+    </div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      function toggleOverlay() {
+        const overlay = document.getElementById('empty-state-container');
+        if (overlay.style.display === 'block') {
+          overlay.style.display = 'none';
+        } else {
+          overlay.style.display = 'block';
+        }
+      }
+
+      async function loadData(chart) {
+        toggleOverlay();
+        chart.showLoading({
+          text: 'Loading...',
+          textStyle: {
+            fontSize: 30,
+          },
+        });
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        chart.hideLoading();
+        toggleOverlay();
+      }
+
+      const data = {
+        weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        value: [],
+      };
+
+      const options = {
+        xAxis: {
+          type: 'category',
+          data: data.weekdays,
+        },
+        yAxis: {
+          type: 'value',
+        },
+        series: [
+          {
+            data: data.value,
+            type: 'line',
+          },
+        ],
+      };
+
+      const overlay = document.getElementById('empty-state-container');
+      if (data.value.length === 0) {
+        overlay.style.display = 'block';
+      } else {
+        overlay.style.display = 'none';
+      }
+
+      registerTheme(echarts);
+
+      var myChart = initChart(options);
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(options);
+      });
+
+      (async function () {
+        await window.customElements.whenDefined('ix-empty-state');
+        const emptyState = document.querySelector('ix-empty-state');
+
+        emptyState.addEventListener('actionClick', (event) =>
+          loadData(myChart)
+        );
+      })();
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### echarts-empty-state.css

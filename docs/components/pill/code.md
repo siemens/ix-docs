@@ -301,6 +301,81 @@ ix-pill {
 }
 ```
 
+### HTML Examples
+
+#### pill.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pill example</title>
+    <link rel="stylesheet" href="./pill.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconStar } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconStar,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-pill
+      variant="custom"
+      pill-color="var(--si-sys-color-text-inverse)"
+      background="var(--si-sys-color-background-accent-hover)"
+      >Label</ix-pill
+    >
+
+    <ix-pill tooltip-text="Custom tooltip text">Label</ix-pill>
+    <ix-pill class="styled">Label</ix-pill>
+
+    <ix-pill icon="star">Label</ix-pill>
+    <ix-pill icon="star" aria-label="Featured"></ix-pill>
+    <ix-pill icon="star" class="styled">Label</ix-pill>
+    <ix-pill variant="accent" outline align-left icon="star" class="styled"
+      >Label</ix-pill
+    >
+
+    <ix-pill variant="danger">Label</ix-pill>
+    <ix-pill variant="danger" class="styled">Label</ix-pill>
+
+    <ix-pill variant="danger" icon="star">Label</ix-pill>
+    <ix-pill variant="danger" icon="star" class="styled">Label</ix-pill>
+    <ix-pill variant="danger" align-left icon="star" class="styled">
+      Label
+    </ix-pill>
+    <ix-pill icon="star" class="styled-ellipsis-4">Label</ix-pill>
+    <ix-pill variant="accent" outline icon="star" class="styled-ellipsis-4"
+      >Label</ix-pill
+    >
+    <ix-pill class="styled-ellipsis-3">Label</ix-pill>
+    <ix-pill variant="accent" outline class="styled-ellipsis-3">Label</ix-pill>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### pill.css
+```css
+ix-pill {
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+.styled {
+  width: 8rem;
+}
+
+.styled-ellipsis-3 {
+  width: 3rem;
+}
+
+.styled-ellipsis-4 {
+  width: 4rem;
+}
+```
+
 ## Variants
 
 ### React Examples
@@ -816,6 +891,137 @@ import { IxCol, IxLayoutGrid, IxPill, IxRow } from '@siemens/ix-vue';
     </IxRow>
   </IxLayoutGrid>
 </template>
+```
+
+#### pill-variants.css
+```css
+ix-pill {
+  min-width: 7rem;
+}
+```
+
+### HTML Examples
+
+#### pill-variants.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pill variant examples</title>
+    <link rel="stylesheet" href="./pill-variants.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconInfo } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconInfo,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-layout-grid>
+      <ix-row>
+        <ix-col>
+          <ix-pill variant="danger" icon="info">Danger</ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill variant="danger" outline icon="info">Danger</ix-pill>
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col>
+          <ix-pill variant="warning" icon="info">Warning</ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill variant="warning" outline icon="info">Warning</ix-pill>
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col>
+          <ix-pill variant="caution" icon="info">Caution</ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill variant="caution" outline icon="info">Caution</ix-pill>
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col>
+          <ix-pill variant="information" icon="info">Information</ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill variant="information" outline icon="info"
+            >Information</ix-pill
+          >
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col>
+          <ix-pill variant="accent" icon="info">Accent</ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill variant="accent" outline icon="info">Accent</ix-pill>
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col>
+          <ix-pill variant="critical" icon="info">Critical</ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill variant="critical" outline icon="info">Critical</ix-pill>
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col>
+          <ix-pill variant="success" icon="info">Success</ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill variant="success" outline icon="info">Success</ix-pill>
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col>
+          <ix-pill variant="neutral" icon="info">Neutral</ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill variant="neutral" outline icon="info">Neutral</ix-pill>
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col>
+          <ix-pill
+            variant="custom"
+            pill-color="var(--si-sys-color-text-inverse)"
+            background="var(--si-sys-color-background-accent-hover)"
+            icon="info"
+          >
+            Custom
+          </ix-pill>
+        </ix-col>
+        <ix-col>
+          <ix-pill
+            variant="custom"
+            outline
+            pill-color="var(--si-sys-color-text-accent-hover)"
+            background="var(--si-sys-color-background-accent-hover)"
+            icon="info"
+          >
+            Custom
+          </ix-pill>
+        </ix-col>
+      </ix-row>
+    </ix-layout-grid>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### pill-variants.css

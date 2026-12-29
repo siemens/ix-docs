@@ -141,6 +141,56 @@ ix-menu {
 }
 ```
 
+### HTML Examples
+
+#### vertical-tabs.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vertical tabs example</title>
+    <link rel="stylesheet" href="./vertical-tabs.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconUserProfile,
+        iconHome,
+        iconGlobe,
+        iconStar,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconUserProfile,
+        iconHome,
+        iconGlobe,
+        iconStar,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-menu>
+      <ix-menu-item home icon="home">Home</ix-menu-item>
+      <ix-menu-item icon="globe">Normal tab</ix-menu-item>
+      <ix-menu-item icon="star" disabled>Disabled tab</ix-menu-item>
+      <ix-menu-item icon="star">With other icon</ix-menu-item>
+      <ix-menu-item icon="globe" style="display: none">
+        Should not be visible
+      </ix-menu-item>
+    </ix-menu>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### vertical-tabs.css
+```css
+ix-menu {
+  width: 100vw;
+  height: 100vh;
+}
+```
+
 ## 2nd navigation level
 
 ### React Examples
@@ -279,6 +329,54 @@ import {
 </template>
 ```
 
+### HTML Examples
+
+#### menu-category.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu category example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconHome, iconGlobe, iconRocket } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconHome, iconGlobe, iconRocket,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-application force-breakpoint="lg">
+      <ix-menu>
+        <ix-menu-item home icon="home">Home</ix-menu-item>
+        <ix-menu-item icon="globe">Normal Tab</ix-menu-item>
+        <ix-menu-category
+          label="Top level Category"
+          icon="rocket"
+          disable-tooltip
+        >
+          <ix-menu-item icon="globe">Nested Tab</ix-menu-item>
+          <ix-menu-item icon="globe">Nested Tab</ix-menu-item>
+        </ix-menu-category>
+      </ix-menu>
+    </ix-application>
+
+    <script type="module">
+      (async () => {
+        await window.customElements.whenDefined('ix-application');
+        const app = document.querySelector('ix-application');
+        if (app) {
+          app.breakpoints = ['md'];
+        }
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Bottom tabs
 
   Caution: Since the old implementation using the bottom
@@ -360,6 +458,35 @@ import { IxMenu, IxMenuItem } from '@siemens/ix-vue';
     <IxMenuItem :icon="iconGlobe" slot="bottom">Bottom tab</IxMenuItem>
   </IxMenu>
 </template>
+```
+
+### HTML Examples
+
+#### menu-with-bottom-tabs.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu with bottom tabs example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconHome, iconInfo } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconHome,
+        iconInfo,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-menu>
+      <ix-menu-item home icon="home">Home</ix-menu-item>
+      <ix-menu-item icon="info" slot="bottom">Bottom tab</ix-menu-item>
+    </ix-menu>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-menu-settings

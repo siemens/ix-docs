@@ -194,6 +194,72 @@ ix-split-button {
 }
 ```
 
+### HTML Examples
+
+#### split-button.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Split button example</title>
+    <link rel="stylesheet" href="./split-button.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconChevronDownSmall } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconChevronDownSmall,
+      });
+    </script>
+  </head>
+  <body>
+    <div>
+      <ix-split-button label="Action text" split-icon="chevron-down-small">
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-split-button>
+      <ix-split-button
+        label="Action text"
+        split-icon="chevron-down-small"
+        disabled
+      >
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-split-button>
+      <ix-split-button
+        label="Action text"
+        split-icon="chevron-down-small"
+        disable-button
+      >
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-split-button>
+      <ix-split-button
+        label="Action text"
+        split-icon="chevron-down-small"
+        disable-dropdown-button
+      >
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-split-button>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### split-button.css
+```css
+body {
+  display: flex;
+}
+
+ix-split-button {
+  margin: 0.25rem;
+}
+```
+
 ## With icon only
 
 ### React Examples
@@ -275,6 +341,42 @@ import { IxSplitButton, IxDropdownItem } from '@siemens/ix-vue';
     <IxDropdownItem label="Item 2" :icon="iconBulb"></IxDropdownItem>
   </IxSplitButton>
 </template>
+```
+
+### HTML Examples
+
+#### split-button-icons.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Split button icons example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconDocument,
+        iconChevronDownSmall,
+        iconCut,
+        iconBulb,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconDocument,
+        iconChevronDownSmall,
+        iconCut,
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-split-button icon="document" split-icon="chevron-down-small">
+      <ix-dropdown-item icon="cut"></ix-dropdown-item>
+      <ix-dropdown-item icon="bulb"></ix-dropdown-item>
+    </ix-split-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-split-button

@@ -305,6 +305,104 @@ ix-toggle-button {
 }
 ```
 
+### HTML Examples
+
+#### toggle-button-secondary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle button secondary example</title>
+    <link rel="stylesheet" href="./toggle-button-secondary.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="button-container">
+      <ix-toggle-button variant="secondary" id="boldButton" icon="text-bold"
+        >Bold</ix-toggle-button
+      >
+      <ix-toggle-button variant="secondary" disabled icon="text-italic"
+        >Italic</ix-toggle-button
+      >
+      <ix-toggle-button
+        variant="secondary"
+        id="underlineButton"
+        icon="text-underline"
+        pressed
+        >Underline</ix-toggle-button
+      >
+      <ix-toggle-button variant="secondary" disabled loading>
+        Strikethrough
+      </ix-toggle-button>
+    </div>
+    <p id="loremIpsum">Lorem ipsum text</p>
+    <script type="module">
+      import './init.js';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const boldButton = document.getElementById('boldButton');
+        const underlineButton = document.getElementById('underlineButton');
+        const loremIpsum = document.getElementById('loremIpsum');
+
+        function updateStyle() {
+          loremIpsum.style.fontWeight = boldButton.hasAttribute('pressed')
+            ? 'bold'
+            : 'normal';
+          loremIpsum.style.textDecoration = underlineButton.hasAttribute(
+            'pressed'
+          )
+            ? 'underline'
+            : 'none';
+        }
+
+        updateStyle();
+
+        boldButton.addEventListener('click', function () {
+          boldButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+
+        underlineButton.addEventListener('click', function () {
+          underlineButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### toggle-button-secondary.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+ix-toggle-button {
+  margin: 0.25rem;
+}
+```
+
 ## Tertiary
 
 ### React Examples
@@ -587,6 +685,104 @@ const paragraphStyle = computed(() => ({
   </div>
   <p :style="paragraphStyle">Lorem ipsum text</p>
 </template>
+```
+
+#### toggle-button-tertiary.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+ix-toggle-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### toggle-button-tertiary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle button tertiary example</title>
+    <link rel="stylesheet" href="./toggle-button-tertiary.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="button-container">
+      <ix-toggle-button id="boldButton" variant="tertiary" icon="text-bold"
+        >Bold</ix-toggle-button
+      >
+      <ix-toggle-button variant="tertiary" disabled icon="text-italic"
+        >Italic</ix-toggle-button
+      >
+      <ix-toggle-button
+        id="underlineButton"
+        variant="tertiary"
+        icon="text-underline"
+        pressed
+        >Underline</ix-toggle-button
+      >
+      <ix-toggle-button variant="tertiary" disabled loading>
+        Strikethrough
+      </ix-toggle-button>
+    </div>
+    <p id="loremIpsum">Lorem ipsum text</p>
+    <script type="module">
+      import './init.js';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const boldButton = document.getElementById('boldButton');
+        const underlineButton = document.getElementById('underlineButton');
+        const loremIpsum = document.getElementById('loremIpsum');
+
+        function updateStyle() {
+          loremIpsum.style.fontWeight = boldButton.hasAttribute('pressed')
+            ? 'bold'
+            : 'normal';
+          loremIpsum.style.textDecoration = underlineButton.hasAttribute(
+            'pressed'
+          )
+            ? 'underline'
+            : 'none';
+        }
+
+        updateStyle();
+
+        boldButton.addEventListener('click', function () {
+          boldButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+
+        underlineButton.addEventListener('click', function () {
+          underlineButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### toggle-button-tertiary.css
@@ -907,6 +1103,107 @@ ix-toggle-button {
 }
 ```
 
+### HTML Examples
+
+#### toggle-button-subtle-secondary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle button subtle secondary example</title>
+    <link rel="stylesheet" href="./toggle-button-subtle-secondary.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="button-container">
+      <ix-toggle-button
+        id="boldButton"
+        variant="subtle-secondary"
+        icon="text-bold"
+        >Bold</ix-toggle-button
+      >
+      <ix-toggle-button variant="subtle-secondary" disabled icon="text-italic"
+        >Italic</ix-toggle-button
+      >
+      <ix-toggle-button
+        id="underlineButton"
+        variant="subtle-secondary"
+        icon="text-underline"
+        pressed
+        >Underline</ix-toggle-button
+      >
+      <ix-toggle-button variant="subtle-secondary" disabled loading>
+        Strikethrough
+      </ix-toggle-button>
+    </div>
+    <p id="loremIpsum">Lorem ipsum text</p>
+    <script type="module">
+      import './init.js';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const boldButton = document.getElementById('boldButton');
+        const underlineButton = document.getElementById('underlineButton');
+        const loremIpsum = document.getElementById('loremIpsum');
+
+        function updateStyle() {
+          loremIpsum.style.fontWeight = boldButton.hasAttribute('pressed')
+            ? 'bold'
+            : 'normal';
+          loremIpsum.style.textDecoration = underlineButton.hasAttribute(
+            'pressed'
+          )
+            ? 'underline'
+            : 'none';
+        }
+
+        updateStyle();
+
+        boldButton.addEventListener('click', function () {
+          boldButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+
+        underlineButton.addEventListener('click', function () {
+          underlineButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### toggle-button-subtle-secondary.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+ix-toggle-button {
+  margin: 0.25rem;
+}
+```
+
 ## Subtle tertiary
 
 ### React Examples
@@ -1187,6 +1484,107 @@ const paragraphStyle = computed(() => ({
   </div>
   <p :style="paragraphStyle">Lorem ipsum text</p>
 </template>
+```
+
+#### toggle-button-subtle-tertiary.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+ix-toggle-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### toggle-button-subtle-tertiary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle button subtle tertiary example</title>
+    <link rel="stylesheet" href="./toggle-button-subtle-tertiary.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="button-container">
+      <ix-toggle-button
+        id="boldButton"
+        variant="subtle-tertiary"
+        icon="text-bold"
+        >Bold</ix-toggle-button
+      >
+      <ix-toggle-button variant="subtle-tertiary" disabled icon="text-italic"
+        >Italic</ix-toggle-button
+      >
+      <ix-toggle-button
+        id="underlineButton"
+        variant="subtle-tertiary"
+        icon="text-underline"
+        pressed
+        >Underline</ix-toggle-button
+      >
+      <ix-toggle-button variant="subtle-tertiary" disabled loading>
+        Strikethrough
+      </ix-toggle-button>
+    </div>
+    <p id="loremIpsum">Lorem ipsum text</p>
+    <script type="module">
+      import './init.js';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const boldButton = document.getElementById('boldButton');
+        const underlineButton = document.getElementById('underlineButton');
+        const loremIpsum = document.getElementById('loremIpsum');
+
+        function updateStyle() {
+          loremIpsum.style.fontWeight = boldButton.hasAttribute('pressed')
+            ? 'bold'
+            : 'normal';
+          loremIpsum.style.textDecoration = underlineButton.hasAttribute(
+            'pressed'
+          )
+            ? 'underline'
+            : 'none';
+        }
+
+        updateStyle();
+
+        boldButton.addEventListener('click', function () {
+          boldButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+
+        underlineButton.addEventListener('click', function () {
+          underlineButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### toggle-button-subtle-tertiary.css
@@ -1502,6 +1900,108 @@ ix-icon-toggle-button {
 }
 ```
 
+### HTML Examples
+
+#### icon-toggle-button-secondary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon toggle button secondary example</title>
+    <link rel="stylesheet" href="./icon-toggle-button-secondary.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      });
+    </script>
+  </head>
+  <body>
+   <div class="button-container">
+      <ix-icon-toggle-button
+        variant="secondary"
+        id="boldButton"
+        icon="text-bold"
+        ></ix-icon-toggle-button>
+      <ix-icon-toggle-button
+        variant="secondary"
+        disabled
+        icon="text-italic"
+        ></ix-icon-toggle-button
+      >
+      <ix-icon-toggle-button
+        variant="secondary"
+        id="underlineButton"
+        icon="text-underline"
+        pressed
+        ></ix-icon-toggle-button
+      >
+      <ix-icon-toggle-button variant="secondary" disabled loading>
+      </ix-icon-toggle-button>
+    </div>
+    <p id="loremIpsum">Lorem ipsum text</p>
+    <script type="module">
+      import './init.js';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const boldButton = document.getElementById('boldButton');
+        const underlineButton = document.getElementById('underlineButton');
+        const loremIpsum = document.getElementById('loremIpsum');
+
+        function updateStyle() {
+          loremIpsum.style.fontWeight = boldButton.hasAttribute('pressed')
+            ? 'bold'
+            : 'normal';
+          loremIpsum.style.textDecoration = underlineButton.hasAttribute(
+            'pressed'
+          )
+            ? 'underline'
+            : 'none';
+        }
+
+        updateStyle();
+
+        boldButton.addEventListener('click', function () {
+          boldButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+
+        underlineButton.addEventListener('click', function () {
+          underlineButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### icon-toggle-button-secondary.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+ix-icon-toggle-button {
+  margin: 0.25rem;
+}
+```
+
 ## Icon tertiary
 
 ### React Examples
@@ -1779,6 +2279,108 @@ const paragraphStyle = computed(() => ({
   </div>
   <p :style="paragraphStyle">Lorem ipsum text</p>
 </template>
+```
+
+#### icon-toggle-button-tertiary.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+ix-icon-toggle-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### icon-toggle-button-tertiary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon toggle button tertiary example</title>
+    <link rel="stylesheet" href="./icon-toggle-button-tertiary.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="button-container">
+      <ix-icon-toggle-button
+        id="boldButton"
+        variant="tertiary"
+        icon="text-bold"
+        ></ix-icon-toggle-button>
+      <ix-icon-toggle-button
+        variant="tertiary"
+        disabled
+        icon="text-italic"
+        ></ix-icon-toggle-button
+      >
+      <ix-icon-toggle-button
+        id="underlineButton"
+        variant="tertiary"
+        icon="text-underline"
+        pressed
+        ></ix-icon-toggle-button
+      >
+      <ix-icon-toggle-button variant="tertiary" disabled loading>
+      </ix-icon-toggle-button>
+    </div>
+    <p id="loremIpsum">Lorem ipsum text</p>
+    <script type="module">
+      import './init.js';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const boldButton = document.getElementById('boldButton');
+        const underlineButton = document.getElementById('underlineButton');
+        const loremIpsum = document.getElementById('loremIpsum');
+
+        function updateStyle() {
+          loremIpsum.style.fontWeight = boldButton.hasAttribute('pressed')
+            ? 'bold'
+            : 'normal';
+          loremIpsum.style.textDecoration = underlineButton.hasAttribute(
+            'pressed'
+          )
+            ? 'underline'
+            : 'none';
+        }
+
+        updateStyle();
+
+        boldButton.addEventListener('click', function () {
+          boldButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+
+        underlineButton.addEventListener('click', function () {
+          underlineButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### icon-toggle-button-tertiary.css
@@ -2098,6 +2700,108 @@ ix-icon-toggle-button {
 }
 ```
 
+### HTML Examples
+
+#### icon-toggle-button-subtle-secondary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon toggle button subtle secondary example</title>
+    <link rel="stylesheet" href="./icon-toggle-button-subtle-secondary.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="button-container">
+      <ix-icon-toggle-button
+        id="boldButton"
+        variant="subtle-secondary"
+        icon="text-bold"
+        ></ix-icon-toggle-button>
+      <ix-icon-toggle-button
+        variant="subtle-secondary"
+        disabled
+        icon="text-italic"
+        ></ix-icon-toggle-button
+      >
+      <ix-icon-toggle-button
+        id="underlineButton"
+        variant="subtle-secondary"
+        icon="text-underline"
+        pressed
+        ></ix-icon-toggle-button
+      >
+      <ix-icon-toggle-button variant="subtle-secondary" disabled loading>
+      </ix-icon-toggle-button>
+    </div>
+    <p id="loremIpsum">Lorem ipsum text</p>
+    <script type="module">
+      import './init.js';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const boldButton = document.getElementById('boldButton');
+        const underlineButton = document.getElementById('underlineButton');
+        const loremIpsum = document.getElementById('loremIpsum');
+
+        function updateStyle() {
+          loremIpsum.style.fontWeight = boldButton.hasAttribute('pressed')
+            ? 'bold'
+            : 'normal';
+          loremIpsum.style.textDecoration = underlineButton.hasAttribute(
+            'pressed'
+          )
+            ? 'underline'
+            : 'none';
+        }
+
+        updateStyle();
+
+        boldButton.addEventListener('click', function () {
+          boldButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+
+        underlineButton.addEventListener('click', function () {
+          underlineButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### icon-toggle-button-subtle-secondary.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+ix-icon-toggle-button {
+  margin: 0.25rem;
+}
+```
+
 ## Icon subtle tertiary
 
 ### React Examples
@@ -2379,6 +3083,107 @@ const paragraphStyle = computed(() => ({
   </div>
   <p :style="paragraphStyle">Lorem ipsum text</p>
 </template>
+```
+
+#### icon-toggle-button-subtle-tertiary.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+ix-icon-toggle-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### icon-toggle-button-subtle-tertiary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon toggle button subtle tertiary example</title>
+    <link rel="stylesheet" href="./icon-toggle-button-subtle-tertiary.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconTextBold,
+        iconTextItalic,
+        iconTextUnderline,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="button-container">
+      <ix-icon-toggle-button
+        id="boldButton"
+        variant="subtle-tertiary"
+        icon="text-bold"
+        ></ix-icon-toggle-button>
+      <ix-icon-toggle-button
+        variant="subtle-tertiary"
+        disabled
+        icon="text-italic"
+        ></ix-icon-toggle-button
+      >
+      <ix-icon-toggle-button
+        id="underlineButton"
+        variant="subtle-tertiary"
+        icon="text-underline"
+        pressed
+        ></ix-icon-toggle-button
+      >
+      <ix-icon-toggle-button variant="subtle-tertiary" disabled loading>
+      </ix-icon-toggle-button>
+    </div>
+    <p id="loremIpsum">Lorem ipsum text</p>
+    <script type="module">
+      import './init.js';
+      document.addEventListener('DOMContentLoaded', function () {
+        const boldButton = document.getElementById('boldButton');
+        const underlineButton = document.getElementById('underlineButton');
+        const loremIpsum = document.getElementById('loremIpsum');
+
+        function updateStyle() {
+          loremIpsum.style.fontWeight = boldButton.hasAttribute('pressed')
+            ? 'bold'
+            : 'normal';
+          loremIpsum.style.textDecoration = underlineButton.hasAttribute(
+            'pressed'
+          )
+            ? 'underline'
+            : 'none';
+        }
+
+        updateStyle();
+
+        boldButton.addEventListener('click', function () {
+          boldButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+
+        underlineButton.addEventListener('click', function () {
+          underlineButton.toggleAttribute('pressed');
+          updateStyle();
+        });
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### icon-toggle-button-subtle-tertiary.css

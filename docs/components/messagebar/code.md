@@ -235,6 +235,60 @@ import { IxButton, IxMessageBar } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### message-bar.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Message bar example</title>
+    <link rel="stylesheet" href="./message-bar.css" />
+  </head>
+
+  <body>
+    <div class="message-bar">
+      <ix-message-bar persistent type="error">Message text</ix-message-bar>
+      <ix-message-bar persistent type="danger">Message text</ix-message-bar>
+      <ix-message-bar persistent type="warning">Message text</ix-message-bar>
+      <ix-message-bar persistent type="caution">Message text</ix-message-bar>
+      <ix-message-bar persistent type="success">Message text</ix-message-bar>
+      <ix-message-bar persistent type="information">Message text</ix-message-bar>
+      <ix-message-bar persistent type="neutral">Message text</ix-message-bar>
+      <ix-message-bar persistent type="accent">Message text</ix-message-bar>
+      <ix-message-bar persistent type="critical">Message text</ix-message-bar>
+      <ix-message-bar persistent type="danger">
+        <div class="message-bar-with-action">
+          Message text
+          <ix-button>Action</ix-button>
+        </div>
+      </ix-message-bar>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### message-bar.css
+```css
+.message-bar {
+  margin: 0.5rem;
+}
+
+.message-bar > ix-message-bar {
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.message-bar-with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+```
+
 ## Dismissible
 
 ### React Examples
@@ -395,6 +449,60 @@ const handleShowMessage = () => {
     </IxMessageBar>
   </div>
 </template>
+```
+
+### HTML Examples
+
+#### message-bar-removal.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Message bar example</title>
+    <link rel="stylesheet" href="./message-bar.css" />
+  </head>
+
+  <body>
+    <ix-button id="showButton" style="display: none">
+      Show message bar
+    </ix-button>
+    <div class="message-bar" id="messageBarContainer">
+    </div>
+
+    <script type="module">
+      const messageBarContainer = document.getElementById('messageBarContainer');
+      const showButton = document.getElementById('showButton');
+
+      function createMessageBar() {
+        const newMessageBar = document.createElement('ix-message-bar');
+        newMessageBar.id = 'messageBar';
+        newMessageBar.textContent = 'Message text';
+        newMessageBar.addEventListener('closeAnimationCompleted', (event) => {
+          const messageBarToRemove = event.target;
+          if (messageBarToRemove.parentNode === messageBarContainer) {
+            messageBarContainer.removeChild(messageBarToRemove);
+            showButton.style.display = 'inline-block';
+          }
+        });
+        return newMessageBar;
+      }
+
+      function handleShowMessage() {
+        if (messageBarContainer.children.length === 0) {
+          const newMessageBar = createMessageBar();
+          messageBarContainer.appendChild(newMessageBar);
+          showButton.style.display = 'none';
+        }
+      }
+
+      messageBarContainer.appendChild(createMessageBar());
+      showButton.addEventListener('click', handleShowMessage);
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-message-bar

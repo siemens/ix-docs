@@ -117,6 +117,37 @@ import { IxEventList, IxEventListItem } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### event-list.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List example</title>
+  </head>
+  <body>
+    <ix-event-list>
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Text 1</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Text 2</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-danger"
+        >Text 3</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-success"
+        >Text 4</ix-event-list-item
+      >
+    </ix-event-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Filled
 
 ### React Examples
@@ -237,6 +268,43 @@ const items = [
 </template>
 ```
 
+### HTML Examples
+
+#### event-list-filled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event list filled example</title>
+  </head>
+  <body>
+    <ix-event-list id="event-list"></ix-event-list>
+    <script type="module" src="./init.js"></script>
+    <script type="module">
+      const items = [
+        { text: 'Text 1', color: '--si-sys-color-background-accent' },
+        { text: 'Text 2', color: '--si-sys-color-background-accent' },
+        { text: 'Text 3', color: '--si-sys-color-background-danger' },
+        { text: 'Text 4', color: '--si-sys-color-background-success' },
+      ];
+
+      const eventList = document.getElementById('event-list');
+      if (eventList) {
+        for (const item of items) {
+          const listItem = document.createElement('ix-event-list-item');
+          listItem.setAttribute('variant', 'filled');
+          listItem.setAttribute('item-color', item.color);
+          listItem.textContent = item.text;
+          eventList.appendChild(listItem);
+        }
+      }
+    </script>
+  </body>
+</html>
+```
+
 ## Selected
 
 ### React Examples
@@ -354,6 +422,62 @@ const items = ['Text 1', 'Text 2', 'Text 3', 'Text 4'];
 </template>
 ```
 
+### HTML Examples
+
+#### event-list-selected.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event list selected example</title>
+  </head>
+  <body>
+    <ix-event-list id="event-list"></ix-event-list>
+
+    <script type="module" src="./init.js"></script>
+    <script type="module">
+      (async () => {
+        const items = ['Text 1', 'Text 2', 'Text 3', 'Text 4'];
+        const selectedIndex = 1;
+
+        await globalThis.customElements.whenDefined('ix-event-list-item');
+
+        const eventList = document.getElementById('event-list');
+        if (!eventList) return;
+
+        let selectedItem = null;
+
+        for (const [index, text] of items.entries()) {
+          const listItem = document.createElement('ix-event-list-item');
+          listItem.setAttribute(
+            'item-color',
+            '--si-sys-color-background-accent'
+          );
+          listItem.textContent = text;
+
+          if (index === selectedIndex) {
+            listItem.selected = true;
+            selectedItem = listItem;
+          }
+
+          listItem.addEventListener('click', () => {
+            if (selectedItem) {
+              selectedItem.selected = false;
+            }
+            listItem.selected = true;
+            selectedItem = listItem;
+          });
+
+          eventList.appendChild(listItem);
+        }
+      })();
+    </script>
+  </body>
+</html>
+```
+
 ## Predefined item height
 
 ### React Examples
@@ -443,6 +567,31 @@ import { IxEventList, IxEventListItem } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### event-list-custom-item-height.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event list custom item height example</title>
+  </head>
+  <body>
+    <ix-event-list item-height="L">
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Test 1</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Test 2</ix-event-list-item
+      >
+    </ix-event-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Custom item height
 
 ### React Examples
@@ -512,6 +661,37 @@ import { IxEventList, IxEventListItem } from '@siemens/ix-vue';
     >
   </IxEventList>
 </template>
+```
+
+### HTML Examples
+
+#### event-list-custom-item-height-in-number.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event List Custom Item Height List</title>
+    <script type="module">
+      document.addEventListener('DOMContentLoaded', () => {
+        const eventList = document.querySelector('ix-event-list');
+        eventList.itemHeight = 60;
+      });
+    </script>
+    <script type="module" src="./init.js"></script>
+  </head>
+  <body>
+    <ix-event-list>
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Test 1</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Test 2</ix-event-list-item
+      >
+    </ix-event-list>
+  </body>
+</html>
 ```
 
 ## Compact
@@ -625,6 +805,37 @@ import { IxEventList, IxEventListItem } from '@siemens/ix-vue';
     >
   </IxEventList>
 </template>
+```
+
+### HTML Examples
+
+#### event-list-compact.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event list compact example</title>
+  </head>
+  <body>
+    <ix-event-list compact>
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Text 1</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Text 2</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Text 3</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Text 4</ix-event-list-item
+      >
+    </ix-event-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-event-list

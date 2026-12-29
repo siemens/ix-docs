@@ -391,6 +391,103 @@ import { IxChip } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### chip.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chip example</title>
+    <link rel="stylesheet" href="./chip.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconPrint } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconPrint,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="chip">
+      <div class="chip-column">
+        <ix-chip icon="print" variant="danger" closable>Danger</ix-chip>
+        <ix-chip icon="print" variant="warning">Warning</ix-chip>
+        <ix-chip icon="print" variant="caution">Caution</ix-chip>
+        <ix-chip
+          icon="print"
+          variant="information"
+          tooltip-text="Open details for this status"
+          aria-label="In review"
+          >Information</ix-chip
+        >
+        <ix-chip icon="print" variant="accent" closable>Accent</ix-chip>
+        <ix-chip icon="print" variant="critical">Critical</ix-chip>
+        <ix-chip icon="print" variant="success">Success</ix-chip>
+        <ix-chip icon="print" variant="neutral">Neutral</ix-chip>
+        <ix-chip
+          icon="print"
+          variant="custom"
+          background="var(--si-sys-color-data-categorical-9)"
+          chip-color="var(--si-sys-color-text-inverse)"
+          closable
+          >Custom</ix-chip
+        >
+        <ix-chip icon="print" variant="accent" closable
+          >Chip with icon
+        </ix-chip>
+      </div>
+      <div class="chip-column">
+        <ix-chip icon="print" variant="danger" outline closable>Danger</ix-chip>
+        <ix-chip icon="print" variant="warning" outline>Warning</ix-chip>
+        <ix-chip icon="print" variant="caution" outline>Caution</ix-chip>
+        <ix-chip
+          icon="print"
+          variant="information"
+          outline
+          tooltip-text="Open details for this status"
+          aria-label="In review"
+          >Information</ix-chip
+        >
+        <ix-chip icon="print" variant="accent" outline closable
+          >Accent</ix-chip
+        >
+        <ix-chip icon="print" variant="critical" outline>Critical</ix-chip>
+        <ix-chip icon="print" variant="success" outline>Success</ix-chip>
+        <ix-chip icon="print" variant="neutral" outline>Neutral</ix-chip>
+        <ix-chip
+          icon="print"
+          variant="custom"
+          background="var(--si-sys-color-data-categorical-9)"
+          chip-color="var(--si-sys-color-text-primary)"
+          outline
+          closable
+          >Custom</ix-chip
+        >
+        <ix-chip variant="accent" outline closable>Chip without icon</ix-chip>
+      </div>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### chip.css
+```css
+.chip {
+  display: flex;
+  gap: 2rem;
+}
+
+.chip-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+```
+
 ## API for ix-chip
 
 Figma main component ID: `286:1758` (node ID of the matching main component in the IX Figma library; use it to map Figma design specs to this component).

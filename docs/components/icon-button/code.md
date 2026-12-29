@@ -213,6 +213,65 @@ ix-icon-button {
 }
 ```
 
+### HTML Examples
+
+#### button-with-icon.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button with icon example</title>
+    <link rel="stylesheet" href="./button-with-icon.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconInfo } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconInfo,
+      });
+    </script>
+  </head>
+  <body>
+    <div>
+      <ix-icon-button icon="info" variant="primary"></ix-icon-button>
+      <ix-icon-button icon="info"></ix-icon-button>
+      <ix-icon-button icon="info" variant="danger-primary"></ix-icon-button>
+      <ix-icon-button variant="subtle-primary" icon="info"></ix-icon-button>
+      <ix-icon-button variant="tertiary" icon="info"></ix-icon-button>
+    </div>
+
+    <div>
+      <ix-icon-button icon="info" oval variant="primary"></ix-icon-button>
+      <ix-icon-button icon="info" oval></ix-icon-button>
+      <ix-icon-button icon="info" oval variant="danger-primary"></ix-icon-button>
+      <ix-icon-button variant="subtle-primary" icon="info" oval></ix-icon-button>
+      <ix-icon-button variant="tertiary" icon="info" oval></ix-icon-button>
+    </div>
+
+    <div>
+      <ix-icon-button icon="info" size="12"></ix-icon-button>
+      <ix-icon-button icon="info" size="16"></ix-icon-button>
+      <ix-icon-button icon="info" size="24"></ix-icon-button>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### button-with-icon.css
+```css
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+div,
+ix-icon-button {
+  margin: 0.25rem;
+}
+```
+
 ## API for ix-icon-button
 
 Figma main component ID: `270:941` (node ID of the matching main component in the IX Figma library; use it to map Figma design specs to this component).

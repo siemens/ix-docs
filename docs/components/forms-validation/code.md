@@ -1306,6 +1306,21 @@ export default {
 }
 ```
 
+### HTML Examples
+
+#### form-validation.css
+```css
+.form-validation-example {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+}
+
+.form-validation-example .padding-right {
+  padding-right: 0.5rem;
+}
+```
+
 ## React
 
 <Admonition type="info" title="Just an example">
@@ -2558,6 +2573,21 @@ export default {
 }
 ```
 
+### HTML Examples
+
+#### form-validation.css
+```css
+.form-validation-example {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+}
+
+.form-validation-example .padding-right {
+  padding-right: 0.5rem;
+}
+```
+
 ## Vue
 
 <Admonition type="info" title="Just an example">
@@ -3796,6 +3826,21 @@ export default {
   </form>
 </template>
 ```
+
+#### form-validation.css
+```css
+.form-validation-example {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+}
+
+.form-validation-example .padding-right {
+  padding-right: 0.5rem;
+}
+```
+
+### HTML Examples
 
 #### form-validation.css
 ```css

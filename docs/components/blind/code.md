@@ -143,6 +143,42 @@ ix-blind {
 }
 ```
 
+### HTML Examples
+
+#### blind.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blind example</title>
+    <link rel="stylesheet" href="./blind.css" />
+  </head>
+  <body>
+    <ix-blind label="Example">
+      Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
+      eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
+      voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet
+      clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit
+      amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
+      nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed
+      diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.
+      Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor
+      sit amet.
+    </ix-blind>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### blind.css
+```css
+ix-blind {
+  margin: 0.5rem 0;
+}
+```
+
 ## Header actions
 
 Example is supported since version 1.5.0
@@ -339,6 +375,61 @@ import { IxBlind, IxDropdown, IxIconButton } from '@siemens/ix-vue';
     <IxDropdownItem label="trashcan" :icon="iconTrashcan"></IxDropdownItem>
   </IxDropdown>
 </template>
+```
+
+#### blind-header-actions.css
+```css
+ix-blind {
+  margin: 0.5rem 0;
+}
+```
+
+### HTML Examples
+
+#### blind-header-actions.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blind header actions example</title>
+    <link rel="stylesheet" href="./blind-header-actions.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconInfo, iconContextMenu } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconInfo,
+        iconContextMenu,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-blind label="Example" icon="info">
+      <ix-icon-button
+        variant="tertiary"
+        id="context-menu"
+        slot="header-actions"
+        icon="context-menu"
+        icon-color="--si-sys-color-text-accent"
+      ></ix-icon-button>
+      Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
+      eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam
+      voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet
+      clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit
+      amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
+      nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed
+      diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.
+      Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor
+      sit amet.
+    </ix-blind>
+    <ix-dropdown trigger="context-menu">
+      <ix-dropdown-item label="Rename..." icon="rename"></ix-dropdown-item>
+      <ix-dropdown-item label="Delete" icon="trashcan"></ix-dropdown-item>
+    </ix-dropdown>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### blind-header-actions.css
@@ -647,6 +738,78 @@ import { IxBlind } from '@siemens/ix-vue';
     <div>Neutral content</div>
   </IxBlind>
 </template>
+```
+
+#### blind-variants.css
+```css
+ix-blind {
+  margin: 0.5rem 0;
+}
+```
+
+### HTML Examples
+
+#### blind-variants.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blind variants example</title>
+    <link rel="stylesheet" href="./blind-variants.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconBulb } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-blind outline="false" icon="bulb" label="Filled" sublabel="sublabel">
+      <div>Filled content</div>
+    </ix-blind>
+    <ix-blind icon="bulb" label="Outline" sublabel="sublabel">
+      <div>Outline content</div>
+    </ix-blind>
+    <ix-blind icon="bulb" variant="danger" label="Danger" sublabel="sublabel">
+      <div>Danger content</div>
+    </ix-blind>
+    <ix-blind icon="bulb" variant="warning" label="Warning" sublabel="sublabel">
+      <div>Warning content</div>
+    </ix-blind>
+    <ix-blind icon="bulb" variant="caution" label="Caution" sublabel="sublabel">
+      <div>Caution content</div>
+    </ix-blind>
+    <ix-blind
+      icon="bulb"
+      variant="information"
+      label="Information"
+      sublabel="sublabel"
+    >
+      <div>Information content</div>
+    </ix-blind>
+    <ix-blind icon="bulb" variant="accent" label="Accent" sublabel="sublabel">
+      <div>Accent content</div>
+    </ix-blind>
+    <ix-blind
+      icon="bulb"
+      variant="critical"
+      label="Critical"
+      sublabel="sublabel"
+    >
+      <div>Critical content</div>
+    </ix-blind>
+    <ix-blind icon="bulb" variant="success" label="Success" sublabel="sublabel">
+      <div>Success content</div>
+    </ix-blind>
+    <ix-blind icon="bulb" variant="neutral" label="Neutral" sublabel="sublabel">
+      <div>Neutral content</div>
+    </ix-blind>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### blind-variants.css

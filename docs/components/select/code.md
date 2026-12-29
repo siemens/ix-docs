@@ -93,6 +93,29 @@ import { IxSelect, IxSelectItem } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### select.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select example</title>
+  </head>
+  <body>
+    <ix-select value="1">
+      <ix-select-item label="Item 1" value="1"></ix-select-item>
+      <ix-select-item label="Item 2" value="2"></ix-select-item>
+      <ix-select-item label="Item 3" value="3"></ix-select-item>
+      <ix-select-item label="Item 4" value="4"></ix-select-item>
+    </ix-select>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Editable
 
 ### React Examples
@@ -180,6 +203,29 @@ import { IxSelect, IxSelectItem } from '@siemens/ix-vue';
     <IxSelectItem label="Item 4" value="4"></IxSelectItem>
   </IxSelect>
 </template>
+```
+
+### HTML Examples
+
+#### select-editable.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select editable example</title>
+  </head>
+  <body>
+    <ix-select editable value="1">
+      <ix-select-item label="Item 1" value="1"></ix-select-item>
+      <ix-select-item label="Item 2" value="2"></ix-select-item>
+      <ix-select-item label="Item 3" value="3"></ix-select-item>
+      <ix-select-item label="Item 4" value="4"></ix-select-item>
+    </ix-select>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Multiselect
@@ -281,6 +327,37 @@ onMounted(() => nextTick(() => (selection.value = ['1', '3'])));
     <IxSelectItem label="Item 4" value="4"></IxSelectItem>
   </IxSelect>
 </template>
+```
+
+### HTML Examples
+
+#### select-multiple.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select multiple example</title>
+  </head>
+  <body>
+    <ix-select mode="multiple">
+      <ix-select-item label="Item 1" value="1"></ix-select-item>
+      <ix-select-item label="Item 2" value="2"></ix-select-item>
+      <ix-select-item label="Item 3" value="3"></ix-select-item>
+      <ix-select-item label="Item 4" value="4"></ix-select-item>
+    </ix-select>
+
+    <script>
+      (async function () {
+        await window.customElements.whenDefined('ix-select');
+        const select = document.querySelector('ix-select');
+        select.value = ['1', '3'];
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Validation
@@ -548,6 +625,73 @@ import { IxSelect, IxSelectItem } from '@siemens/ix-vue';
     </IxSelect>
   </div>
 </template>
+```
+
+### HTML Examples
+
+#### select-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select validation example</title>
+  </head>
+  <body>
+    <div>
+      <ix-select
+        label="Framework options"
+        name="framework-option"
+        info-text="We will show examples based on your selection."
+        class="ix-info"
+      >
+        <ix-select-item value="angular" label="Angular"></ix-select-item>
+        <ix-select-item value="react" label="React"></ix-select-item>
+        <ix-select-item value="vue" label="Vue"></ix-select-item>
+      </ix-select>
+    </div>
+    <div>
+      <ix-select
+        label="Framework options"
+        name="framework-option"
+        warning-text="Selected Framework is partly supported."
+        class="ix-warning"
+        value="blazor"
+      >
+        <ix-select-item value="blazor" label="Blazor"></ix-select-item>
+        <ix-select-item value="nextjs" label="NextJS"></ix-select-item>
+      </ix-select>
+    </div>
+    <div>
+      <ix-select
+        label="Framework options"
+        name="framework-option"
+        valid-text="Selected Framework is fully supported."
+        class="ix-valid"
+        value="angular"
+      >
+        <ix-select-item value="angular" label="Angular"></ix-select-item>
+        <ix-select-item value="react" label="React"></ix-select-item>
+        <ix-select-item value="vue" label="Vue"></ix-select-item>
+      </ix-select>
+    </div>
+    <div>
+      <ix-select
+        label="Framework options"
+        name="framework-option"
+        invalid-text="Selected Framework is not supported."
+        class="ix-invalid"
+        value="svelte"
+      >
+        <ix-select-item value="svelte" label="Svelte"></ix-select-item>
+        <ix-select-item value="solid" label="Solid"></ix-select-item>
+      </ix-select>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-select

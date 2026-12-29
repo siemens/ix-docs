@@ -127,6 +127,37 @@ import { IxProgressIndicator } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### progress-indicator.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover news example</title>
+  </head>
+  <body>
+    <ix-progress-indicator
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+    >
+      75%</ix-progress-indicator
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### progress-indicator.css
+```css
+.example-header {
+  margin: 0.7rem 0;
+}
+```
+
 ## Circular
 
 ### React Examples
@@ -248,6 +279,32 @@ import { IxProgressIndicator } from '@siemens/ix-vue';
     75%
   </IxProgressIndicator>
 </template>
+```
+
+### HTML Examples
+
+#### progress-indicator-circular.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover news example</title>
+    <link rel="stylesheet" href="./progress-indicator.css" />
+  </head>
+  <body>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+    >
+      75%</ix-progress-indicator
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Linear status
@@ -579,6 +636,83 @@ import { IxProgressIndicator } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### progress-indicator-linear-status.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover news example</title>
+    <link rel="stylesheet" href="./progress-indicator.css" />
+  </head>
+  <body>
+    <h2 class="example-header">Status - Base</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Success</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="success"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Error</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="error"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Information</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="information"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Warning</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="warning"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Paused</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="paused"
+    >
+      75%</ix-progress-indicator
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Linear sizes
 
 ### React Examples
@@ -870,6 +1004,74 @@ import { IxProgressIndicator } from '@siemens/ix-vue';
     75%
   </IxProgressIndicator>
 </template>
+```
+
+### HTML Examples
+
+#### progress-indicator-linear-sizes.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover news example</title>
+    <link rel="stylesheet" href="./progress-indicator.css" />
+  </head>
+  <body>
+    <h2 class="example-header">Size - XS</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="xs"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Size - SM</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="sm"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Size - MD</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="md"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Size - LG</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="lg"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Size - XL</h2>
+    <ix-progress-indicator
+      type="linear"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="xl"
+    >
+      75%</ix-progress-indicator
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Circular status
@@ -1201,6 +1403,83 @@ import { IxProgressIndicator } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### progress-indicator-circular-status.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover news example</title>
+    <link rel="stylesheet" href="./progress-indicator.css" />
+  </head>
+  <body>
+    <h2 class="example-header">Status - Base</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Success</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="success"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Error</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="error"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Information</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="information"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Warning</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="warning"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Status - Paused</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      status="paused"
+    >
+      75%</ix-progress-indicator
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Circular sizes
 
 ### React Examples
@@ -1492,6 +1771,74 @@ import { IxProgressIndicator } from '@siemens/ix-vue';
     75%
   </IxProgressIndicator>
 </template>
+```
+
+### HTML Examples
+
+#### progress-indicator-circular-sizes.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover news example</title>
+    <link rel="stylesheet" href="./progress-indicator.css" />
+  </head>
+  <body>
+    <h2 class="example-header">Size - XS</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="xs"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Size - SM</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="sm"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Size - MD</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="md"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Size - LG</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="lg"
+    >
+      75%</ix-progress-indicator
+    >
+    <h2 class="example-header">Size - XL</h2>
+    <ix-progress-indicator
+      type="circular"
+      label="Download"
+      value="75"
+      helper-text="This is a help text for the progress indicator"
+      size="xl"
+    >
+      75%</ix-progress-indicator
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-progress-indicator

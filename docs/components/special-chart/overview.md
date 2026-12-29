@@ -361,6 +361,116 @@ const options = {
 }
 ```
 
+### HTML Examples
+
+#### echarts-special-toolbox.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts special toolbox example</title>
+    <link rel="stylesheet" href="./echarts-special-toolbox.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      const data = {
+        months: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        values: [150, 230, 224, 218, 135, 147, 260],
+      };
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const options = {
+        toolbox: {
+          feature: {
+            dataZoom: {
+              yAxisIndex: 'none',
+            },
+            restore: {},
+            saveAsImage: {},
+            magicType: {
+              type: ['line', 'bar'],
+            },
+            dataView: {
+              show: true,
+            },
+          },
+        },
+        xAxis: {
+          type: 'category',
+          data: data.months,
+        },
+        yAxis: {
+          type: 'value',
+        },
+        series: [
+          {
+            data: data.values,
+            type: 'line',
+            step: 'end',
+          },
+        ],
+      };
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(options);
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(options);
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### echarts-special-toolbox.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
 ## Advanced zoom and pan
 
 In addition to the toolbox, ECharts provides zoom and pan functionality for a more interactive chart experience.
@@ -888,6 +998,150 @@ onBeforeUnmount(() => {
 <template>
   <VueECharts :theme="theme" :option="options" autoresize></VueECharts>
 </template>
+```
+
+#### echarts-special-zoom.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
+### HTML Examples
+
+#### echarts-special-zoom.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts special zoom example</title>
+    <link rel="stylesheet" href="./echarts-special-zoom.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        getComputedCSSProperty,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      //create some random data
+      let base = +new Date(1968, 9, 3);
+      let oneDay = 24 * 3600 * 1000;
+      let date = [];
+
+      let data = [Math.random() * 300];
+
+      for (let i = 1; i < 20000; i++) {
+        var now = new Date((base += oneDay));
+        date.push(
+          [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('/')
+        );
+        data.push(Math.round((Math.random() - 0.5) * 20 + data[i - 1]));
+      }
+
+      function getOptions() {
+        return {
+          toolbox: {
+            feature: {
+              dataZoom: {
+                yAxisIndex: 'none',
+              },
+            },
+          },
+          xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: date,
+          },
+          yAxis: {
+            type: 'value',
+            boundaryGap: [0, '100%'],
+          },
+          dataZoom: [
+            {
+              type: 'inside',
+              start: 0,
+              end: 10,
+            },
+            {
+              start: 0,
+              end: 10,
+            },
+          ],
+          series: [
+            {
+              name: 'Synthetic data',
+              type: 'line',
+              symbol: 'none',
+              sampling: 'lttb',
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  {
+                    offset: 0,
+                    color: getComputedCSSProperty(
+                      '--si-sys-color-background-accent'
+                    ),
+                  },
+                  {
+                    offset: 1,
+                    color: 'transparent',
+                  },
+                ]),
+              },
+              data: data,
+            },
+          ],
+        };
+      }
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(getOptions());
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(getOptions());
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### echarts-special-zoom.css

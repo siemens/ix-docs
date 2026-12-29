@@ -62,6 +62,24 @@ import { IxToggle } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### toggle.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle example</title>
+  </head>
+  <body>
+    <ix-toggle aria-label="Toggle"></ix-toggle>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Custom label
 
 ### React Examples
@@ -118,6 +136,24 @@ import { IxToggle } from '@siemens/ix-vue';
 <template>
   <IxToggle text-off="Offline" text-on="Online" aria-label="Connection status"></IxToggle>
 </template>
+```
+
+### HTML Examples
+
+#### toggle-custom-label.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle custom label example</title>
+  </head>
+  <body>
+    <ix-toggle text-off="Offline" text-on="Online" aria-label="Connection status"></ix-toggle>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Disabled
@@ -178,6 +214,24 @@ import { IxToggle } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### toggle-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle disabled example</title>
+  </head>
+  <body>
+    <ix-toggle disabled aria-label="Toggle"></ix-toggle>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Checked
 
 ### React Examples
@@ -236,6 +290,24 @@ import { IxToggle } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### toggle-checked.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle checked example</title>
+  </head>
+  <body>
+    <ix-toggle checked aria-label="Toggle"></ix-toggle>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Indeterminate
 
 ### React Examples
@@ -292,6 +364,24 @@ import { IxToggle } from '@siemens/ix-vue';
 <template>
   <IxToggle indeterminate aria-label="Toggle" />
 </template>
+```
+
+### HTML Examples
+
+#### toggle-indeterminate.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle indeterminate example</title>
+  </head>
+  <body>
+    <ix-toggle indeterminate aria-label="Toggle"></ix-toggle>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-toggle

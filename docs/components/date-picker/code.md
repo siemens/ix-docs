@@ -69,6 +69,24 @@ import { IxDatePicker } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### datepicker-range.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datepicker range example</title>
+  </head>
+  <body>
+    <ix-date-picker from="2022/12/15" to="2022/12/24"></ix-date-picker>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Single Selection
 
 ### React Examples
@@ -122,6 +140,24 @@ import { IxDatePicker } from '@siemens/ix-vue';
 <template>
   <IxDatePicker :range="false" />
 </template>
+```
+
+### HTML Examples
+
+#### datepicker.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datepicker example</title>
+  </head>
+  <body>
+    <ix-date-picker single-selection></ix-date-picker>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Require confirmation
@@ -207,6 +243,29 @@ import { IxDatePicker } from '@siemens/ix-vue';
     require-confirmation
   ></IxDatePicker>
 </template>
+```
+
+### HTML Examples
+
+#### date-picker-require-confirmation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date picker require confirmation example</title>
+  </head>
+  <body>
+    <ix-date-picker
+      from="2026/10/05"
+      to="2026/10/09"
+      require-confirmation
+    ></ix-date-picker>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Translation
@@ -841,6 +900,162 @@ function onDateChange(event: CustomEvent<DateChangeEvent>) {
     </IxRow>
   </IxLayoutGrid>
 </template>
+```
+
+### HTML Examples
+
+#### datepicker-locale.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datepicker locale example</title>
+  </head>
+  <body>
+    <ix-layout-grid>
+      <ix-row>
+        <ix-col size="3">
+          <span style="margin-right: 0.5rem">Language:</span>
+          <ix-select id="locale-select">
+            <ix-select-item value="de" label="de"></ix-select-item>
+            <ix-select-item value="en" label="en"></ix-select-item>
+            <ix-select-item value="fr" label="fr"></ix-select-item>
+            <ix-select-item value="ja" label="ja"></ix-select-item>
+          </ix-select>
+        </ix-col>
+        <ix-col size="4">
+          <span style="margin-right: 0.5rem">Format:</span>
+          <ix-select id="format-select">
+            <ix-select-item
+              value="yyyy/LL/dd"
+              label="yyyy/LL/dd (default)"
+            ></ix-select-item>
+            <ix-select-item
+              value="EEEE, dd MMMM yyyy"
+              label="EEEE, dd MMMM yyyy (all locale names)"
+            ></ix-select-item>
+            <ix-select-item
+              value="dd MMMM yyyy"
+              label="dd MMMM yyyy (month name)"
+            ></ix-select-item>
+            <ix-select-item
+              value="dd MMM yyyy"
+              label="dd MMM yyyy (short month)"
+            ></ix-select-item>
+            <ix-select-item
+              value="LL/dd/yyyy"
+              label="LL/dd/yyyy"
+            ></ix-select-item>
+          </ix-select>
+        </ix-col>
+      </ix-row>
+
+      <ix-row>
+        <ix-col size="12">
+          <div style="width: fit-content; max-width: 100%">
+            <ix-date-picker id="datepicker"></ix-date-picker>
+            <div
+              id="event-log"
+              style="
+                margin-top: 0.5rem;
+                padding: 0.75rem 1rem;
+                border: 1px solid var(--si-sys-color-border-4);
+                border-radius: 4px;
+                background: var(--si-sys-color-background-1);
+              "
+            >
+              <span
+                style="
+                  display: block;
+                  font-weight: 700;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                Last date-picker event
+              </span>
+              <span
+                id="event-placeholder"
+                style="color: var(--si-sys-color-text-secondary)"
+              >
+                Select a date to see event values
+              </span>
+              <ix-layout-grid
+                id="event-values"
+                no-margin
+                style="display: none"
+              ></ix-layout-grid>
+            </div>
+          </div>
+        </ix-col>
+      </ix-row>
+    </ix-layout-grid>
+
+    <script>
+      const localeSelect = document.getElementById('locale-select');
+      const formatSelect = document.getElementById('format-select');
+      const datepicker = document.getElementById('datepicker');
+      const eventPlaceholder = document.getElementById('event-placeholder');
+      const eventValues = document.getElementById('event-values');
+
+      let locale = 'de';
+      let format = 'yyyy/LL/dd';
+
+      localeSelect.value = locale;
+      formatSelect.value = format;
+      datepicker.locale = locale;
+      datepicker.format = format;
+
+      localeSelect.addEventListener('valueChange', ({ detail }) => {
+        if (!Array.isArray(detail)) {
+          locale = detail;
+          datepicker.locale = locale;
+        }
+      });
+
+      formatSelect.addEventListener('valueChange', ({ detail }) => {
+        if (!Array.isArray(detail)) {
+          format = detail;
+          datepicker.format = format;
+        }
+      });
+
+      const eventRows = [
+        { key: 'from', note: '(locale-aware)' },
+        { key: 'to', note: '(locale-aware)' },
+        { key: 'isoFrom', note: '(ISO 8601, stable)' },
+        { key: 'isoTo', note: '(ISO 8601, stable)' },
+      ];
+
+      function renderEvent(detail) {
+        eventPlaceholder.style.display = 'none';
+        eventValues.style.display = '';
+        eventValues.innerHTML = eventRows
+          .map(
+            ({ key, note }) => `
+          <ix-row>
+            <ix-col size="2" style="font-weight: 600; color: var(--si-sys-color-text-primary)">
+              ${key}
+            </ix-col>
+            <ix-col style="font-family: monospace; color: var(--si-sys-color-text-accent)">
+              ${detail[key] ?? '—'}
+            </ix-col>
+            <ix-col style="color: var(--si-sys-color-text-secondary); font-size: 0.8em">
+              ${note}
+            </ix-col>
+          </ix-row>`
+          )
+          .join('');
+      }
+
+      datepicker.addEventListener('dateChange', ({ detail }) =>
+        renderEvent(detail)
+      );
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-date-picker

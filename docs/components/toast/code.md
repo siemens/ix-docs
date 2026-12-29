@@ -167,6 +167,57 @@ async function showToastMessage() {
 </template>
 ```
 
+### HTML Examples
+
+#### toast.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toast example</title>
+  </head>
+  <body>
+    <ix-toast-container></ix-toast-container>
+
+    <ix-button id="toastButton">Trigger toast</ix-button>
+
+    <script type="module">
+      import { toast } from '@siemens/ix';
+
+      (async function () {
+        await window.customElements.whenDefined('ix-toast-container');
+        document
+          .getElementById('toastButton')
+          .addEventListener('click', async () => {
+            const toastTypes = [
+              'information',
+              'success',
+              'caution',
+              'warning',
+              'danger',
+              'critical',
+              'error',
+              'base',
+            ];
+
+            for (const type of toastTypes) {
+              await toast({
+                type,
+                title: 'Toast headline',
+                message: 'This is a toast test message!',
+                autoClose: false,
+              });
+            }
+          });
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Custom toast message
 
 ### React Examples
@@ -393,6 +444,106 @@ const customAction = ref<HTMLElement | null>(null);
 </template>
 ```
 
+### HTML Examples
+
+#### toast-custom.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toast custom example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconUndo } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconUndo,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-toast-container></ix-toast-container>
+
+    <ix-button id="toastMessageButton">
+      Trigger toast with custom message
+    </ix-button>
+
+    <ix-button id="toastActionButton">
+      Trigger toast with action button
+    </ix-button>
+
+    <template id="custom-toast-message">
+      <div>This message is from template</div>
+    </template>
+
+    <template id="custom-toast-action">
+      <ix-button variant="tertiary" icon="undo">Undo</ix-button>
+    </template>
+
+    <script type="module">
+      import { toast } from '@siemens/ix';
+
+      (async function () {
+        await window.customElements.whenDefined('ix-toast-container');
+        document
+          .getElementById('toastMessageButton')
+          .addEventListener('click', async () => {
+            const customModal = document.createElement('div');
+            const template = document.getElementById('custom-toast-message');
+            const templateContent = template.content.cloneNode(true);
+            customModal.appendChild(templateContent);
+
+            const customModalAction = document.createElement('div');
+            const templateAction = document.getElementById('custom-toast-action');
+            const templateContentAction = templateAction.content.cloneNode(true);
+            customModalAction.appendChild(templateContentAction);
+
+            await toast({
+              title: 'Toast headline',
+              message: customModal,
+              type: 'success',
+            });
+          });
+
+        document
+          .getElementById('toastActionButton')
+          .addEventListener('click', async () => {
+            const customModal = document.createElement('div');
+            const template = document.getElementById('custom-toast-message');
+            const templateContent = template.content.cloneNode(true);
+            customModal.appendChild(templateContent);
+
+            const customModalAction = document.createElement('div');
+            const templateAction = document.getElementById('custom-toast-action');
+            const templateContentAction = templateAction.content.cloneNode(true);
+            customModalAction.appendChild(templateContentAction);
+
+            const instance = await toast({
+              title: 'Toast headline',
+              message: customModal,
+              action: customModalAction,
+            });
+
+            customModal
+              .querySelector('ix-button')
+              .addEventListener('click', () => {
+                instance.close();
+              });
+          });
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+
+    <style>
+      ix-button {
+        margin-right: 0.5rem;
+      }
+    </style>
+  </body>
+</html>
+```
+
 ## Position
 
 Example is supported since version 1.5.0
@@ -498,6 +649,40 @@ setToastPosition('top-right');
     Trigger toast
   </IxButton>
 </template>
+```
+
+### HTML Examples
+
+#### toast-position.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toast position example</title>
+  </head>
+  <body>
+    <ix-toast-container></ix-toast-container>
+
+    <ix-button id="toastButton">Trigger toast</ix-button>
+
+    <script type="module">
+      import { toast, setToastPosition } from '@siemens/ix';
+
+      (async function () {
+        await window.customElements.whenDefined('ix-toast-container');
+        setToastPosition('top-right');
+        document.getElementById('toastButton').addEventListener('click', () => {
+          toast({
+            message: 'My toast message!',
+          });
+        });
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-toast-config

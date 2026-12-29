@@ -176,6 +176,53 @@ const categories = {
 </template>
 ```
 
+### HTML Examples
+
+#### category-filter.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Category filter example</title>
+  </head>
+  <body>
+    <ix-category-filter placeholder="Filter by"></ix-category-filter>
+
+    <script>
+      const uniqueCategories = true;
+      const filterState = {
+        tokens: ['Custom filter text'],
+        categories: [
+          {
+            id: 'ID_1',
+            value: 'IBM',
+            operator: 'Not equal',
+          },
+        ],
+      };
+      const categories = {
+        ID_1: {
+          label: 'Vendor',
+          options: ['Apple', 'MS', 'Siemens'],
+        },
+        ID_2: {
+          label: 'Product',
+          options: ['iPhone X', 'Windows', 'APS'],
+        },
+      };
+
+      const categoryFilter = document.querySelector('ix-category-filter');
+      categoryFilter.uniqueCategories = uniqueCategories;
+      categoryFilter.filterState = filterState;
+      categoryFilter.categories = categories;
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Without categories
 
 ### React Examples
@@ -257,6 +304,29 @@ const suggestions = ref(['Item 1', 'Item 2']);
     :suggestions="suggestions"
   ></IxCategoryFilter>
 </template>
+```
+
+### HTML Examples
+
+#### category-filter-suggestions.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Category filter suggestions example</title>
+  </head>
+  <body>
+    <ix-category-filter placeholder="Filter by"></ix-category-filter>
+
+    <script>
+      const categoryFilter = document.querySelector('ix-category-filter');
+      categoryFilter.suggestions = ['Item 1', 'Item 2'];
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-category-filter

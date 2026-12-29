@@ -94,6 +94,47 @@ import { IxEmptyState } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### empty-state.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Empty state example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconAdd } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconAdd,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-empty-state
+      header="No elements available"
+      description="Create an element first"
+      icon="add"
+      action="Create element"
+    ></ix-empty-state>
+
+    <script>
+      (async function () {
+        await window.customElements.whenDefined('ix-empty-state');
+        const emptyState = document.querySelector('ix-empty-state');
+
+        emptyState.addEventListener('actionClick', (event) =>
+          console.log(event)
+        );
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Compact
 
 ### React Examples
@@ -188,6 +229,48 @@ import { IxEmptyState } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### empty-state-compact.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Empty state compact example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconAdd } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconAdd,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-empty-state
+      layout="compact"
+      header="No elements available"
+      description="Create an element first"
+      icon="add"
+      action="Create element"
+    ></ix-empty-state>
+
+    <script>
+      (async function () {
+        await window.customElements.whenDefined('ix-empty-state');
+        const emptyState = document.querySelector('ix-empty-state');
+
+        emptyState.addEventListener('actionClick', (event) =>
+          console.log(event)
+        );
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Compact break
 
 ### React Examples
@@ -280,6 +363,48 @@ import { IxEmptyState } from '@siemens/ix-vue';
     action="Create element"
   ></IxEmptyState>
 </template>
+```
+
+### HTML Examples
+
+#### empty-state-compact-break.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Empty state compact break example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconAdd } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconAdd,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-empty-state
+      layout="compactBreak"
+      header="No elements available"
+      description="Create an element first"
+      icon="add"
+      action="Create element"
+    ></ix-empty-state>
+
+    <script>
+      (async function () {
+        await window.customElements.whenDefined('ix-empty-state');
+        const emptyState = document.querySelector('ix-empty-state');
+
+        emptyState.addEventListener('actionClick', (event) =>
+          console.log(event)
+        );
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-empty-state

@@ -238,6 +238,71 @@ import { IxDropdownButton } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### dropdown-button.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropdown button example</title>
+    <link rel="stylesheet" href="./dropdown-button.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconCheckboxes } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconCheckboxes,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="dropdown-button">
+      <ix-dropdown-button label="Primary dropdown" icon="checkboxes">
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-dropdown-button>
+      <ix-dropdown-button
+        variant="subtle-primary"
+        label="Subtle primary dropdown"
+        icon="checkboxes"
+      >
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-dropdown-button>
+      <ix-dropdown-button
+        variant="tertiary"
+        label="Tertiary dropdown"
+        icon="checkboxes"
+      >
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-dropdown-button>
+      <ix-dropdown-button label="Disabled dropdown" disabled icon="checkboxes">
+      </ix-dropdown-button>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### dropdown-button.css
+```css
+.dropdown-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  max-width: 20rem;
+}
+
+.dropdown-button > ix-dropdown-button {
+  margin-bottom: 0.5rem;
+}
+```
+
 ## Icon
 
 ### React Examples
@@ -415,6 +480,62 @@ import { IxDropdownButton, IxDropdownItem } from '@siemens/ix-vue';
     <IxDropdownButton label="" disabled :icon="iconCheckboxes" />
   </div>
 </template>
+```
+
+#### dropdown-button-icon.css
+```css
+.dropdown-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  max-width: 20rem;
+}
+
+.dropdown-button > ix-dropdown-button {
+  margin-bottom: 0.5rem;
+}
+```
+
+### HTML Examples
+
+#### dropdown-button-icon.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropdown button icon example</title>
+    <link rel="stylesheet" href="./dropdown-button-icon.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconCheckboxes } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconCheckboxes,
+      });
+    </script>
+  </head>
+  <body>
+    <div class="dropdown-button">
+      <ix-dropdown-button label="" icon="checkboxes">
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-dropdown-button>
+      <ix-dropdown-button variant="subtle-primary" label="" icon="checkboxes">
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-dropdown-button>
+      <ix-dropdown-button variant="tertiary" label="" icon="checkboxes">
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-dropdown-button>
+      <ix-dropdown-button label="" disabled icon="checkboxes">
+      </ix-dropdown-button>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### dropdown-button-icon.css

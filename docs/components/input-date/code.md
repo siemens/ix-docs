@@ -72,6 +72,25 @@ import { IxDateInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### date-input.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input example</title>
+  </head>
+  <body>
+    <ix-date-input value="2026/02/08"></ix-date-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Disabled
 
 ### React Examples
@@ -138,6 +157,25 @@ import { IxDateInput } from '@siemens/ix-vue';
 <template>
   <IxDateInput value="2026/02/08" disabled></IxDateInput>
 </template>
+```
+
+### HTML Examples
+
+#### date-input-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input disabled example</title>
+  </head>
+  <body>
+    <ix-date-input value="2026/02/08" disabled></ix-date-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Label
@@ -230,6 +268,30 @@ import { IxDateInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### date-input-label.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input label example</title>
+  </head>
+  <body>
+    <ix-date-input
+      label="Begin"
+      name="begin"
+      helper-text="Some helper text"
+      value="2026/02/08"
+    ></ix-date-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Readonly
 
 ### React Examples
@@ -296,6 +358,25 @@ import { IxDateInput } from '@siemens/ix-vue';
 <template>
   <IxDateInput value="2026/02/08" readonly></IxDateInput>
 </template>
+```
+
+### HTML Examples
+
+#### date-input-readonly.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input readonly example</title>
+  </head>
+  <body>
+    <ix-date-input value="2026/02/08" readonly></ix-date-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Validation
@@ -490,6 +571,60 @@ import { IxDateInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### date-input-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input validation example</title>
+  </head>
+  <style>
+    ix-date-input {
+      margin-bottom: 1rem;
+    }
+  </style>
+  <body>
+    <div>
+      <ix-date-input
+        value="2026/02/08"
+        info-text="Info text"
+        class="ix-info"
+      ></ix-date-input>
+    </div>
+
+    <div>
+      <ix-date-input
+        value="2026/02/08"
+        warning-text="Warning text"
+        class="ix-warning"
+      ></ix-date-input>
+    </div>
+
+    <div>
+      <ix-date-input
+        value="2026/02/08"
+        valid-text="Valid text"
+        class="ix-valid"
+      ></ix-date-input>
+    </div>
+
+    <div>
+      <ix-date-input
+        value="2026/02/08"
+        invalid-text="Invalid text"
+        class="ix-invalid"
+      ></ix-date-input>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Slots
 
 ### React Examples
@@ -576,6 +711,36 @@ import { IxDateInput, IxIcon, IxTypography } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### date-input-with-slots.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input with slots example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconBulb } from '@siemens/ix-icons/icons';
+
+      addIcons({
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-date-input value="2026/02/08">
+      <ix-icon slot="start" name="bulb" size="16"></ix-icon>
+      <ix-typography slot="end">Slot</ix-typography>
+    </ix-date-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Min- and max-date
 
 ### React Examples
@@ -656,6 +821,29 @@ import { IxDateInput } from '@siemens/ix-vue';
 <template>
   <IxDateInput minDate="2026/02/01" maxDate="2026/02/28" value="2026/02/08" />
 </template>
+```
+
+### HTML Examples
+
+#### date-input-min-max-date.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input example</title>
+  </head>
+  <body>
+    <ix-date-input
+      min-date="2026/02/01"
+      max-date="2026/02/28"
+      value="2026/02/08"
+    ></ix-date-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Require confirmation
@@ -739,6 +927,29 @@ import { IxDateInput } from '@siemens/ix-vue';
     require-confirmation
   ></IxDateInput>
 </template>
+```
+
+### HTML Examples
+
+#### date-input-require-confirmation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input require confirmation example</title>
+  </head>
+  <body>
+    <ix-date-input
+      label="Date"
+      value="2026/10/05"
+      require-confirmation
+    ></ix-date-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Display format
@@ -827,6 +1038,29 @@ import { IxDateInput } from '@siemens/ix-vue';
     display-format="dd.LL.yy"
   ></IxDateInput>
 </template>
+```
+
+### HTML Examples
+
+#### date-input-display-format.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date input display format example</title>
+  </head>
+  <body>
+    <ix-date-input
+      label="Date"
+      value="2026/10/05"
+      display-format="dd.LL.yy"
+    ></ix-date-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-date-input

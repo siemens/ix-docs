@@ -149,6 +149,37 @@ import {
 </template>
 ```
 
+### HTML Examples
+
+#### popover-news.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popover news example</title>
+  </head>
+  <body>
+    <ix-application>
+      <ix-application-header>
+        <div class="placeholder-logo" slot="logo"></div>
+      </ix-application-header>
+      <ix-menu>
+        <ix-menu-about active-tab-key="tab-1">
+          <ix-menu-about-item tab-key="tab-1" label="Example">
+          </ix-menu-about-item>
+        </ix-menu-about>
+        <ix-menu-about-news label="Test" show active-about-tab-key="tab-1">
+          Test
+        </ix-menu-about-news>
+      </ix-menu>
+    </ix-application>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## API for ix-menu-about-news
 
 ### Properties

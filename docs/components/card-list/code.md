@@ -316,6 +316,92 @@ import { IxCardList, IxPushCard } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### card-list.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card list example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconRocket, iconBulb } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconRocket,
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-card-list label="Stack Layout" show-all-count="12" list-style="stack">
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+      <ix-push-card
+        icon="bulb"
+        notification="1"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="warning"
+      ></ix-push-card>
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="success"
+      ></ix-push-card>
+    </ix-card-list>
+
+    <ix-card-list label="Flow Layout" show-all-count="12" list-style="scroll">
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+      <ix-push-card
+        icon="bulb"
+        notification="1"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="warning"
+      ></ix-push-card>
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+    </ix-card-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## API for ix-card-list
 
 Figma main component ID: `104638:14632` (node ID of the matching main component in the IX Figma library; use it to map Figma design specs to this component).

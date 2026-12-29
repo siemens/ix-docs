@@ -81,6 +81,28 @@ import { IxGroup, IxGroupItem } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### group.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group example</title>
+  </head>
+  <body>
+    <ix-group header="Header text" sub-header="Subheader text">
+      <ix-group-item text="Example text 1"></ix-group-item>
+      <ix-group-item text="Example text 2"></ix-group-item>
+      <ix-group-item text="Example text 3"></ix-group-item>
+    </ix-group>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Suppress header selection
 
 ### React Examples
@@ -174,6 +196,32 @@ import { IxGroup, IxGroupItem } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### group-header-suppressed.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group header suppressed example</title>
+  </head>
+  <body>
+    <ix-group
+      header="Header text"
+      sub-header="Subheader text"
+      suppress-header-selection
+    >
+      <ix-group-item text="Example text 1"></ix-group-item>
+      <ix-group-item text="Example text 2"></ix-group-item>
+      <ix-group-item text="Example text 3"></ix-group-item>
+    </ix-group>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Custom group entry
 
 ### React Examples
@@ -253,6 +301,28 @@ import { IxButton, IxGroup, IxGroupItem } from '@siemens/ix-vue';
     </IxGroupItem>
   </IxGroup>
 </template>
+```
+
+### HTML Examples
+
+#### group-custom-entry.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group custom entry example</title>
+  </head>
+  <body>
+    <ix-group header="Header text" sub-header="Subheader text">
+      <ix-group-item text="Example text 1"></ix-group-item>
+      <ix-group-item text="Example text 2"></ix-group-item>
+      <ix-group-item><ix-button>Test</ix-button></ix-group-item>
+    </ix-group>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Group with context menu
@@ -370,6 +440,32 @@ import {
     <IxGroupItem text="Example text 3"></IxGroupItem>
   </IxGroup>
 </template>
+```
+
+### HTML Examples
+
+#### group-context-menu.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group context menu example</title>
+  </head>
+  <body>
+    <ix-group header="Header text" sub-header="Subheader text">
+      <ix-dropdown slot="dropdown">
+        <ix-dropdown-item label="Item 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Item 2"></ix-dropdown-item>
+      </ix-dropdown>
+      <ix-group-item text="Example text 1"></ix-group-item>
+      <ix-group-item text="Example text 2"></ix-group-item>
+      <ix-group-item text="Example text 3"></ix-group-item>
+    </ix-group>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-group

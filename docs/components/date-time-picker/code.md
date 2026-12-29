@@ -59,6 +59,24 @@ import { IxDatetimePicker } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### datetimepicker.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datetimepicker example</title>
+  </head>
+  <body>
+    <ix-datetime-picker></ix-datetime-picker>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Require confirmation
 
 By default, date time pickers apply every pick immediately and **Done** finishes the selection.
@@ -149,6 +167,30 @@ import { IxDatetimePicker } from '@siemens/ix-vue';
     require-confirmation
   ></IxDatetimePicker>
 </template>
+```
+
+### HTML Examples
+
+#### datetime-picker-require-confirmation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datetime picker require confirmation example</title>
+  </head>
+  <body>
+    <ix-datetime-picker
+      from="2026/10/05"
+      time="09:30:00"
+      single-selection
+      require-confirmation
+    ></ix-datetime-picker>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 <!-- Re-add this when migrating to the rework components -->

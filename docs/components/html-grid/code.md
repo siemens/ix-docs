@@ -185,6 +185,53 @@ export default class HtmlTable {}
 </template>
 ```
 
+### HTML Examples
+
+#### html-table.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Html table example</title>
+  </head>
+  <body>
+    <table class="ix-table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Type</th>
+          <th scope="col">Status</th>
+          <th scope="col">HW Version</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1</th>
+          <td>Equipment</td>
+          <td>Normal</td>
+          <td>2.0</td>
+        </tr>
+        <tr>
+          <th scope="row">2</th>
+          <td>Positioner</td>
+          <td>Maintenance</td>
+          <td>1.0</td>
+        </tr>
+        <tr>
+          <th scope="row">3</th>
+          <td>Pressure sensor</td>
+          <td>Unknown</td>
+          <td>N/A</td>
+        </tr>
+      </tbody>
+    </table>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Striped
 
 ### React Examples
@@ -358,4 +405,51 @@ export default class HtmlTableStriped {}
     </tbody>
   </table>
 </template>
+```
+
+### HTML Examples
+
+#### html-table-striped.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Html table striped example</title>
+  </head>
+  <body>
+    <table class="ix-table ix-table-striped">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Type</th>
+          <th scope="col">Status</th>
+          <th scope="col">HW Version</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">1</th>
+          <td>Equipment</td>
+          <td>Normal</td>
+          <td>2.0</td>
+        </tr>
+        <tr>
+          <th scope="row">2</th>
+          <td>Positioner</td>
+          <td>Maintenance</td>
+          <td>1.0</td>
+        </tr>
+        <tr>
+          <th scope="row">3</th>
+          <td>Pressure sensor</td>
+          <td>Unknown</td>
+          <td>N/A</td>
+        </tr>
+      </tbody>
+    </table>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```

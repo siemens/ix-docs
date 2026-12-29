@@ -63,6 +63,24 @@ import { IxLinkButton } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### link-button.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link button example</title>
+  </head>
+  <body>
+    <ix-link-button url="https://ix.siemens.io/">Link text</ix-link-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Internal link
 
 ### React Examples
@@ -130,6 +148,26 @@ import { IxLinkButton } from '@siemens/ix-vue';
     >Internal link</IxLinkButton
   >
 </template>
+```
+
+### HTML Examples
+
+#### link-button-internal.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link button internal example</title>
+  </head>
+  <body>
+    <ix-link-button url="https://ix.siemens.io/" icon="internal"
+      >Internal link</ix-link-button
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Action
@@ -201,6 +239,26 @@ import { IxLinkButton } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### link-button-action.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Action link</title>
+  </head>
+  <body>
+    <ix-link-button url="https://ix.siemens.io/" icon="action"
+      >Action link</ix-link-button
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## External link
 
 ### React Examples
@@ -268,6 +326,26 @@ import { IxLinkButton } from '@siemens/ix-vue';
     >External link</IxLinkButton
   >
 </template>
+```
+
+### HTML Examples
+
+#### link-button-external.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link button external example</title>
+  </head>
+  <body>
+    <ix-link-button url="https://ix.siemens.io/" icon="external"
+      >External link</ix-link-button
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## File link
@@ -339,6 +417,26 @@ import { IxLinkButton } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### link-button-file.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link button file example</title>
+  </head>
+  <body>
+    <ix-link-button url="https://ix.siemens.io/" icon="file"
+      >File link</ix-link-button
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Disabled
 
 ### React Examples
@@ -404,6 +502,26 @@ import { IxLinkButton } from '@siemens/ix-vue';
 <template>
   <IxLinkButton url="https://ix.siemens.io/" disabled>Link text</IxLinkButton>
 </template>
+```
+
+### HTML Examples
+
+#### link-button-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link button disabled example</title>
+  </head>
+  <body>
+    <ix-link-button url="https://ix.siemens.io/" disabled
+      >Link text</ix-link-button
+    >
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-link-button

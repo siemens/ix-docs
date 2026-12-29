@@ -59,6 +59,24 @@ import { IxSpinner } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### spinner.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spinner example</title>
+  </head>
+  <body>
+    <ix-spinner></ix-spinner>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Large
 
 ### React Examples
@@ -112,6 +130,24 @@ import { IxSpinner } from '@siemens/ix-vue';
 <template>
   <IxSpinner size="xxl"></IxSpinner>
 </template>
+```
+
+### HTML Examples
+
+#### spinner-large.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spinner large example</title>
+  </head>
+  <body>
+    <ix-spinner size="xxl"></ix-spinner>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-spinner

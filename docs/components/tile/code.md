@@ -292,6 +292,86 @@ ix-tile {
 }
 ```
 
+### HTML Examples
+
+#### tile.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tile example</title>
+    <link rel="stylesheet" href="./tile.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconContextMenu,
+        iconChevronRightSmall,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconContextMenu,
+        iconChevronRightSmall,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-tile size="small">92.8 °C</ix-tile>
+
+    <ix-tile size="medium">
+      <div slot="header">Tile header</div>
+      <div class="typography-body-lg">92.8 °C</div>
+    </ix-tile>
+
+    <ix-tile size="big">
+      <div class="tile-header" slot="header">
+        Tile header
+        <ix-icon-button variant="tertiary" icon="context-menu"></ix-icon-button>
+      </div>
+      <div slot="subheader">Temperature</div>
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          align-items: flex-end;
+          justify-content: space-between;
+        "
+      >
+        <span>92.8 °C</span>
+      </div>
+      <div class="tile-footer" slot="footer">
+        <ix-button variant="tertiary" icon="chevron-right-small" slot="footer">
+          Details
+        </ix-button>
+      </div>
+    </ix-tile>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### tile.css
+```css
+ix-tile {
+  margin-bottom: 0.5rem;
+}
+
+.tile-header {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tile-footer {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+```
+
 ## API for ix-tile
 
 Figma main component ID: `162362:68584` (node ID of the matching main component in the IX Figma library; use it to map Figma design specs to this component).

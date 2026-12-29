@@ -168,6 +168,25 @@ import { IxInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### input.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input example</title>
+  </head>
+  <body>
+    <ix-input placeholder="Enter your Username"></ix-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Disabled
 
 ### React Examples
@@ -252,6 +271,29 @@ import { IxInput } from '@siemens/ix-vue';
     disabled
   ></IxInput>
 </template>
+```
+
+### HTML Examples
+
+#### input-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input disabled example</title>
+  </head>
+  <body>
+    <ix-input
+      placeholder="Some placeholder"
+      value="Some example text"
+      disabled
+    ></ix-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Label
@@ -344,6 +386,30 @@ import { IxInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### input-label.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input label example</title>
+  </head>
+  <body>
+    <ix-input
+      label="Some label"
+      placeholder="Some placeholder"
+      value="Some example text"
+      helper-text="Some helper text"
+    ></ix-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Pattern
 
 ### React Examples
@@ -428,6 +494,29 @@ import { IxInput } from '@siemens/ix-vue';
     :max-length="4"
   ></IxInput>
 </template>
+```
+
+### HTML Examples
+
+#### input-pattern.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input pattern example</title>
+  </head>
+  <body>
+    <ix-input
+      helper-text="Only characters a-d are allowed"
+      allowed-characters-pattern="[a-d]"
+      max-length="4"
+    ></ix-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Readonly
@@ -516,6 +605,30 @@ import { IxInput } from '@siemens/ix-vue';
     value="Some text"
   ></IxInput>
 </template>
+```
+
+### HTML Examples
+
+#### input-readonly.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input readonly example</title>
+  </head>
+  <body>
+    <ix-input
+      readonly
+      label="Readonly"
+      placeholder="Placeholder text..."
+      value="Some text"
+    ></ix-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Types
@@ -761,6 +874,71 @@ ix-input {
 }
 ```
 
+### HTML Examples
+
+#### input-types.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input types example</title>
+  </head>
+  <link rel="stylesheet" href="./input-types.css" />
+  <body>
+    <div>
+      <ix-input type="text" label="Username" value="MaxMuster1"></ix-input>
+    </div>
+
+    <div>
+      <ix-input
+        type="email"
+        label="Email"
+        value="example@example.com"
+      ></ix-input>
+    </div>
+
+    <div>
+      <ix-input
+        type="password"
+        label="Password"
+        placeholder="Enter your password"
+        value="1234"
+      ></ix-input>
+    </div>
+
+    <div>
+      <ix-input
+        type="tel"
+        label="Telephone"
+        placeholder="Enter your phone number"
+        value="+49 123 456789"
+      ></ix-input>
+    </div>
+
+    <div>
+      <ix-input
+        type="url"
+        label="URL"
+        placeholder="Enter your URL"
+        value="https://ix.siemens.io"
+      ></ix-input>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### input-types.css
+```css
+ix-input {
+  margin-bottom: 1rem;
+  width: 11rem;
+}
+```
+
 ## Validation
 
 ### React Examples
@@ -970,6 +1148,64 @@ import { IxInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### input-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input validation example</title>
+  </head>
+  <style>
+    ix-input {
+      margin-bottom: 1rem;
+    }
+  </style>
+  <body>
+    <div>
+      <ix-input
+        label="Username"
+        placeholder="Enter your Username"
+        info-text="Info text"
+        class="ix-info"
+      ></ix-input>
+    </div>
+
+    <div>
+      <ix-input
+        label="Username"
+        placeholder="Enter your Username"
+        warning-text="Warning text"
+        class="ix-warning"
+      ></ix-input>
+    </div>
+
+    <div>
+      <ix-input
+        label="Username"
+        placeholder="Enter your Username"
+        valid-text="Valid text"
+        class="ix-valid"
+      ></ix-input>
+    </div>
+
+    <div>
+      <ix-input
+        label="Username"
+        placeholder="Enter your Username"
+        invalid-text="Invalid text"
+        class="ix-invalid"
+      ></ix-input>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Slots
 
 ### React Examples
@@ -1054,6 +1290,36 @@ import { IxInput, IxIcon, IxTypography } from '@siemens/ix-vue';
     <IxTypography slot="end">unit</IxTypography>
   </IxInput>
 </template>
+```
+
+### HTML Examples
+
+#### input-with-slots.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input with slots example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconBulb } from '@siemens/ix-icons/icons';
+
+      addIcons({
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-input>
+      <ix-icon slot="start" name="bulb" size="16"></ix-icon>
+      <ix-typography slot="end">unit</ix-typography>
+    </ix-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-input

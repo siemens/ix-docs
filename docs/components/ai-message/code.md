@@ -315,6 +315,93 @@ import {
 </template>
 ```
 
+### HTML Examples
+
+#### chat-ai-message.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat AI message example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconCopy,
+        iconGlobe,
+        iconRefresh,
+        iconThumbDown,
+        iconThumbUp,
+      } from '@siemens/ix-icons/icons';
+
+      addIcons({
+        iconCopy,
+        iconGlobe,
+        iconRefresh,
+        iconThumbDown,
+        iconThumbUp,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-chat class="chat-example__chat">
+      <ix-chat-ai-message>
+        <h3>Recommended maintenance actions</h3>
+        <p>
+          The compressor is operating within the expected range. Schedule the
+          next inspection during the Friday service window and keep monitoring
+          the vibration trend.
+        </p>
+        <ul>
+          <li>Review the acknowledged alarms from the last shift.</li>
+          <li>
+            Confirm that spare parts are available before the service window.
+          </li>
+          <li>Share the summary with the maintenance lead.</li>
+        </ul>
+        <ix-icon-button
+          slot="actions"
+          aria-label="Copy response"
+          icon="copy"
+          size="24"
+          variant="subtle-tertiary"
+        ></ix-icon-button>
+        <ix-icon-button
+          slot="actions"
+          aria-label="Helpful response"
+          icon="thumb-up"
+          size="24"
+          variant="subtle-tertiary"
+        ></ix-icon-button>
+        <ix-icon-button
+          slot="actions"
+          aria-label="Not helpful response"
+          icon="thumb-down"
+          size="24"
+          variant="subtle-tertiary"
+        ></ix-icon-button>
+        <ix-icon-button
+          slot="actions"
+          aria-label="Regenerate response"
+          icon="refresh"
+          size="24"
+          variant="subtle-tertiary"
+        ></ix-icon-button>
+        <ix-chip slot="sources" icon="globe" outline variant="neutral">
+          Sources
+        </ix-chip>
+      </ix-chat-ai-message>
+    </ix-chat>
+
+    <script type="module" src="./init.js"></script>
+    <script type="module">
+      await window.ixInitPromise;
+    </script>
+  </body>
+</html>
+```
+
 ## API for ix-chat-ai-message
 
 Figma main component ID: `133528:33343` (node ID of the matching main component in the IX Figma library; use it to map Figma design specs to this component).

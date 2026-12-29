@@ -155,6 +155,30 @@ import {
 </template>
 ```
 
+### HTML Examples
+
+#### form-layout-auto.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avatar example</title>
+  </head>
+  <body>
+    <ix-layout-auto>
+      <ix-field-label html-for="my-select-1">Example</ix-field-label>
+      <ix-select id="my-select-1"></ix-select>
+      <ix-field-label html-for="my-select-2">Example</ix-field-label>
+      <ix-input id="my-select-2"></ix-input>
+      <ix-button data-colspan="2">Submit</ix-button>
+    </ix-layout-auto>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Using `ix-layout-grid`
 
 ### React Examples
@@ -377,6 +401,56 @@ import {
     </IxRow>
   </IxLayoutGrid>
 </template>
+```
+
+#### form-layout-grid.css
+```css
+.layout-grid-example ix-select,
+ix-input,
+ix-button {
+  width: 100%;
+}
+```
+
+### HTML Examples
+
+#### form-layout-grid.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avatar example</title>
+    <link rel="stylesheet" href="./form-layout-grid.css" />
+  </head>
+  <body>
+    <ix-layout-grid class="layout-grid-example">
+      <ix-row>
+        <ix-col size="2" size-sm="12">
+          <ix-field-label for="my-select-1">Example</ix-field-label>
+        </ix-col>
+        <ix-col>
+          <ix-select id="my-select-1"></ix-select>
+        </ix-col>
+      </ix-row>
+      <ix-row>
+        <ix-col size="2" size-sm="12">
+          <ix-field-label for="my-select-2">Example</ix-field-label>
+        </ix-col>
+        <ix-col>
+          <ix-input id="my-select-2"></ix-input>
+        </ix-col>
+      </ix-row>
+      <ix-row>
+        <ix-col size="12" size-sm="12">
+          <ix-button data-colspan="2">Submit</ix-button>
+        </ix-col>
+      </ix-row>
+    </ix-layout-grid>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### form-layout-grid.css

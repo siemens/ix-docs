@@ -242,6 +242,98 @@ const setActiveTabKey = (event: CustomEvent<string | undefined>) => {
 }
 ```
 
+### HTML Examples
+
+#### tabs.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabs example</title>
+    <link rel="stylesheet" href="./tabs.css" />
+  </head>
+  <body>
+    <div class="tabs">
+      <ix-tabs active-tab-key="tab-1">
+        <ix-tab-item tab-key="tab-1">Tab 1</ix-tab-item>
+        <ix-tab-item tab-key="tab-2">Tab 2</ix-tab-item>
+        <ix-tab-item tab-key="tab-3">Tab 3</ix-tab-item>
+      </ix-tabs>
+      <section
+        role="tabpanel"
+        aria-label="Example content"
+        data-tab-content="tab-1"
+        class="show"
+      >
+        Content Tab 1
+      </section>
+      <section
+        role="tabpanel"
+        aria-label="Example content"
+        data-tab-content="tab-2"
+      >
+        Content Tab 2
+      </section>
+      <section
+        role="tabpanel"
+        aria-label="Example content"
+        data-tab-content="tab-3"
+      >
+        Content Tab 3
+      </section>
+    </div>
+
+    <script>
+      (async function () {
+        await window.customElements.whenDefined('ix-tabs');
+        const container = document.querySelector('.tabs');
+        const tabs = container.querySelector('ix-tabs');
+        const updateVisibleContent = (tabKey) => {
+          const contentList = container.querySelectorAll('[data-tab-content]');
+          contentList.forEach((content) => {
+            content.classList.toggle(
+              'show',
+              content.dataset.tabContent === tabKey
+            );
+          });
+        };
+
+        updateVisibleContent(tabs.activeTabKey);
+
+        tabs.addEventListener('tabChange', (event) => {
+          updateVisibleContent(event.detail);
+        });
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### tabs.css
+```css
+.tabs {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+.tabs > div[data-tab-content] {
+  display: none;
+}
+
+.tabs > div[data-tab-content].show,
+.tabs [data-tab-content].show {
+  display: block;
+}
+
+.tabs [data-tab-content] {
+  display: none;
+}
+```
+
 ## Tabs Rounded
 
 ### React Examples
@@ -413,6 +505,69 @@ import { IxIcon, IxTabItem, IxTabs } from '@siemens/ix-vue';
     </IxTabItem>
   </IxTabs>
 </template>
+```
+
+### HTML Examples
+
+#### tabs-rounded.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabs rounded example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconSuccess,
+        iconTree,
+        iconMaintenance,
+        iconSoundLoud,
+        iconHierarchy,
+        iconCalendarSettings,
+      } from '@siemens/ix-icons/icons';
+
+      addIcons({
+        iconSuccess,
+        iconTree,
+        iconMaintenance,
+        iconSoundLoud,
+        iconHierarchy,
+        iconCalendarSettings,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-tabs rounded>
+      <ix-tab-item tab-key="success" label="Success"
+        ><ix-icon name="success" aria-label="Success"></ix-icon
+      ></ix-tab-item>
+      <ix-tab-item tab-key="tree" label="Tree" counter="200"
+        ><ix-icon name="tree" aria-label="Tree"></ix-icon
+      ></ix-tab-item>
+      <ix-tab-item tab-key="maintenance" label="Maintenance"
+        ><ix-icon name="maintenance" aria-label="Maintenance"></ix-icon
+      ></ix-tab-item>
+      <ix-tab-item tab-key="sound" label="Sound" disabled counter="24"
+        ><ix-icon name="sound-loud" aria-label="Sound"></ix-icon
+      ></ix-tab-item>
+      <ix-tab-item tab-key="hierarchy" label="Hierarchy"
+        ><ix-icon name="hierarchy" aria-label="Hierarchy"></ix-icon
+      ></ix-tab-item>
+      <ix-tab-item
+        tab-key="calendar-settings"
+        label="Calendar settings"
+        disabled
+        ><ix-icon
+          name="calendar-settings"
+          aria-label="Calendar settings"
+        ></ix-icon
+      ></ix-tab-item>
+    </ix-tabs>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-tabs

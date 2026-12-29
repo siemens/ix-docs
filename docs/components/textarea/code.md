@@ -86,6 +86,29 @@ export default {
 </template>
 ```
 
+### HTML Examples
+
+#### textarea.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textarea example</title>
+  </head>
+  <body>
+    <ix-textarea
+      resize-behavior="dimensions"
+      textarea-height="100px"
+      textarea-width="300px"
+    ></ix-textarea>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Disabled
 
 ### React Examples
@@ -178,6 +201,31 @@ export default {
 </template>
 ```
 
+### HTML Examples
+
+#### textarea-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textarea disabled example</title>
+  </head>
+  <body>
+    <ix-textarea
+      resize-behavior="dimensions"
+      textarea-height="100px"
+      textarea-width="300px"
+      value="Some text"
+      disabled
+    ></ix-textarea>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Readonly
 
 ### React Examples
@@ -261,6 +309,32 @@ export default {
     disabled
   ></IxTextarea>
 </template>
+```
+
+### HTML Examples
+
+#### textarea-readonly.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textarea readonly example</title>
+  </head>
+  <body>
+    <ix-textarea
+      resize-behavior="dimensions"
+      textarea-height="100px"
+      textarea-width="300px"
+      value="Some text"
+      value="Some text"
+      readonly
+    ></ix-textarea>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Resize behavior
@@ -366,6 +440,34 @@ export default {
     helper-text="Let us know if you have any special requests or comments. We will do our best to accommodate you."
   ></IxTextarea>
 </template>
+```
+
+### HTML Examples
+
+#### textarea-rows-cols.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textarea rows cols example</title>
+  </head>
+  <body>
+    <ix-textarea
+      max-length="100"
+      name="comment"
+      label="Comment"
+      data-colspan="2"
+      resize-behavior="rowsCols"
+      textarea-rows="3"
+      textarea-cols="50"
+      helper-text="Let us know if you have any special requests or comments. We will do our best to accommodate you."
+    ></ix-textarea>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Validation
@@ -615,6 +717,78 @@ export default {
     ></IxTextarea>
   </div>
 </template>
+```
+
+### HTML Examples
+
+#### textarea-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Textarea validation example</title>
+  </head>
+  <style>
+    ix-textarea {
+      margin-bottom: 1rem;
+    }
+  </style>
+  <body>
+    <div>
+      <ix-textarea
+        maxlength="100"
+        name="comment"
+        label="Comment"
+        resize-behavior="dimensions"
+        textarea-height="50px"
+        textarea-width="200px"
+        info-text="Info text"
+        class="ix-info"
+      ></ix-textarea>
+    </div>
+
+    <div>
+      <ix-textarea
+        max-length="100"
+        name="comment"
+        label="Comment"
+        resize-behavior="dimensions"
+        textarea-height="50px"
+        textarea-width="200px"
+        warning-text="Warning text"
+        class="ix-warning"
+      ></ix-textarea>
+    </div>
+    <div>
+      <ix-textarea
+        max-length="100"
+        name="comment"
+        label="Comment"
+        resize-behavior="dimensions"
+        textarea-height="50px"
+        textarea-width="200px"
+        valid-text="Valid text"
+        class="ix-valid"
+      ></ix-textarea>
+    </div>
+    <div>
+      <ix-textarea
+        max-length="100"
+        name="comment"
+        label="Comment"
+        resize-behavior="dimensions"
+        textarea-height="50px"
+        textarea-width="200px"
+        invalid-text="Invalid text"
+        class="ix-invalid"
+      ></ix-textarea>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-textarea

@@ -350,6 +350,112 @@ const options: EChartsOption = {
 }
 ```
 
+### HTML Examples
+
+#### echarts-bar-simple.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts bar simple example</title>
+    <link rel="stylesheet" href="./echarts-bar-simple.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const data = {
+        products: [
+          'Product A',
+          'Product B',
+          'Product C',
+          'Product D',
+          'Product E',
+          'Product F',
+        ],
+        sales: [10.3, 9.2, 7.3, 6.4, 6.2, 4.4],
+      };
+
+      const options = {
+        xAxis: {
+          data: data.products,
+          name: 'Product',
+          nameLocation: 'end',
+        },
+        yAxis: {
+          name: 'Number of sold products \n (in Mio)',
+          nameLocation: 'end',
+        },
+        legend: {
+          show: true,
+        },
+        series: [
+          {
+            data: data.sales,
+            type: 'bar',
+          },
+        ],
+      };
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(options);
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(options);
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
+```
+
+#### echarts-bar-simple.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
 ## Stacked bar chart
 
 Stacked bar charts are typically used to visualize the relationship between the parts and the whole. Each bar is divided into segments, with each segment representing a different category.
@@ -726,6 +832,123 @@ const options: EChartsOption = {
 <template>
   <VueECharts :theme="theme" :option="options" autoresize></VueECharts>
 </template>
+```
+
+#### echarts-bar-horizontal-stacked.css
+```css
+.echarts {
+  position: relative;
+  width: 100%;
+  height: 40rem;
+  padding-top: 1rem;
+}
+```
+
+### HTML Examples
+
+#### echarts-bar-horizontal-stacked.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECharts bar horizontal stacked example</title>
+    <link rel="stylesheet" href="./echarts-bar-horizontal-stacked.css" />
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"
+      integrity="sha384-lhqcLj8+hkrVGXhwTmMfhPx3TH5lnJCJLfinrfEzp6d2tHTSiwCr6D1e/fMqMaa9"
+      crossorigin="anonymous"
+    ></script>
+    
+  </head>
+  <body>
+    <div id="main" class="echarts"></div>
+    <script type="module" src="./init.js"></script>
+
+    <script type="module">
+      import {
+        registerTheme,
+        resolveEChartThemeName,
+      } from '@siemens/ix-echarts';
+      import { themeSwitcher } from '@siemens/ix';
+
+      // Wait for init.js to complete (including theme CSS loading)
+      await globalThis.ixInitPromise;
+
+      function initChart(options) {
+        const theme = resolveEChartThemeName();
+        var myChart = echarts.init(document.querySelector('#main'), theme);
+        myChart.setOption(options);
+
+        return myChart;
+      }
+
+      const data = {
+        years: ['2023', '2022', '2021', '2020', '2019'],
+        salesEurope: [87, 22, 28, 43, 79],
+        salesUS: [35, 24, 33, 5, 40],
+        salesChina: [19, 44, 23, 5, 10],
+      };
+
+      const seriesData = [
+        { name: 'Europe', data: data.salesEurope },
+        { name: 'U.S', data: data.salesUS },
+        { name: 'China', data: data.salesChina },
+      ];
+
+      const series = seriesData.map(({ name, data }) => ({
+        name,
+        data,
+        type: 'bar',
+        stack: 'x',
+      }));
+
+      const options = {
+        grid: {
+          bottom: 100,
+        },
+        xAxis: {
+          type: 'value',
+          name: 'Revenue (in Millions of USD)',
+          nameLocation: 'middle',
+          nameGap: 40,
+        },
+        yAxis: {
+          type: 'category',
+          data: data.years,
+          name: 'Years',
+          nameLocation: 'end',
+        },
+        legend: {
+          show: true,
+          bottom: 0,
+          padding: 16,
+        },
+        series: series,
+      };
+
+      // providing echarts is in this case optional
+      registerTheme(echarts);
+
+      var myChart = initChart(options);
+
+      const disposer = themeSwitcher.themeChanged.on(() => {
+        myChart.dispose();
+        myChart = initChart(options);
+      });
+
+      window.onresize = function () {
+        myChart.resize();
+      };
+
+      window.addEventListener('unload', () => {
+        disposer.dispose();
+      });
+    </script>
+  </body>
+</html>
 ```
 
 #### echarts-bar-horizontal-stacked.css

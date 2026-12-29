@@ -81,6 +81,32 @@ import { IxDateInput, IxRangeField } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### date-range.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input pattern example</title>
+  </head>
+  <body>
+    <ix-range-field
+      type="date-range"
+      style="width: 32rem"
+      aria-label="date range"
+    >
+      <ix-date-input label="Start date"></ix-date-input>
+      <ix-date-input label="End date"></ix-date-input>
+    </ix-range-field>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Time range
 
 ### React Examples
@@ -156,6 +182,32 @@ import { IxRangeField, IxTimeInput } from '@siemens/ix-vue';
     <IxTimeInput label="End time"></IxTimeInput>
   </IxRangeField>
 </template>
+```
+
+### HTML Examples
+
+#### time-range.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input pattern example</title>
+  </head>
+  <body>
+    <ix-range-field
+      type="time-range"
+      style="width: 32rem"
+      aria-label="Time range"
+    >
+      <ix-time-input label="Start time"></ix-time-input>
+      <ix-time-input label="End time"></ix-time-input>
+    </ix-range-field>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Date time range
@@ -237,6 +289,32 @@ import { IxDatetimeInput, IxRangeField } from '@siemens/ix-vue';
     <IxDatetimeInput label="End date and time"></IxDatetimeInput>
   </IxRangeField>
 </template>
+```
+
+### HTML Examples
+
+#### datetime-range.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input pattern example</title>
+  </head>
+  <body>
+    <ix-range-field
+      type="datetime-range"
+      style="width: 32rem"
+      aria-label="Datetime range"
+    >
+      <ix-datetime-input label="Start date and time"></ix-datetime-input>
+      <ix-datetime-input label="End date and time"></ix-datetime-input>
+    </ix-range-field>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-range-field

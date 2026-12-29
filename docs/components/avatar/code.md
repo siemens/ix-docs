@@ -59,6 +59,24 @@ import { IxAvatar } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### avatar.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avatar example</title>
+  </head>
+  <body>
+    <ix-avatar></ix-avatar>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Initials
 
 ### React Examples
@@ -112,6 +130,24 @@ import { IxAvatar } from '@siemens/ix-vue';
 <template>
   <IxAvatar initials="JD"></IxAvatar>
 </template>
+```
+
+### HTML Examples
+
+#### avatar-initials.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avatar initials example</title>
+  </head>
+  <body>
+    <ix-avatar initials="JD"></ix-avatar>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Image
@@ -179,6 +215,26 @@ import { IxAvatar } from '@siemens/ix-vue';
     image="https://www.gravatar.com/avatar/00000000000000000000000000000000"
   ></IxAvatar>
 </template>
+```
+
+### HTML Examples
+
+#### avatar-image.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avatar image example</title>
+  </head>
+  <body>
+    <ix-avatar
+      image="https://www.gravatar.com/avatar/00000000000000000000000000000000"
+    ></ix-avatar>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Header
@@ -343,6 +399,64 @@ import { iconCheckboxes } from '@siemens/ix-icons/icons';
     </IxAvatar>
   </IxApplicationHeader>
 </template>
+```
+
+### HTML Examples
+
+#### application-header.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application header example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconCheckboxes } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconCheckboxes,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-application-header name="My Application">
+      <div class="placeholder-logo" slot="logo"></div>
+
+      <ix-icon-button
+        aria-label="Button 1"
+        variant="tertiary"
+        icon="checkboxes"
+      ></ix-icon-button>
+      <ix-icon-button
+        aria-label="Button 2"
+        variant="tertiary"
+        icon="checkboxes"
+      ></ix-icon-button>
+      <ix-icon-button
+        aria-label="Button 3"
+        variant="tertiary"
+        icon="checkboxes"
+      ></ix-icon-button>
+
+      <ix-dropdown-button variant="subtle-tertiary" label="Select config">
+        <ix-dropdown-item label="Config 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Config 2"></ix-dropdown-item>
+        <ix-dropdown-item label="Config 3"></ix-dropdown-item>
+      </ix-dropdown-button>
+
+      <ix-avatar
+        aria-label="John Doe"
+        username="John Doe"
+        extra="Administrator"
+      >
+        <ix-dropdown-item label="Action 1"></ix-dropdown-item>
+        <ix-dropdown-item label="Action 2"></ix-dropdown-item>
+      </ix-avatar>
+    </ix-application-header>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-avatar

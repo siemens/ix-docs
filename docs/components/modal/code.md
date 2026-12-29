@@ -269,6 +269,115 @@ const open = (size: IxModalSize) => {
 }
 ```
 
+### HTML Examples
+
+#### modal-sizes.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modal sizes example</title>
+    <link rel="stylesheet" href="./modal-sizes.css" />
+  </head>
+  <body>
+    <div class="modal-sizes">
+      <ix-button data-modal-size="360">Show modal size 360</ix-button>
+      <ix-button data-modal-size="480">Show modal size 480</ix-button>
+      <ix-button data-modal-size="600">Show modal size 600</ix-button>
+      <ix-button data-modal-size="720">Show modal size 720</ix-button>
+      <ix-button data-modal-size="840">Show modal size 840</ix-button>
+      <ix-button data-modal-size="full-width"
+        >Show modal size full-width</ix-button
+      >
+      <ix-button data-modal-size="full-screen"
+        >Show modal size full-screen</ix-button
+      >
+    </div>
+
+    <template id="modal-example-template">
+      <ix-button style="width: 100%"></ix-button>
+    </template>
+
+    <script type="module">
+      import { showModal, dismissModal } from '@siemens/ix';
+
+      function createExampleModal() {
+        const name = 'modal-example';
+        window.customElements.define(
+          name,
+          class extends HTMLElement {
+            isInitalRender = false;
+
+            constructor() {
+              super();
+
+              this.size = '360';
+            }
+
+            connectedCallback() {
+              if (this.isInitalRender) {
+                return;
+              }
+
+              this.isInitalRender = true;
+              this.firstRender();
+            }
+
+            firstRender() {
+              const modalTemplate = document.getElementById(
+                'modal-example-template'
+              );
+              const template = modalTemplate.content.cloneNode(true);
+              const button = template.querySelector('ix-button');
+              button.innerText = `Modal with size ${this.size}`;
+              button.addEventListener('click', () => dismissModal(this));
+              this.append(template);
+            }
+          }
+        );
+
+        return name;
+      }
+
+      (async function () {
+        const exampleModalName = createExampleModal();
+
+        await window.customElements.whenDefined('ix-button');
+        const buttons = document.querySelectorAll('ix-button');
+
+        buttons.forEach((button) =>
+          button.addEventListener('click', async () => {
+            const customModal = document.createElement(exampleModalName);
+            customModal.size = button.getAttribute('data-modal-size');
+            const modal = await showModal({
+              content: customModal,
+              size: customModal.size,
+            });
+          })
+        );
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### modal-sizes.css
+```css
+.modal-sizes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modal-sizes > ix-button {
+  width: auto;
+  margin: 0.25rem;
+}
+```
+
 ## Custom
 
 How to open a modal depends on the framework in use. Note that you will not instantiate `ix-modal` on your own.

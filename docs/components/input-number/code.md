@@ -72,6 +72,25 @@ import { IxNumberInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### number-input.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number input example</title>
+  </head>
+  <body>
+    <ix-number-input></ix-number-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Disabled
 
 ### React Examples
@@ -138,6 +157,25 @@ import { IxNumberInput } from '@siemens/ix-vue';
 <template>
   <IxNumberInput disabled></IxNumberInput>
 </template>
+```
+
+### HTML Examples
+
+#### number-input-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number input disabled example</title>
+  </head>
+  <body>
+    <ix-number-input disabled></ix-number-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Label
@@ -222,6 +260,28 @@ import { IxNumberInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### number-input-label.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number input label example</title>
+  </head>
+  <body>
+    <ix-number-input
+      label="Some label"
+      helper-text="Some helper text"
+    ></ix-number-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Readonly
 
 ### React Examples
@@ -288,6 +348,25 @@ import { IxNumberInput } from '@siemens/ix-vue';
 <template>
   <IxNumberInput readonly></IxNumberInput>
 </template>
+```
+
+### HTML Examples
+
+#### number-input-readonly.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number input readonly example</title>
+  </head>
+  <body>
+    <ix-number-input readonly></ix-number-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Stepper buttons
@@ -362,6 +441,25 @@ import { IxNumberInput } from '@siemens/ix-vue';
     show-stepper-buttons
   ></IxNumberInput>
 </template>
+```
+
+### HTML Examples
+
+#### number-input-stepper-button.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number input stepper button example</title>
+  </head>
+  <body>
+    <ix-number-input value="0" show-stepper-buttons></ix-number-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Validation
@@ -556,6 +654,55 @@ import { IxNumberInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### number-input-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number input validation example</title>
+  </head>
+  <body>
+    <div>
+      <ix-number-input
+        value="5"
+        info-text="Info text"
+        class="ix-info"
+      ></ix-number-input>
+    </div>
+
+    <div>
+      <ix-number-input
+        value="5"
+        warning-text="Warning text"
+        class="ix-warning"
+      ></ix-number-input>
+    </div>
+
+    <div>
+      <ix-number-input
+        value="5"
+        valid-text="Valid text"
+        class="ix-valid"
+      ></ix-number-input>
+    </div>
+
+    <div>
+      <ix-number-input
+        value="5"
+        invalid-text="Invalid text"
+        class="ix-invalid"
+      ></ix-number-input>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Slots
 
 ### React Examples
@@ -640,6 +787,36 @@ import { IxIcon, IxNumberInput, IxTypography } from '@siemens/ix-vue';
     <IxTypography slot="end">unit</IxTypography>
   </IxNumberInput>
 </template>
+```
+
+### HTML Examples
+
+#### number-input-with-slots.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number input with slots example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconBulb } from '@siemens/ix-icons/icons';
+
+      addIcons({
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-number-input>
+      <ix-icon slot="start" name="bulb" size="16"></ix-icon>
+      <ix-typography slot="end">unit</ix-typography>
+    </ix-number-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-number-input

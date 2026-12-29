@@ -154,6 +154,45 @@ const openFileBrowser = () => {
 </template>
 ```
 
+### HTML Examples
+
+#### custom-field.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom field example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconOpenFile } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconOpenFile,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-custom-field helper-text="Choose file">
+      <ix-input value="No file chosen" readonly></ix-input>
+      <ix-icon-button icon="open-file" variant="subtle-primary"></ix-icon-button>
+      <input id="file-upload" type="file" style="display: none" />
+    </ix-custom-field>
+
+    <script type="module" src="./init.js"></script>
+    <script>
+      document.querySelector('ix-icon-button').addEventListener('click', () => {
+        document.querySelector('#file-upload').click();
+      });
+      document.querySelector('#file-upload').addEventListener('input', (e) => {
+        const fileName = e.target.files[0]?.name;
+        document.querySelector('ix-input').value = fileName || 'No file chosen';
+      });
+    </script>
+  </body>
+</html>
+```
+
 ## Validation
 
 ### React Examples
@@ -393,6 +432,71 @@ import { IxCustomField } from '@siemens/ix-vue';
   margin-bottom: 1rem;
 }
 </style>
+```
+
+### HTML Examples
+
+#### custom-field-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom field validation example</title>
+    <style>
+      .custom-field-wrapper {
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="custom-field-wrapper">
+      <ix-custom-field
+        helper-text="Add your first name here"
+        valid-text="Valid first name"
+        label="First name"
+      >
+        <input
+          id="first-name"
+          type="text"
+          class="ix-form-control ix-valid"
+          value="Jane"
+        />
+      </ix-custom-field>
+    </div>
+
+    <div class="custom-field-wrapper">
+      <ix-custom-field info-text="Family name" label="Last name">
+        <input
+          id="last-name"
+          type="text"
+          class="ix-form-control ix-info"
+          value="Doe"
+        />
+      </ix-custom-field>
+    </div>
+
+    <div class="custom-field-wrapper">
+      <ix-custom-field warning-Text="Not a valid email address" label="Email">
+        <input
+          id="email"
+          type="email"
+          class="ix-form-control ix-warning"
+          value="info@"
+        />
+      </ix-custom-field>
+    </div>
+
+    <div class="custom-field-wrapper">
+      <ix-custom-field invalid-text="Required" label="Address">
+        <input id="address" type="text" class="ix-form-control ix-invalid" />
+      </ix-custom-field>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-custom-field

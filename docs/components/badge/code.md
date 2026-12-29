@@ -392,6 +392,83 @@ import { IxBadge, IxButton, IxIconButton } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### badge.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badge example</title>
+    <link rel="stylesheet" href="./badge.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconInfo, iconStar } from '@siemens/ix-icons/icons';
+      addIcons({ iconInfo, iconStar });
+    </script>
+  </head>
+  <body>
+    <div class="row">
+      <ix-badge type="counter" label="3" variant="danger"><ix-button aria-label="Review, 3 unread">Review</ix-button></ix-badge>
+      <ix-badge type="counter" label="1" variant="danger" enable-animation><ix-icon-button icon="info" aria-label="What's new, 1 notification"></ix-icon-button></ix-badge>
+      <ix-badge type="counter" label="9" variant="success" position="bottom-after"><ix-button aria-label="Bottom after, 9 items">Bottom after</ix-button></ix-badge>
+      <ix-badge type="dot" variant="danger"><ix-button aria-label="Messages, unread">Messages</ix-button></ix-badge>
+      <ix-badge type="status-icon" variant="warning"><ix-button aria-label="Device, warning">Device</ix-button></ix-badge>
+    </div>
+
+    <div class="row">
+      <ix-badge type="counter" label="12" variant="information"></ix-badge>
+      <ix-badge type="counter" label="99" variant="warning"></ix-badge>
+      <ix-badge type="counter" label="142" variant="accent"></ix-badge>
+      <ix-badge type="counter" label="100" variant="danger"></ix-badge>
+      <ix-badge type="counter" label="8" variant="accent" outline></ix-badge>
+      <ix-badge type="counter" label="8" variant="accent" border></ix-badge>
+      <ix-badge type="dot" variant="danger" role="img" aria-label="Unread"></ix-badge>
+      <ix-badge type="dot" variant="success" outline role="img" aria-label="Online"></ix-badge>
+      <ix-badge type="status-icon" variant="danger" role="img" aria-label="Danger"></ix-badge>
+      <ix-badge type="status-icon" variant="success" outline role="img" aria-label="Success"></ix-badge>
+    </div>
+
+    <div class="row">
+      <ix-badge type="label" label="Label" variant="danger" align-left icon="star" class="styled" tooltip-text></ix-badge>
+      <ix-badge type="label" label="Label" icon="star" class="styled-ellipsis-4" tooltip-text></ix-badge>
+      <ix-badge type="counter" label="12" variant="information" tooltip-text></ix-badge>
+      <ix-badge type="counter" label="12" variant="information" tooltip-text="Twelve notifications"></ix-badge>
+      <ix-badge type="dot" variant="danger" role="img" aria-label="Unread" tooltip-text></ix-badge>
+      <ix-badge type="dot" variant="danger" role="img" aria-label="Unread" tooltip-text="Custom tooltip text"></ix-badge>
+      <ix-badge type="status-icon" variant="warning" role="img" aria-label="Warning" tooltip-text></ix-badge>
+      <ix-badge type="status-icon" variant="warning" role="img" aria-label="Warning" tooltip-text="Custom tooltip text"></ix-badge>
+    </div>
+      <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### badge.css
+```css
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  
+  padding-top: 1.5rem;
+}
+
+.styled {
+  width: 7rem;
+  --ix-badge--max-width: 7rem;
+}
+
+.styled-ellipsis-4 {
+  width: 4rem;
+  --ix-badge--max-width: 4rem;
+}
+```
+
 ## Counter
 
 ### React Examples
@@ -1071,6 +1148,183 @@ import { IxBadge } from '@siemens/ix-vue';
     ></IxBadge>
   </div>
 </template>
+```
+
+#### badge-counter.css
+```css
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 1.5rem;
+  align-items: center;
+  
+  padding-top: 1rem;
+}
+```
+
+### HTML Examples
+
+#### badge-counter.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badge counter</title>
+    <link rel="stylesheet" href="./badge-counter.css" />
+  </head>
+  <body>
+    <div class="container">
+      <ix-badge type="counter" label="8" variant="accent"></ix-badge>
+      <ix-badge type="counter" label="8" variant="accent" outline></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="accent"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="accent"
+        outline
+        enable-animation
+      ></ix-badge>
+
+      <ix-badge type="counter" label="8" variant="danger"></ix-badge>
+      <ix-badge type="counter" label="8" variant="danger" outline></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="danger"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="danger"
+        outline
+        enable-animation
+      ></ix-badge>
+
+      <ix-badge type="counter" label="8" variant="critical"></ix-badge>
+      <ix-badge type="counter" label="8" variant="critical" outline></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="critical"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="critical"
+        outline
+        enable-animation
+      ></ix-badge>
+
+      <ix-badge type="counter" label="8" variant="warning"></ix-badge>
+      <ix-badge type="counter" label="8" variant="warning" outline></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="warning"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="warning"
+        outline
+        enable-animation
+      ></ix-badge>
+
+      <ix-badge type="counter" label="8" variant="information"></ix-badge>
+      <ix-badge type="counter" label="8" variant="information" outline></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="information"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="information"
+        outline
+        enable-animation
+      ></ix-badge>
+
+      <ix-badge type="counter" label="8" variant="neutral"></ix-badge>
+      <ix-badge type="counter" label="8" variant="neutral" outline></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="neutral"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="neutral"
+        outline
+        enable-animation
+      ></ix-badge>
+
+      <ix-badge type="counter" label="8" variant="success"></ix-badge>
+      <ix-badge type="counter" label="8" variant="success" outline></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="success"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="success"
+        outline
+        enable-animation
+      ></ix-badge>
+
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="custom"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-inverse)"
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="custom"
+        outline
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-primary)"
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="custom"
+        enable-animation
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-inverse)"
+      ></ix-badge>
+      <ix-badge
+        type="counter"
+        label="8"
+        variant="custom"
+        outline
+        enable-animation
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-primary)"
+      ></ix-badge>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### badge-counter.css
@@ -2145,6 +2399,271 @@ import { IxBadge } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### badge-label.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badge label</title>
+    <link rel="stylesheet" href="./badge-label.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconInfo } from '@siemens/ix-icons/icons';
+      addIcons({ iconInfo });
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <ix-badge
+        type="label"
+        label="Accent"
+        variant="accent"
+        icon="info"
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Accent"
+        variant="accent"
+        icon="info"
+        outline
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Accent"
+        variant="accent"
+        icon="info"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Accent"
+        variant="accent"
+        icon="info"
+        outline
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Danger"
+        variant="danger"
+        icon="info"
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Danger"
+        variant="danger"
+        icon="info"
+        outline
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Danger"
+        variant="danger"
+        icon="info"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Danger"
+        variant="danger"
+        icon="info"
+        outline
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Critical"
+        variant="critical"
+        icon="info"
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Critical"
+        variant="critical"
+        icon="info"
+        outline
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Critical"
+        variant="critical"
+        icon="info"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Critical"
+        variant="critical"
+        icon="info"
+        outline
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Warning"
+        variant="warning"
+        icon="info"
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Warning"
+        variant="warning"
+        icon="info"
+        outline
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Warning"
+        variant="warning"
+        icon="info"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Warning"
+        variant="warning"
+        icon="info"
+        outline
+        enable-animation
+      ></ix-badge>
+      <ix-badge type="label" label="Information" variant="information" icon="info"></ix-badge>
+      <ix-badge
+        type="label"
+        label="Information"
+        variant="information"
+        icon="info"
+        outline
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Information"
+        variant="information"
+        icon="info"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Information"
+        variant="information"
+        icon="info"
+        outline
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Neutral"
+        variant="neutral"
+        icon="info"
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Neutral"
+        variant="neutral"
+        icon="info"
+        outline
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Neutral"
+        variant="neutral"
+        icon="info"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Neutral"
+        variant="neutral"
+        icon="info"
+        outline
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Success"
+        variant="success"
+        icon="info"
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Success"
+        variant="success"
+        icon="info"
+        outline
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Success"
+        variant="success"
+        icon="info"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Success"
+        variant="success"
+        icon="info"
+        outline
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Custom"
+        variant="custom"
+        icon="info"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-inverse)"
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Custom"
+        variant="custom"
+        icon="info"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-primary)"
+        outline
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Custom"
+        variant="custom"
+        icon="info"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-inverse)"
+        enable-animation
+      ></ix-badge>
+      <ix-badge
+        type="label"
+        label="Custom"
+        variant="custom"
+        icon="info"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-primary)"
+        outline
+        enable-animation
+      ></ix-badge>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### badge-label.css
+```css
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 1.5rem;
+  align-items: center;
+  
+  padding-top: 1rem;
+}
+```
+
 ## Dot
 
 ### React Examples
@@ -3199,6 +3718,278 @@ import { IxBadge } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### badge-dot.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badge dot</title>
+    <link rel="stylesheet" href="./badge-dot.css" />
+  </head>
+  <body>
+    <div class="container">
+      <ix-badge
+        type="dot"
+        variant="accent"
+        role="img"
+        aria-label="Accent"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="accent"
+        outline
+        role="img"
+        aria-label="Accent outline"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="accent"
+        enable-animation
+        role="img"
+        aria-label="Accent pulse"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="accent"
+        outline
+        enable-animation
+        role="img"
+        aria-label="Accent pulse outline"
+      ></ix-badge>
+
+      <ix-badge
+        type="dot"
+        variant="danger"
+        role="img"
+        aria-label="Danger"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="danger"
+        outline
+        role="img"
+        aria-label="Danger outline"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="danger"
+        enable-animation
+        role="img"
+        aria-label="Danger pulse"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="danger"
+        outline
+        enable-animation
+        role="img"
+        aria-label="Danger pulse outline"
+      ></ix-badge>
+
+      <ix-badge
+        type="dot"
+        variant="critical"
+        role="img"
+        aria-label="Critical"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="critical"
+        outline
+        role="img"
+        aria-label="Critical outline"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="critical"
+        enable-animation
+        role="img"
+        aria-label="Critical pulse"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="critical"
+        outline
+        enable-animation
+        role="img"
+        aria-label="Critical pulse outline"
+      ></ix-badge>
+
+      <ix-badge
+        type="dot"
+        variant="warning"
+        role="img"
+        aria-label="Warning"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="warning"
+        outline
+        role="img"
+        aria-label="Warning outline"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="warning"
+        enable-animation
+        role="img"
+        aria-label="Warning pulse"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="warning"
+        outline
+        enable-animation
+        role="img"
+        aria-label="Warning pulse outline"
+      ></ix-badge>
+
+      <ix-badge
+        type="dot"
+        variant="information"
+        role="img"
+        aria-label="Information"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="information"
+        outline
+        role="img"
+        aria-label="Information outline"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="information"
+        enable-animation
+        role="img"
+        aria-label="Information pulse"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="information"
+        outline
+        enable-animation
+        role="img"
+        aria-label="Information pulse outline"
+      ></ix-badge>
+
+      <ix-badge
+        type="dot"
+        variant="neutral"
+        role="img"
+        aria-label="Neutral"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="neutral"
+        outline
+        role="img"
+        aria-label="Neutral outline"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="neutral"
+        enable-animation
+        role="img"
+        aria-label="Neutral pulse"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="neutral"
+        outline
+        enable-animation
+        role="img"
+        aria-label="Neutral pulse outline"
+      ></ix-badge>
+
+      <ix-badge
+        type="dot"
+        variant="success"
+        role="img"
+        aria-label="Success"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="success"
+        outline
+        role="img"
+        aria-label="Success outline"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="success"
+        enable-animation
+        role="img"
+        aria-label="Success pulse"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="success"
+        outline
+        enable-animation
+        role="img"
+        aria-label="Success pulse outline"
+      ></ix-badge>
+
+      <ix-badge
+        type="dot"
+        variant="custom"
+        role="img"
+        aria-label="Custom"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-inverse)"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="custom"
+        outline
+        role="img"
+        aria-label="Custom outline"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-primary)"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="custom"
+        enable-animation
+        role="img"
+        aria-label="Custom pulse"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-inverse)"
+      ></ix-badge>
+      <ix-badge
+        type="dot"
+        variant="custom"
+        outline
+        enable-animation
+        role="img"
+        aria-label="Custom pulse outline"
+        background="var(--si-sys-color-data-categorical-9)"
+        badge-color="var(--si-sys-color-text-primary)"
+      ></ix-badge>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### badge-dot.css
+```css
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 1.5rem;
+  align-items: center;
+  
+  padding-top: 1rem;
+}
+```
+
 ## Status icon
 
 ### React Examples
@@ -3620,6 +4411,74 @@ import { IxBadge } from '@siemens/ix-vue';
 
   </div>
 </template>
+```
+
+#### badge-status-icon.css
+```css
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 1.5rem;
+  align-items: center;
+  
+  padding-top: 1rem;
+}
+```
+
+### HTML Examples
+
+#### badge-status-icon.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badge status icon</title>
+    <link rel="stylesheet" href="./badge-status-icon.css" />
+  </head>
+  <body>
+    <div class="container">
+      <ix-badge type="status-icon" variant="critical" role="img" aria-label="Critical"></ix-badge>
+      <ix-badge type="status-icon" variant="critical" outline role="img" aria-label="Critical outline"></ix-badge>
+      <ix-badge type="status-icon" variant="critical" enable-animation role="img" aria-label="Critical pulse"></ix-badge>
+      <ix-badge type="status-icon" variant="critical" outline enable-animation role="img" aria-label="Critical pulse outline"></ix-badge>
+
+      <ix-badge type="status-icon" variant="danger" role="img" aria-label="Danger"></ix-badge>
+      <ix-badge type="status-icon" variant="danger" outline role="img" aria-label="Danger outline"></ix-badge>
+      <ix-badge type="status-icon" variant="danger" enable-animation role="img" aria-label="Danger pulse"></ix-badge>
+      <ix-badge type="status-icon" variant="danger" outline enable-animation role="img" aria-label="Danger pulse outline"></ix-badge>
+
+      <ix-badge type="status-icon" variant="error" role="img" aria-label="Error"></ix-badge>
+      <ix-badge type="status-icon" variant="error" outline role="img" aria-label="Error outline"></ix-badge>
+      <ix-badge type="status-icon" variant="error" enable-animation role="img" aria-label="Error pulse"></ix-badge>
+      <ix-badge type="status-icon" variant="error" outline enable-animation role="img" aria-label="Error pulse outline"></ix-badge>
+
+      <ix-badge type="status-icon" variant="warning" role="img" aria-label="Warning"></ix-badge>
+      <ix-badge type="status-icon" variant="warning" outline role="img" aria-label="Warning outline"></ix-badge>
+      <ix-badge type="status-icon" variant="warning" enable-animation role="img" aria-label="Warning pulse"></ix-badge>
+      <ix-badge type="status-icon" variant="warning" outline enable-animation role="img" aria-label="Warning pulse outline"></ix-badge>
+
+      <ix-badge type="status-icon" variant="caution" role="img" aria-label="Caution"></ix-badge>
+      <ix-badge type="status-icon" variant="caution" outline role="img" aria-label="Caution outline"></ix-badge>
+      <ix-badge type="status-icon" variant="caution" enable-animation role="img" aria-label="Caution pulse"></ix-badge>
+      <ix-badge type="status-icon" variant="caution" outline enable-animation role="img" aria-label="Caution pulse outline"></ix-badge>
+
+      <ix-badge type="status-icon" variant="success" role="img" aria-label="Success"></ix-badge>
+      <ix-badge type="status-icon" variant="success" outline role="img" aria-label="Success outline"></ix-badge>
+      <ix-badge type="status-icon" variant="success" enable-animation role="img" aria-label="Success pulse"></ix-badge>
+      <ix-badge type="status-icon" variant="success" outline enable-animation role="img" aria-label="Success pulse outline"></ix-badge>
+
+      <ix-badge type="status-icon" variant="information" role="img" aria-label="Information"></ix-badge>
+      <ix-badge type="status-icon" variant="information" outline role="img" aria-label="Information outline"></ix-badge>
+      <ix-badge type="status-icon" variant="information" enable-animation role="img" aria-label="Information pulse"></ix-badge>
+      <ix-badge type="status-icon" variant="information" outline enable-animation role="img" aria-label="Information pulse outline"></ix-badge>
+
+    </div>
+      <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### badge-status-icon.css

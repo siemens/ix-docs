@@ -241,6 +241,72 @@ onMounted(() => {
 </template>
 ```
 
+### HTML Examples
+
+#### about-and-legal.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About and legal example</title>
+  </head>
+  <body>
+    <ix-application>
+      <ix-application-header>
+        <div class="placeholder-logo" slot="logo"></div>
+      </ix-application-header>
+      <ix-menu>
+        <ix-menu-about suppress-legacy-tabs>
+          <ix-tabs active-tab-key="tab-1">
+            <ix-tab-item tab-key="tab-1">Tab 1</ix-tab-item>
+            <ix-tab-item tab-key="tab-2">Tab 2</ix-tab-item>
+          </ix-tabs>
+          <section
+            role="tabpanel"
+            aria-label="About and legal content"
+            data-tab-content="tab-1"
+          >
+            Content 1
+          </section>
+          <section
+            role="tabpanel"
+            aria-label="About and legal content"
+            data-tab-content="tab-2"
+            hidden
+          >
+            Content 2
+          </section>
+        </ix-menu-about>
+      </ix-menu>
+    </ix-application>
+
+    <script>
+      (async function () {
+        await window.customElements.whenDefined('ix-menu');
+        await window.customElements.whenDefined('ix-tabs');
+        const instance = document.querySelector('ix-menu');
+        const about = instance.querySelector('ix-menu-about');
+        const tabs = about.querySelector('ix-tabs');
+        const updateVisibleContent = (tabKey) => {
+          about.querySelectorAll('[data-tab-content]').forEach((content) => {
+            content.hidden = content.dataset.tabContent !== tabKey;
+          });
+        };
+
+        updateVisibleContent(tabs.activeTabKey ?? 'tab-1');
+        tabs.addEventListener('tabChange', (event) => {
+          updateVisibleContent(event.detail ?? 'tab-1');
+        });
+        await instance.toggleAbout(true);
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Change language of legal links
 
 Supported language codes are `'global/en' | 'global/es' | 'de/de' | 'cn/zh'`

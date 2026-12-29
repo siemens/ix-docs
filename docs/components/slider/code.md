@@ -144,6 +144,42 @@ import { IxSlider } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### slider.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slider example</title>
+    <link rel="stylesheet" href="./slider.css" />
+  </head>
+  <body>
+    <div class="slider-container">
+      <ix-slider value="25">
+        <span slot="label-start">0</span>
+        <span slot="label-end">100</span>
+      </ix-slider>
+
+      <ix-slider min="0" max="50" step="10" value="10">
+        <span slot="label-start">0</span>
+        <span slot="label-end">50</span>
+      </ix-slider>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### slider.css
+```css
+.slider-container {
+  padding: 0.5rem;
+}
+```
+
 ## Marker
 
 ### React Examples
@@ -255,6 +291,44 @@ import { IxSlider } from '@siemens/ix-vue';
     <span slot="label-end">50</span>
   </IxSlider>
 </template>
+```
+
+### HTML Examples
+
+#### slider-marker.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slider marker example</title>
+  </head>
+  <body>
+    <ix-slider value="25">
+      <span slot="label-start">0</span>
+      <span slot="label-end">100</span>
+    </ix-slider>
+
+    <ix-slider min="0" max="50" step="10" value="10">
+      <span slot="label-start">0</span>
+      <span slot="label-end">50</span>
+    </ix-slider>
+
+    <script type="module">
+      (async () => {
+        await window.customElements.whenDefined('ix-slider');
+
+        const slider = document.querySelector('ix-slider:nth-child(1)');
+        slider.marker = [0, 25, 50, 75, 100];
+
+        const slider2 = document.querySelector('ix-slider:nth-child(2)');
+        slider2.marker = [0, 10, 20, 30, 40, 50];
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Trace
@@ -408,6 +482,44 @@ import { IxSlider } from '@siemens/ix-vue';
     <span slot="label-end">50</span>
   </IxSlider>
 </template>
+```
+
+### HTML Examples
+
+#### slider-trace.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slider trace example</title>
+  </head>
+  <body>
+    <ix-slider trace trace-reference="50" value="25">
+      <span slot="label-start">0</span>
+      <span slot="label-end">100</span>
+    </ix-slider>
+
+    <ix-slider min="0" value="20" max="50" step="10" trace trace-reference="10">
+      <span slot="label-start">0</span>
+      <span slot="label-end">50</span>
+    </ix-slider>
+
+    <script type="module">
+      (async () => {
+        await window.customElements.whenDefined('ix-slider');
+
+        const slider = document.querySelector('ix-slider:nth-child(1)');
+        slider.marker = [0, 25, 50, 75, 100];
+
+        const slider2 = document.querySelector('ix-slider:nth-child(2)');
+        slider2.marker = [0, 10, 20, 30, 40, 50];
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Error
@@ -567,6 +679,53 @@ import { IxSlider } from '@siemens/ix-vue';
     <span slot="label-end">50</span>
   </IxSlider>
 </template>
+```
+
+### HTML Examples
+
+#### slider-error.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slider error example</title>
+  </head>
+  <body>
+    <ix-slider class="ix-invalid" trace trace-reference="50">
+      <span slot="label-start">0</span>
+      <span slot="label-end">100</span>
+    </ix-slider>
+
+    <ix-slider
+      class="ix-invalid"
+      min="0"
+      max="50"
+      step="10"
+      value="20"
+      trace
+      trace-reference="50"
+      invalid-text="Error message"
+    >
+      <span slot="label-start">0</span>
+      <span slot="label-end">50</span>
+    </ix-slider>
+
+    <script type="module">
+      (async () => {
+        await window.customElements.whenDefined('ix-slider');
+
+        const slider = document.querySelector('ix-slider:nth-child(1)');
+        slider.marker = [0, 25, 50, 75, 100];
+
+        const slider2 = document.querySelector('ix-slider:nth-child(2)');
+        slider2.marker = [0, 10, 20, 30, 40, 50];
+      })();
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Validation
@@ -836,6 +995,75 @@ import { IxSlider } from '@siemens/ix-vue';
     </IxSlider>
   </div>
 </template>
+```
+
+### HTML Examples
+
+#### slider-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slider validation example</title>
+  </head>
+  <body>
+    <div>
+      <ix-slider
+        label="Info"
+        value="10"
+        trace
+        info-text="Info text"
+        class="ix-info"
+      >
+        <span slot="label-start">0</span>
+        <span slot="label-end">100</span>
+      </ix-slider>
+    </div>
+
+    <div>
+      <ix-slider
+        label="Warning"
+        value="90"
+        trace
+        warning-text="Warning text"
+        class="ix-warning"
+      >
+        <span slot="label-start">0</span>
+        <span slot="label-end">100</span>
+      </ix-slider>
+    </div>
+
+    <div>
+      <ix-slider
+        label="Valid"
+        value="10"
+        trace
+        valid-text="Valid text"
+        class="ix-valid"
+      >
+        <span slot="label-start">0</span>
+        <span slot="label-end">100</span>
+      </ix-slider>
+    </div>
+
+    <div>
+      <ix-slider
+        label="Invalid"
+        value="100"
+        trace
+        invalid-text="Invalid text"
+        class="ix-invalid"
+      >
+        <span slot="label-start">0</span>
+        <span slot="label-end">100</span>
+      </ix-slider>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-slider

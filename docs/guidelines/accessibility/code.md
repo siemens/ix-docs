@@ -229,6 +229,30 @@ import { IxInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### input-label.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input label example</title>
+  </head>
+  <body>
+    <ix-input
+      label="Some label"
+      placeholder="Some placeholder"
+      value="Some example text"
+      helper-text="Some helper text"
+    ></ix-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 #### ARIA-labelledby
 
 Use when there is already a text which describes the element. An example are forms where there is a field description followed by the input.
@@ -464,6 +488,37 @@ import { IxEventList, IxEventListItem } from '@siemens/ix-vue';
     >
   </IxEventList>
 </template>
+```
+
+### HTML Examples
+
+#### event-list.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List example</title>
+  </head>
+  <body>
+    <ix-event-list>
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Text 1</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-accent"
+        >Text 2</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-danger"
+        >Text 3</ix-event-list-item
+      >
+      <ix-event-list-item item-color="--si-sys-color-background-success"
+        >Text 4</ix-event-list-item
+      >
+    </ix-event-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 [Card list](../../components/card-list/)
@@ -775,6 +830,92 @@ import { IxCardList, IxPushCard } from '@siemens/ix-vue';
     ></IxPushCard>
   </IxCardList>
 </template>
+```
+
+### HTML Examples
+
+#### card-list.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card list example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconRocket, iconBulb } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconRocket,
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-card-list label="Stack Layout" show-all-count="12" list-style="stack">
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+      <ix-push-card
+        icon="bulb"
+        notification="1"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="warning"
+      ></ix-push-card>
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="success"
+      ></ix-push-card>
+    </ix-card-list>
+
+    <ix-card-list label="Flow Layout" show-all-count="12" list-style="scroll">
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+      <ix-push-card
+        icon="bulb"
+        notification="1"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="warning"
+      ></ix-push-card>
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+      <ix-push-card
+        icon="rocket"
+        notification="3"
+        heading="Heading content"
+        subheading="Subheading"
+        variant="base" outline="false"
+      ></ix-push-card>
+    </ix-card-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ### Roles

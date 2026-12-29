@@ -189,6 +189,49 @@ onMounted(() => {
 </template>
 ```
 
+### HTML Examples
+
+#### pane.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pane example</title>
+  </head>
+  <body>
+    <div style="position: relative; width: 100%; height: 100%">
+      <ix-pane
+        id="popup-pane"
+        heading="Pane Popup"
+        composition="right"
+        size="50%"
+        variant="floating"
+        hide-on-collapse
+        style="position: absolute; right: 0; z-index: 1"
+      >
+        <p>This is a popup pane.</p>
+      </ix-pane>
+
+      <ix-button id="toggle-expanded" style="margin: 2.5rem">
+        Toggle Expanded
+      </ix-button>
+    </div>
+
+    <script>
+      const pane = document.getElementById('popup-pane');
+      const button = document.getElementById('toggle-expanded');
+
+      button.addEventListener('click', () => {
+        pane.expanded = pane.expanded ? undefined : true;
+      });
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Pane Layout
 
 ### React Examples
@@ -421,6 +464,70 @@ const layout = ref<'full-horizontal' | 'full-vertical'>('full-horizontal');
     </div>
   </IxPaneLayout>
 </template>
+```
+
+### HTML Examples
+
+#### pane-layout.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pane layout example</title>
+  </head>
+  <body>
+    <ix-pane-layout
+      id="pane-layout"
+      variant="floating"
+      layout="full-horizontal"
+      borderless
+    >
+      <ix-pane heading="Pane Left" slot="left" size="33%">
+        <p>This is the left pane.</p>
+      </ix-pane>
+      <ix-pane heading="Pane Top" slot="top" size="33%">
+        <p>This is the top pane.</p>
+      </ix-pane>
+      <ix-pane heading="Pane Right" slot="right" size="33%">
+        <p>This is the right pane.</p>
+      </ix-pane>
+      <ix-pane heading="Pane Bottom" slot="bottom" size="33%">
+        <p>This is the bottom pane.</p>
+      </ix-pane>
+
+      <div>
+        <ix-button id="toggle-variant" style="margin: 2.5rem">
+          Toggle Variant
+        </ix-button>
+        <ix-button id="toggle-layout" style="margin: 2.5rem">
+          Toggle Layout
+        </ix-button>
+      </div>
+    </ix-pane-layout>
+
+    <script>
+      const paneLayout = document.getElementById('pane-layout');
+      const buttonVariant = document.getElementById('toggle-variant');
+      const buttonLayout = document.getElementById('toggle-layout');
+
+      buttonVariant.addEventListener('click', () => {
+        const isInline = paneLayout.variant === 'inline';
+
+        paneLayout.variant = isInline ? 'floating' : 'inline';
+        paneLayout.borderless = isInline;
+      });
+      buttonLayout.addEventListener('click', () => {
+        paneLayout.layout =
+          paneLayout.layout === 'full-horizontal'
+            ? 'full-vertical'
+            : 'full-horizontal';
+      });
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-pane

@@ -121,6 +121,37 @@ ix-button {
 }
 ```
 
+### HTML Examples
+
+#### buttons.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buttons example</title>
+    <link rel="stylesheet" href="./buttons.css" />
+  </head>
+  <body>
+    <ix-button> Button </ix-button>
+    <ix-button disabled> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### buttons.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
 ### Secondary
 
 ### React Examples
@@ -225,6 +256,37 @@ import { IxButton } from '@siemens/ix-vue';
   <IxButton variant="secondary"> Button </IxButton>
   <IxButton variant="secondary" disabled> Button </IxButton>
 </template>
+```
+
+#### button-secondary.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### button-secondary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button secondary example</title>
+    <link rel="stylesheet" href="./button-secondary.css" />
+  </head>
+  <body>
+    <ix-button variant="secondary"> Button </ix-button>
+    <ix-button variant="secondary" disabled> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### button-secondary.css
@@ -359,6 +421,37 @@ ix-button {
 }
 ```
 
+### HTML Examples
+
+#### button-tertiary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button tertiary example</title>
+    <link rel="stylesheet" href="./button-tertiary.css" />
+  </head>
+  <body>
+    <ix-button variant="tertiary"> Button </ix-button>
+    <ix-button variant="tertiary" disabled> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### button-tertiary.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
 ## Subtle
 
 ### React Examples
@@ -465,6 +558,37 @@ import { IxButton } from '@siemens/ix-vue';
   <IxButton variant="subtle-primary"> Button </IxButton>
   <IxButton disabled variant="subtle-primary"> Button </IxButton>
 </template>
+```
+
+#### button-subtle-primary.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### button-subtle-primary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button subtle primary example</title>
+    <link rel="stylesheet" href="./button-subtle-primary.css" />
+  </head>
+  <body>
+    <ix-button variant="subtle-primary"> Button </ix-button>
+    <ix-button disabled variant="subtle-primary"> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### button-subtle-primary.css
@@ -586,6 +710,37 @@ import { IxButton } from '@siemens/ix-vue';
   <IxButton variant="subtle-secondary"> Button </IxButton>
   <IxButton disabled variant="subtle-secondary"> Button </IxButton>
 </template>
+```
+
+#### button-subtle-secondary.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### button-subtle-secondary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button subtle secondary example</title>
+    <link rel="stylesheet" href="./button-subtle-secondary.css" />
+  </head>
+  <body>
+    <ix-button variant="subtle-secondary"> Button </ix-button>
+    <ix-button disabled variant="subtle-secondary"> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### button-subtle-secondary.css
@@ -736,6 +891,37 @@ ix-button {
 }
 ```
 
+### HTML Examples
+
+#### button-subtle-tertiary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button subtle tertiary example</title>
+    <link rel="stylesheet" href="./button-subtle-tertiary.css" />
+  </head>
+  <body>
+    <ix-button variant="subtle-tertiary"> Button </ix-button>
+    <ix-button disabled variant="subtle-tertiary"> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### button-subtle-tertiary.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
 ## Danger
 
 Example is supported since version 2.3.0
@@ -850,6 +1036,37 @@ import { IxButton } from '@siemens/ix-vue';
   <IxButton variant="danger-primary"> Button </IxButton>
   <IxButton disabled variant="danger-primary"> Button </IxButton>
 </template>
+```
+
+#### button-danger-primary.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### button-danger-primary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button danger primary example</title>
+    <link rel="stylesheet" href="./button-danger-primary.css" />
+  </head>
+  <body>
+    <ix-button variant="danger-primary"> Button </ix-button>
+    <ix-button disabled variant="danger-primary"> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### button-danger-primary.css
@@ -992,6 +1209,37 @@ ix-button {
 }
 ```
 
+### HTML Examples
+
+#### button-danger-secondary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button danger secondary example</title>
+    <link rel="stylesheet" href="./button-danger-secondary.css" />
+  </head>
+  <body>
+    <ix-button variant="danger-secondary"> Button </ix-button>
+    <ix-button disabled variant="danger-secondary"> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### button-danger-secondary.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
 ### Danger tertiary
 
 Example is supported since version 2.3.0
@@ -1119,6 +1367,37 @@ ix-button {
 }
 ```
 
+### HTML Examples
+
+#### button-danger-tertiary.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button danger tertiary example</title>
+    <link rel="stylesheet" href="./button-danger-tertiary.css" />
+  </head>
+  <body>
+    <ix-button variant="danger-tertiary"> Button </ix-button>
+    <ix-button disabled variant="danger-tertiary"> Button </ix-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### button-danger-tertiary.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
 ## Button group
 
 ### React Examples
@@ -1196,6 +1475,29 @@ import { IxButton } from '@siemens/ix-vue';
     <IxButton variant="subtle-secondary"> Button 4 </IxButton>
   </div>
 </template>
+```
+
+### HTML Examples
+
+#### button-group.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button group example</title>
+  </head>
+  <body>
+    <div class="ix-button-group">
+      <ix-button variant="subtle-secondary">Button 1</ix-button>
+      <ix-button>Button 2</ix-button>
+      <ix-button variant="subtle-secondary">Button 3</ix-button>
+      <ix-button variant="subtle-secondary">Button 4</ix-button>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Button with text and icon
@@ -1328,6 +1630,51 @@ import { IxButton } from '@siemens/ix-vue';
   <IxButton variant="subtle-primary" :icon="iconStar">Button</IxButton>
   <IxButton variant="tertiary" :icon="iconStar">Button</IxButton>
 </template>
+```
+
+#### button-text-icon.css
+```css
+body {
+  display: flex;
+}
+
+ix-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### button-text-icon.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button text icon example</title>
+    <link rel="stylesheet" href="./button-text-icon.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconStar, iconBulb } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconStar,
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <div>
+      <ix-button icon="star">Button</ix-button>
+      <ix-button icon="star" icon-right="bulb">Button</ix-button>
+      <ix-button icon-right="bulb">Button</ix-button>
+      <ix-button variant="subtle-primary" icon="star">Button</ix-button>
+      <ix-button variant="subtle-primary" icon="star">Button</ix-button>
+      <ix-button variant="tertiary" icon="star">Button</ix-button>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### button-text-icon.css
@@ -1698,6 +2045,81 @@ function load(value: string) {
     ></IxIconButton>
   </div>
 </template>
+```
+
+#### button-loading.css
+```css
+body {
+  display: flex;
+}
+
+ix-button,
+ix-icon-button {
+  margin: 0.25rem;
+}
+```
+
+### HTML Examples
+
+#### button-loading.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button loading example</title>
+    <link rel="stylesheet" href="./button-loading.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconStar } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconStar,
+      });
+    </script>
+  </head>
+  <body>
+    <script>
+      function toggle(obj) {
+        obj.loading = true;
+
+        setTimeout(() => {
+          obj.loading = false;
+        }, 2500);
+      }
+    </script>
+    <ix-button variant="subtle-primary" onclick="toggle(this)"> Button </ix-button>
+
+    <ix-button variant="subtle-primary" onclick="toggle(this)" icon="star">
+      Button
+    </ix-button>
+
+    <ix-button
+      variant="subtle-primary"
+      onclick="toggle(this)"
+      icon="star"
+      aria-label="Star"
+    ></ix-button>
+
+    <ix-icon-button
+      variant="subtle-primary"
+      onclick="toggle(this)"
+      icon="star"
+      aria-label="Toggle loading"
+    >
+    </ix-icon-button>
+
+    <ix-button variant="subtle-primary" loading> Button </ix-button>
+
+    <ix-icon-button
+      variant="subtle-primary"
+      loading
+      icon="star"
+      aria-label="Loading action"
+    ></ix-icon-button>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### button-loading.css

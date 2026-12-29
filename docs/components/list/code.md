@@ -155,6 +155,49 @@ addIcons({ iconProject });
 </template>
 ```
 
+### HTML Examples
+
+#### generic-list-variants.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconProject } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconProject,
+      });
+    </script>
+  </head>
+  <body style="display: flex; flex-direction: column; gap: 24px">
+    <ix-list divider item-gap="none" variant="ghost">
+      <ix-list-item icon="project" label="Item 1"> </ix-list-item>
+      <ix-list-item icon="project" label="Item 2"></ix-list-item>
+      <ix-list-item
+        icon="project"
+        label="Item 3"
+        divider="false"
+      ></ix-list-item>
+    </ix-list>
+    <ix-list variant="outline" item-gap="sm">
+      <ix-list-item icon="project" label="Item 1"> </ix-list-item>
+      <ix-list-item icon="project" label="Item 2"> </ix-list-item>
+      <ix-list-item icon="project" label="Item 3"> </ix-list-item>
+    </ix-list>
+    <ix-list variant="filled">
+      <ix-list-item icon="project" label="Item 1"></ix-list-item>
+      <ix-list-item icon="project" label="Item 2"></ix-list-item>
+      <ix-list-item icon="project" label="Item 3"></ix-list-item>
+    </ix-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Additional options
 
 ### React Examples
@@ -536,6 +579,101 @@ const selected = ref([false, false, false]);
 </template>
 ```
 
+### HTML Examples
+
+#### generic-list-additional-options.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconProject,
+        iconEditDocument,
+        iconTrashcan,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconProject,
+        iconEditDocument,
+        iconTrashcan,
+      });
+
+      document.querySelectorAll('ix-list-item').forEach((item) => {
+        item.addEventListener('selectedChange', (event) => {
+          item.selected = event.detail;
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <ix-list checkbox>
+      <ix-list-item
+        icon="project"
+        label="Item 1"
+        description="Some description 1"
+      >
+        <div slot="action">
+          <ix-icon-button
+            icon="edit-document"
+            variant="subtle-tertiary"
+            aria-label="Edit Item 1"
+          ></ix-icon-button>
+          <ix-icon-button
+            icon="trashcan"
+            variant="subtle-tertiary"
+            aria-label="Delete Item 1"
+          ></ix-icon-button>
+        </div>
+      </ix-list-item>
+
+      <ix-list-item-separator></ix-list-item-separator>
+
+      <ix-list-item
+        icon="project"
+        label="Item 2"
+        description="Some description 2"
+      >
+        <div slot="action">
+          <ix-icon-button
+            icon="edit-document"
+            variant="subtle-tertiary"
+            aria-label="Edit Item 2"
+          ></ix-icon-button>
+          <ix-icon-button
+            icon="trashcan"
+            variant="subtle-tertiary"
+            aria-label="Delete Item 2"
+          ></ix-icon-button>
+        </div>
+      </ix-list-item>
+      <ix-list-item
+        icon="project"
+        label="Item 3"
+        description="Some description 3"
+      >
+        <div slot="action">
+          <ix-icon-button
+            icon="edit-document"
+            variant="subtle-tertiary"
+            aria-label="Edit Item 3"
+          ></ix-icon-button>
+          <ix-icon-button
+            icon="trashcan"
+            variant="subtle-tertiary"
+            aria-label="Delete Item 3"
+          ></ix-icon-button>
+        </div>
+      </ix-list-item>
+    </ix-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Draggable
 
 ### React Examples
@@ -637,6 +775,35 @@ addIcons({ iconProject });
     <IxListItem icon="project" label="Item 3"></IxListItem>
   </IxList>
 </template>
+```
+
+### HTML Examples
+
+#### generic-list-draggable.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconProject } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconProject,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-list draggable>
+      <ix-list-item icon="project" label="Item 1"></ix-list-item>
+      <ix-list-item icon="project" label="Item 2"></ix-list-item>
+      <ix-list-item icon="project" label="Item 3"></ix-list-item>
+    </ix-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Action on hover
@@ -916,6 +1083,80 @@ addIcons({ iconEditDocument, iconProject, iconTrashcan });
     </IxListItem>
   </IxList>
 </template>
+```
+
+### HTML Examples
+
+#### generic-list-action-on-hover.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconProject,
+        iconEditDocument,
+        iconTrashcan,
+      } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconProject,
+        iconEditDocument,
+        iconTrashcan,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-list action-on-hover>
+      <ix-list-item icon="project" label="Item 1">
+        <div slot="action">
+          <ix-icon-button
+            icon="edit-document"
+            variant="subtle-tertiary"
+            aria-label="Edit Item 1"
+          ></ix-icon-button>
+          <ix-icon-button
+            icon="trashcan"
+            variant="subtle-tertiary"
+            aria-label="Delete Item 1"
+          ></ix-icon-button>
+        </div>
+      </ix-list-item>
+      <ix-list-item icon="project" label="Item 2">
+        <div slot="action">
+          <ix-icon-button
+            icon="edit-document"
+            variant="subtle-tertiary"
+            aria-label="Edit Item 2"
+          ></ix-icon-button>
+          <ix-icon-button
+            icon="trashcan"
+            variant="subtle-tertiary"
+            aria-label="Delete Item 2"
+          ></ix-icon-button>
+        </div>
+      </ix-list-item>
+      <ix-list-item icon="project" label="Item 3">
+        <div slot="action">
+          <ix-icon-button
+            icon="edit-document"
+            variant="subtle-tertiary"
+            aria-label="Edit Item 3"
+          ></ix-icon-button>
+          <ix-icon-button
+            icon="trashcan"
+            variant="subtle-tertiary"
+            aria-label="Delete Item 3"
+          ></ix-icon-button>
+        </div>
+      </ix-list-item>
+    </ix-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Custom content
@@ -1766,6 +2007,221 @@ addIcons({ iconAlarmBell, iconContextMenu });
 }
 ```
 
+### HTML Examples
+
+#### generic-list-custom-content.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List example</title>
+    <link rel="stylesheet" href="./generic-list-custom-content.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconAlarmBell, iconContextMenu } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconAlarmBell,
+        iconContextMenu,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-list action-slot-alignment="start">
+      <ix-list-item aria-label="Alarm: High temperature">
+        <div class="event-list-content">
+          <div class="event-list-status">
+            <ix-badge
+              type="dot"
+              variant="alarm"
+              role="img"
+              aria-label="Alarm"
+            ></ix-badge>
+            <ix-icon name="alarm-bell" aria-hidden="true"></ix-icon>
+          </div>
+          <div class="event-list-body">
+            <div class="event-list-details">
+              <div class="event-list-title">
+                <ix-badge type="label" label="Alarm" variant="alarm"></ix-badge>
+                <strong>High temperature</strong>
+              </div>
+              <strong>A1214-11241-101</strong>
+              <span class="event-list-location">
+                MyPlant - Cooling water circuit
+              </span>
+            </div>
+            <time class="event-list-timestamp" datetime="2026-05-13T08:50:21">
+              <span>2026-05-13</span>
+              <span>08:50:21</span>
+            </time>
+          </div>
+        </div>
+        <ix-icon-button
+          slot="action"
+          icon="context-menu"
+          variant="subtle-tertiary"
+          aria-label="Open menu for High temperature"
+        ></ix-icon-button>
+      </ix-list-item>
+
+      <ix-list-item aria-label="Warning: Low cooling water pressure">
+        <div class="event-list-content">
+          <div class="event-list-status">
+            <ix-badge
+              type="dot"
+              variant="warning"
+              role="img"
+              aria-label="Warning"
+            ></ix-badge>
+            <ix-icon name="alarm-bell" aria-hidden="true"></ix-icon>
+          </div>
+          <div class="event-list-body">
+            <div class="event-list-details">
+              <div class="event-list-title">
+                <ix-badge
+                  type="label"
+                  label="Warning"
+                  variant="warning"
+                ></ix-badge>
+                <strong>Low cooling water pressure</strong>
+              </div>
+              <strong>P4711-23012-042</strong>
+              <span class="event-list-location">
+                MyPlant - Pump station 2
+              </span>
+            </div>
+            <time class="event-list-timestamp" datetime="2026-05-13T08:42:03">
+              <span>2026-05-13</span>
+              <span>08:42:03</span>
+            </time>
+          </div>
+        </div>
+        <ix-icon-button
+          slot="action"
+          icon="context-menu"
+          variant="subtle-tertiary"
+          aria-label="Open menu for Low cooling water pressure"
+        ></ix-icon-button>
+      </ix-list-item>
+
+      <ix-list-item aria-label="Critical: Drive overload">
+        <div class="event-list-content">
+          <div class="event-list-status">
+            <ix-badge
+              type="dot"
+              variant="critical"
+              role="img"
+              aria-label="Critical"
+            ></ix-badge>
+            <ix-icon name="alarm-bell" aria-hidden="true"></ix-icon>
+          </div>
+          <div class="event-list-body">
+            <div class="event-list-details">
+              <div class="event-list-title">
+                <ix-badge
+                  type="label"
+                  label="Critical"
+                  variant="critical"
+                ></ix-badge>
+                <strong>Drive overload</strong>
+              </div>
+              <strong>M0815-55120-007</strong>
+              <span class="event-list-location">
+                MyPlant - Conveyor line 4
+              </span>
+            </div>
+            <time class="event-list-timestamp" datetime="2026-05-13T08:35:47">
+              <span>2026-05-13</span>
+              <span>08:35:47</span>
+            </time>
+          </div>
+        </div>
+        <ix-icon-button
+          slot="action"
+          icon="context-menu"
+          variant="subtle-tertiary"
+          aria-label="Open menu for Drive overload"
+        ></ix-icon-button>
+      </ix-list-item>
+    </ix-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### generic-list-custom-content.css
+```css
+.event-list-content {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+  padding-block: 0.25rem;
+}
+
+.event-list-status {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.25rem;
+  padding-top: 0.25rem;
+}
+
+.event-list-status ix-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.event-list-body {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.event-list-details {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.event-list-title {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.event-list-title strong,
+.event-list-location {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-list-location,
+.event-list-timestamp {
+  color: var(--theme-color-soft-text);
+}
+
+.event-list-timestamp {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+
+  span:first-of-type {
+    line-height: 1.25rem;
+  }
+}
+```
+
 ## User list
 ### React Examples
 
@@ -2523,6 +2979,211 @@ addIcons({ iconCheckbox, iconFolder, iconTrashcan });
 }
 ```
 
+### HTML Examples
+
+#### generic-list-users.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User list example</title>
+    <link rel="stylesheet" href="./generic-list-users.css" />
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import {
+        iconCheckbox,
+        iconFolder,
+        iconTrashcan,
+      } from '@siemens/ix-icons/icons';
+
+      addIcons({
+        iconCheckbox,
+        iconFolder,
+        iconTrashcan,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-list class="notification-list">
+      <ix-list-item aria-label="Notification: This is the first title">
+        <div slot="action" class="notification-item">
+          <ix-avatar aria-hidden="true"></ix-avatar>
+          <div class="notification-body">
+            <div class="notification-text">
+              <ix-typography format="body" text-color="soft">
+                <time>Just now</time>
+              </ix-typography>
+              <ix-typography format="body" bold>
+                This is the first title
+              </ix-typography>
+              <ix-typography format="body">
+                This is a description of the first item
+              </ix-typography>
+            </div>
+            <div class="notification-actions">
+              <ix-icon-button
+                icon="checkbox"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Mark first notification as read"
+              ></ix-icon-button>
+              <ix-icon-button
+                icon="folder"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Archive first notification"
+              ></ix-icon-button>
+              <ix-icon-button
+                icon="trashcan"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Delete first notification"
+              ></ix-icon-button>
+            </div>
+          </div>
+        </div>
+      </ix-list-item>
+
+      <ix-list-item aria-label="Notification: This is the second title">
+        <div slot="action" class="notification-item">
+          <ix-avatar aria-hidden="true"></ix-avatar>
+          <div class="notification-body">
+            <div class="notification-text">
+              <ix-typography format="body" text-color="soft">
+                <time>5 minutes ago</time>
+              </ix-typography>
+              <ix-typography format="body" bold>
+                This is the second title
+              </ix-typography>
+              <ix-typography format="body">
+                This is a description of the second item
+              </ix-typography>
+            </div>
+            <div class="notification-actions">
+              <ix-icon-button
+                icon="checkbox"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Mark second notification as read"
+              ></ix-icon-button>
+              <ix-icon-button
+                icon="folder"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Archive second notification"
+              ></ix-icon-button>
+              <ix-icon-button
+                icon="trashcan"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Delete second notification"
+              ></ix-icon-button>
+            </div>
+          </div>
+        </div>
+      </ix-list-item>
+
+      <ix-list-item aria-label="Notification: This is the third title">
+        <div slot="action" class="notification-item">
+          <ix-avatar aria-hidden="true"></ix-avatar>
+          <div class="notification-body">
+            <div class="notification-text">
+              <ix-typography format="body" text-color="soft">
+                <time>Yesterday</time>
+              </ix-typography>
+              <ix-typography format="body" bold>
+                This is the third title
+              </ix-typography>
+              <ix-typography format="body">
+                This is a description of the third item
+              </ix-typography>
+            </div>
+            <div class="notification-actions">
+              <ix-icon-button
+                icon="checkbox"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Mark third notification as read"
+              ></ix-icon-button>
+              <ix-icon-button
+                icon="folder"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Archive third notification"
+              ></ix-icon-button>
+              <ix-icon-button
+                icon="trashcan"
+                size="16"
+                variant="subtle-tertiary"
+                aria-label="Delete third notification"
+              ></ix-icon-button>
+            </div>
+          </div>
+        </div>
+      </ix-list-item>
+    </ix-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### generic-list-users.css
+```css
+.notification-list {
+  display: block;
+  width: 100%;
+  max-width: 24.375rem;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 22.375rem;
+  max-width: calc(100vw - 4rem);
+  margin-left: -0.5rem;
+  padding-block: 0.25rem;
+  box-sizing: border-box;
+}
+
+.notification-item ix-avatar {
+  flex: 0 0 2rem;
+  padding-top: 0.25rem;
+}
+
+.notification-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-right: 0.75rem;
+}
+
+.notification-text {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.notification-text ix-typography {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.notification-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+```
+
 ## Notification list
 ### React Examples
 
@@ -2956,6 +3617,131 @@ import { IxBadge, IxList, IxListItem, IxTypography } from '@siemens/ix-vue';
     </IxListItem>
   </IxList>
 </template>
+```
+
+#### generic-list-notification-icon.css
+```css
+.notification-icon-list {
+  display: block;
+  width: 100%;
+  max-width: 24.375rem;
+}
+
+.notification-icon-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex: 0 0 22.375rem;
+  width: 22.375rem;
+  max-width: calc(100vw - 4rem);
+  margin-right: -0.5rem;
+  padding-block: 0.25rem;
+  box-sizing: border-box;
+}
+
+.notification-icon-item ix-badge {
+  flex: 0 0 1.25rem;
+}
+
+.notification-icon-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  min-width: 0;
+  padding-right: 0.75rem;
+}
+
+.notification-icon-text ix-typography {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+```
+
+### HTML Examples
+
+#### generic-list-notification-icon.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon notification list example</title>
+    <link rel="stylesheet" href="./generic-list-notification-icon.css" />
+  </head>
+  <body>
+    <ix-list class="notification-icon-list">
+      <ix-list-item aria-label="Notification: This is the first title">
+        <div class="notification-icon-item">
+          <ix-badge
+            type="status-icon"
+            variant="info"
+            role="img"
+            aria-label="Information"
+          ></ix-badge>
+          <div class="notification-icon-text">
+            <ix-typography format="body" text-color="soft">
+              <time>Just now</time>
+            </ix-typography>
+            <ix-typography format="body" bold>
+              This is the first title
+            </ix-typography>
+            <ix-typography format="body">
+              This is a description of the first item
+            </ix-typography>
+          </div>
+        </div>
+      </ix-list-item>
+
+      <ix-list-item aria-label="Notification: This is the second title">
+        <div class="notification-icon-item">
+          <ix-badge
+            type="status-icon"
+            variant="info"
+            role="img"
+            aria-label="Information"
+          ></ix-badge>
+          <div class="notification-icon-text">
+            <ix-typography format="body" text-color="soft">
+              <time>5 minutes ago</time>
+            </ix-typography>
+            <ix-typography format="body" bold>
+              This is the second title
+            </ix-typography>
+            <ix-typography format="body">
+              This is a description of the second item
+            </ix-typography>
+          </div>
+        </div>
+      </ix-list-item>
+
+      <ix-list-item aria-label="Notification: This is the third title">
+        <div class="notification-icon-item">
+          <ix-badge
+            type="status-icon"
+            variant="info"
+            role="img"
+            aria-label="Information"
+          ></ix-badge>
+          <div class="notification-icon-text">
+            <ix-typography format="body" text-color="soft">
+              <time>Yesterday</time>
+            </ix-typography>
+            <ix-typography format="body" bold>
+              This is the third title
+            </ix-typography>
+            <ix-typography format="body">
+              This is a description of the third item
+            </ix-typography>
+          </div>
+        </div>
+      </ix-list-item>
+    </ix-list>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### generic-list-notification-icon.css

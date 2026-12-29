@@ -108,6 +108,37 @@ import { IxBreadcrumb, IxBreadcrumbItem } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### breadcrumb.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breadcrumb example</title>
+  </head>
+  <body>
+    <ix-breadcrumb>
+      <ix-breadcrumb-item
+        label="Item 1"
+        breadcrumb-key="item-1"
+      ></ix-breadcrumb-item>
+      <ix-breadcrumb-item
+        label="Item 2"
+        breadcrumb-key="item-2"
+      ></ix-breadcrumb-item>
+      <ix-breadcrumb-item
+        label="Item 3"
+        breadcrumb-key="item-3"
+      ></ix-breadcrumb-item>
+    </ix-breadcrumb>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Truncate
 
 ### React Examples
@@ -253,6 +284,45 @@ import { IxBreadcrumb, IxBreadcrumbItem } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### breadcrumb-truncate.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breadcrumb truncate example</title>
+  </head>
+  <body>
+    <ix-breadcrumb visible-item-count="3">
+      <ix-breadcrumb-item
+        label="Item 1"
+        breadcrumb-key="item-1"
+      ></ix-breadcrumb-item>
+      <ix-breadcrumb-item
+        label="Item 2"
+        breadcrumb-key="item-2"
+      ></ix-breadcrumb-item>
+      <ix-breadcrumb-item
+        label="Item 3"
+        breadcrumb-key="item-3"
+      ></ix-breadcrumb-item>
+      <ix-breadcrumb-item
+        label="Item 4"
+        breadcrumb-key="item-4"
+      ></ix-breadcrumb-item>
+      <ix-breadcrumb-item
+        label="Item 5"
+        breadcrumb-key="item-5"
+      ></ix-breadcrumb-item>
+    </ix-breadcrumb>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Lazy loaded next items
 
 ### React Examples
@@ -373,6 +443,44 @@ const nextItems = ref<{ breadcrumbKey: string; label: string }[]>([
     <IxBreadcrumbItem label="Item 3" breadcrumb-key="item-3"></IxBreadcrumbItem>
   </IxBreadcrumb>
 </template>
+```
+
+### HTML Examples
+
+#### breadcrumb-next-items.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breadcrumb next items example</title>
+  </head>
+  <body>
+    <ix-breadcrumb>
+      <ix-breadcrumb-item
+        label="Item 1"
+        breadcrumb-key="item-1"
+      ></ix-breadcrumb-item>
+      <ix-breadcrumb-item
+        label="Item 2"
+        breadcrumb-key="item-2"
+      ></ix-breadcrumb-item>
+      <ix-breadcrumb-item
+        label="Item 3"
+        breadcrumb-key="item-3"
+      ></ix-breadcrumb-item>
+    </ix-breadcrumb>
+
+    <script>
+      const instance = document.querySelector('ix-breadcrumb');
+      instance.nextItems = [
+        { label: 'Next Item 1', breadcrumbKey: 'next-item-1' },
+      ];
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-breadcrumb

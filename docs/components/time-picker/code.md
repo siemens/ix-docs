@@ -69,6 +69,24 @@ import { IxTimePicker } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### timepicker.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timepicker basic example</title>
+  </head>
+  <body>
+    <ix-time-picker></ix-time-picker>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Adjusted to Format
 
 ### React Examples
@@ -132,6 +150,25 @@ import { IxTimePicker } from '@siemens/ix-vue';
 <template>
   <IxTimePicker format="hh:mm:ss.SSS" time="01:01:01.100" />
 </template>
+```
+
+### HTML Examples
+
+#### timepicker-format-adjusted.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timepicker format adjusted example</title>
+  </head>
+  <body>
+    <ix-time-picker time="01:01:01.100" format="hh:mm:ss.SSS"></ix-time-picker>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Custom intervals
@@ -223,6 +260,31 @@ import { IxTimePicker } from '@siemens/ix-vue';
     :second-interval="10"
   />
 </template>
+```
+
+### HTML Examples
+
+#### timepicker-intervals.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timepicker intervals example</title>
+  </head>
+  <body>
+    <ix-time-picker
+      time="01:15:10 AM"
+      format="hh:mm:ss a"
+      hour-interval="2"
+      minute-interval="15"
+      second-interval="10"
+    ></ix-time-picker>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-time-picker

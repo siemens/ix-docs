@@ -334,6 +334,79 @@ import { IxCol, IxLayoutGrid, IxRow, IxTypography } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### grid.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid example</title>
+    <link rel="stylesheet" href="./grid.css" />
+  </head>
+  <body>
+    <div class="grid">
+      <ix-layout-grid>
+        <ix-row>
+          <ix-col><ix-typography format="display">1</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">2</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">3</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">4</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">5</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">6</ix-typography></ix-col>
+        </ix-row>
+      </ix-layout-grid>
+
+      <ix-layout-grid>
+        <ix-row>
+          <ix-col><ix-typography format="display">1</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">2</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">3</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">4</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">5</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">6</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">7</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">8</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">9</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">10</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">11</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">12</ix-typography></ix-col>
+        </ix-row>
+      </ix-layout-grid>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### grid.css
+```css
+.grid {
+  padding-top: 1rem;
+  padding-bottom: 0.25rem;
+  background-color: transparent;
+}
+
+.grid > ix-layout-grid {
+  margin-bottom: 1rem;
+}
+
+.grid > ix-layout-grid > ix-row > ix-col ix-typography {
+  display: flex;
+  padding: 0.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  align-self: stretch;
+  border: 1px solid var(--si-sys-color-border-3);
+  background: transparent;
+  border-radius: 3px;
+}
+```
+
 ## Size
 
 ### React Examples
@@ -624,6 +697,83 @@ import { IxCol, IxLayoutGrid, IxRow, IxTypography } from '@siemens/ix-vue';
     </IxLayoutGrid>
   </div>
 </template>
+```
+
+#### grid-size.css
+```css
+.grid {
+  padding-top: 1rem;
+  padding-bottom: 0.25rem;
+  background-color: transparent;
+}
+
+.grid > ix-layout-grid {
+  margin-bottom: 1rem;
+}
+
+.grid > ix-layout-grid > ix-row > ix-col ix-typography {
+  display: flex;
+  padding: 0.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  align-self: stretch;
+  border: 1px solid var(--si-sys-color-border-3);
+  background: transparent;
+  border-radius: 3px;
+}
+```
+
+### HTML Examples
+
+#### grid-size.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid size example</title>
+    <link rel="stylesheet" href="./grid-size.css" />
+  </head>
+  <body>
+    <div class="grid">
+      <h4>Column 6 takes up more space to a max of 12 columns total</h4>
+      <ix-layout-grid>
+        <ix-row>
+          <ix-col><ix-typography format="display">1</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">2</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">3</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">4</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">5</ix-typography></ix-col>
+          <ix-col size="6"
+            ><ix-typography format="display">6</ix-typography></ix-col
+          >
+        </ix-row>
+      </ix-layout-grid>
+
+      <h4>Stack columns on smaller screens</h4>
+      <ix-layout-grid>
+        <ix-row>
+          <ix-col size="12" size-md="3"
+            ><ix-typography format="display">1</ix-typography></ix-col
+          >
+          <ix-col size="12" size-md="3"
+            ><ix-typography format="display">2</ix-typography></ix-col
+          >
+          <ix-col size="12" size-md="3"
+            ><ix-typography format="display">3</ix-typography></ix-col
+          >
+          <ix-col size="12" size-md="3"
+            ><ix-typography format="display">4</ix-typography></ix-col
+          >
+        </ix-row>
+      </ix-layout-grid>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### grid-size.css
@@ -998,6 +1148,87 @@ import { IxCol, IxLayoutGrid, IxRow, IxTypography } from '@siemens/ix-vue';
     </IxLayoutGrid>
   </div>
 </template>
+```
+
+#### grid-padding.css
+```css
+.grid {
+  padding-top: 1rem;
+  padding-bottom: 0.25rem;
+  background-color: transparent;
+}
+
+.grid > ix-layout-grid {
+  margin-bottom: 1rem;
+}
+
+.grid > ix-layout-grid > ix-row > ix-col ix-typography {
+  display: flex;
+  padding: 0.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  align-self: stretch;
+  border: 1px solid var(--si-sys-color-border-3);
+  background: transparent;
+  border-radius: 3px;
+}
+```
+
+### HTML Examples
+
+#### grid-padding.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid padding example</title>
+    <link rel="stylesheet" href="./grid-padding.css" />
+  </head>
+  <body>
+    <div class="grid">
+      <h4>Grid with margin</h4>
+      <ix-layout-grid>
+        <ix-row>
+          <ix-col><ix-typography format="display">1</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">2</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">3</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">4</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">5</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">6</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">7</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">8</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">9</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">10</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">11</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">12</ix-typography></ix-col>
+        </ix-row>
+      </ix-layout-grid>
+
+      <h4>Grid without margin</h4>
+      <ix-layout-grid no-margin>
+        <ix-row>
+          <ix-col><ix-typography format="display">1</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">2</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">3</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">4</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">5</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">6</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">7</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">8</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">9</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">10</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">11</ix-typography></ix-col>
+          <ix-col><ix-typography format="display">12</ix-typography></ix-col>
+        </ix-row>
+      </ix-layout-grid>
+    </div>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 #### grid-padding.css

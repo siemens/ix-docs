@@ -63,6 +63,24 @@ import { IxKeyValue } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### key-value.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value example</title>
+  </head>
+  <body>
+    <ix-key-value label="Label" value="Value"></ix-key-value>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## With custom value
 
 ### React Examples
@@ -180,6 +198,39 @@ import { IxKeyValue } from '@siemens/ix-vue';
 }
 ```
 
+### HTML Examples
+
+#### key-value-with-custom-value.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value with custom value example</title>
+    <link rel="stylesheet" href="./key-value-with-custom-value.css" />
+  </head>
+  <body>
+    <ix-key-value label="Label">
+      <input
+        class="ix-form-control"
+        placeholder="Enter text here"
+        type="text"
+        slot="custom-value"
+      />
+    </ix-key-value>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
+#### key-value-with-custom-value.css
+```css
+.ix-form-control {
+  width: 100% !important;
+}
+```
+
 ## With icon
 
 ### React Examples
@@ -241,6 +292,31 @@ import { IxKeyValue } from '@siemens/ix-vue';
 <template>
   <IxKeyValue :icon="iconLocation" label="Label" value="Value"></IxKeyValue>
 </template>
+```
+
+### HTML Examples
+
+#### key-value-with-icon.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value with icon example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconLocation } from '@siemens/ix-icons/icons';
+      addIcons({
+        iconLocation,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-key-value icon="location" label="Label" value="Value"></ix-key-value>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## With label on left side
@@ -310,6 +386,28 @@ import { IxKeyValue } from '@siemens/ix-vue';
 <template>
   <IxKeyValue label="Label" label-position="left" value="Value"></IxKeyValue>
 </template>
+```
+
+### HTML Examples
+
+#### key-value-with-label-left.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key value with label left example</title>
+  </head>
+  <body>
+    <ix-key-value
+      label="Label"
+      label-position="left"
+      value="Value"
+    ></ix-key-value>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-key-value

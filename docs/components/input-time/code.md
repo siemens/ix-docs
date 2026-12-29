@@ -72,6 +72,25 @@ import { IxTimeInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### time-input.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time input basic example</title>
+  </head>
+  <body>
+    <ix-time-input></ix-time-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Label
 
 ### React Examples
@@ -158,6 +177,29 @@ import { IxTimeInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### time-input-label.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time input label example</title>
+  </head>
+  <body>
+    <ix-time-input
+      label="Time"
+      name="time"
+      helper-text="Some helper text"
+    ></ix-time-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Disabled
 
 ### React Examples
@@ -226,6 +268,25 @@ import { IxTimeInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### time-input-disabled.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time input disabled example</title>
+  </head>
+  <body>
+    <ix-time-input disabled></ix-time-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Readonly
 
 ### React Examples
@@ -292,6 +353,25 @@ import { IxTimeInput } from '@siemens/ix-vue';
 <template>
   <IxTimeInput read-only></IxTimeInput>
 </template>
+```
+
+### HTML Examples
+
+#### time-input-readonly.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time input readonly example</title>
+  </head>
+  <body>
+    <ix-time-input readonly></ix-time-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Validation
@@ -428,6 +508,50 @@ import { IxTimeInput } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### time-input-validation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time input validation example</title>
+  </head>
+  <style>
+    ix-time-input {
+      margin-bottom: 1rem;
+    }
+  </style>
+  <body>
+    <div>
+      <ix-time-input info-text="Info text" class="ix-info"></ix-time-input>
+    </div>
+
+    <div>
+      <ix-time-input
+        warning-text="Warning text"
+        class="ix-warning"
+      ></ix-time-input>
+    </div>
+
+    <div>
+      <ix-time-input valid-text="Valid text" class="ix-valid"></ix-time-input>
+    </div>
+
+    <div>
+      <ix-time-input
+        invalid-text="Invalid text"
+        class="ix-invalid"
+      ></ix-time-input>
+    </div>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Slots
 
 ### React Examples
@@ -512,6 +636,36 @@ import { IxTimeInput, IxIcon, IxTypography } from '@siemens/ix-vue';
     <IxTypography slot="end">Slot</IxTypography>
   </IxTimeInput>
 </template>
+```
+
+### HTML Examples
+
+#### time-input-with-slots.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time input with slots example</title>
+    <script type="module">
+      import { addIcons } from '@siemens/ix-icons';
+      import { iconBulb } from '@siemens/ix-icons/icons';
+
+      addIcons({
+        iconBulb,
+      });
+    </script>
+  </head>
+  <body>
+    <ix-time-input>
+      <ix-icon slot="start" name="bulb" size="16"></ix-icon>
+      <ix-typography slot="end">Slot</ix-typography>
+    </ix-time-input>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-time-input

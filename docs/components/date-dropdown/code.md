@@ -69,6 +69,24 @@ import { IxDateDropdown } from '@siemens/ix-vue';
 </template>
 ```
 
+### HTML Examples
+
+#### date-dropdown.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date dropdown example</title>
+  </head>
+  <body>
+    <ix-date-dropdown></ix-date-dropdown>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## With presets
 
 ### React Examples
@@ -344,6 +362,74 @@ const dateRangeOptions = [
 </template>
 ```
 
+### HTML Examples
+
+#### date-dropdown-presets.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date dropdown presets example</title>
+  </head>
+  <body>
+    <ix-date-dropdown
+      date-range-id="last-7"
+      format="yyyy/LL/dd"
+    ></ix-date-dropdown>
+
+    <script>
+      function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+
+        return `${year}/${month}/${day}`;
+      }
+
+      function getDateDaysAgo(numberOfDays) {
+        const date = new Date();
+        date.setDate(date.getDate() - numberOfDays);
+
+        return formatDate(date);
+      }
+
+      const today = formatDate(new Date());
+
+      document.querySelector('ix-date-dropdown').dateRangeOptions = [
+        { id: 'today', label: 'Today', from: today, to: today },
+        {
+          id: 'last-7',
+          label: 'Last 7 days',
+          from: getDateDaysAgo(6),
+          to: today,
+        },
+        {
+          id: 'last-30',
+          label: 'Last 30 days',
+          from: getDateDaysAgo(29),
+          to: today,
+        },
+        {
+          id: 'last-90',
+          label: 'Last 90 days',
+          from: getDateDaysAgo(89),
+          to: today,
+        },
+        {
+          id: 'last-365',
+          label: 'Last 365 days',
+          from: getDateDaysAgo(364),
+          to: today,
+        },
+      ];
+    </script>
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
+```
+
 ## Require confirmation
 
 By default, date dropdowns apply the range and close as soon as the range is complete. Set `requireConfirmation` to only apply the range when users click **Confirm**. **Cancel**, <kbd>Escape</kbd> or clicking outside discards the pending selection. Date dropdowns emit `dateRangeChange` for every pick and `dateSelect` only when they apply the range.
@@ -423,6 +509,29 @@ import { IxDateDropdown } from '@siemens/ix-vue';
     require-confirmation
   ></IxDateDropdown>
 </template>
+```
+
+### HTML Examples
+
+#### date-dropdown-require-confirmation.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date dropdown require confirmation example</title>
+  </head>
+  <body>
+    <ix-date-dropdown
+      from="2026/10/05"
+      to="2026/10/09"
+      require-confirmation
+    ></ix-date-dropdown>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## Display format
@@ -509,6 +618,29 @@ import { IxDateDropdown } from '@siemens/ix-vue';
     display-format="dd.LL.yy"
   ></IxDateDropdown>
 </template>
+```
+
+### HTML Examples
+
+#### date-dropdown-display-format.html
+```html
+<!DOCTYPE html>
+<html lang="en" data-ix-theme="community" data-ix-color-schema="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date dropdown display format example</title>
+  </head>
+  <body>
+    <ix-date-dropdown
+      from="2026/10/05"
+      to="2026/10/09"
+      display-format="dd.LL.yy"
+    ></ix-date-dropdown>
+
+    <script type="module" src="./init.js"></script>
+  </body>
+</html>
 ```
 
 ## API for ix-date-dropdown
