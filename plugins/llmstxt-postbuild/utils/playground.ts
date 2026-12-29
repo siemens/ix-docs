@@ -58,7 +58,7 @@ export function parseFilesMap(input: string): FilesMap {
     return {};
   }
 
-  const inner = filesObjectLiteral.slice(2, -2);
+  const inner = filesObjectLiteral.slice(2, -2).trimEnd();
   const map: FilesMap = {};
 
   const frameworkRegex = /(\w+)\s*:\s*\{([\s\S]*?)\}(?:,|$)/g;
