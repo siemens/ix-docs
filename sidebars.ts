@@ -760,7 +760,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       className: 'doc-sidebar-item-bold',
 
-      label: 'Date time',
+      label: 'Date and time',
       items: [
         createTabItem({
           id: 'components/date-dropdown/index',
