@@ -12,13 +12,15 @@ with design system and component library APIs.'
 
 ### Prerequisites
 
-- Node.js (20+ recommended)
+- Node.js (22+ recommended)
 - Create a free token at [https://my.siemens.com](https://my.siemens.com) with `llm` scope to get access to the
   `embeddings` API at [https://api.siemens.com/llm](https://api.siemens.com/llm).
   (Currently, Siemens access is required to request a token, but we are working on a configurable alternative for all users.)
 - IDE/agent/LLM setup of your choice, e.g. VS Code, GitHub Copilot, Claude Sonnet 4.5, OpenCode
 - Choose the npm package matching your web dev framework. Read the [version selection section](#version-selection) below for more details.
   > This guide shows only instructions for @siemens/ix-mcp. Adapt the commands to fit your technology stack.
+
+> **Warning:** Intel-based Mac computers are no longer supported.
 
 ### Project installation
 
@@ -70,7 +72,7 @@ After successful installation you need to initialize the MCP server and provide 
       > This may not work for every package manager or platform (e.g. Windows)
   - Commit the local configuration to share it (make sure it isn't ignored by `.gitignore`).
 
-4. **Restart your AI tools** (VS Code, OpenCode, Claude Code, Zed, etc.)
+4. **Restart your AI tools if needed** (VS Code, Claude Code, Zed, etc.)
    - Ensure the server is running and trust the MCP server, e.g., click the "Server" icon in the
      GitHub Copilot Chat panel in VS Code.
    - **For GitHub Copilot in VS Code**: Make sure you are in Agent Mode, not Chat Mode. Use models,
@@ -113,7 +115,7 @@ For this, you have two options:
 - **Copy the content**
   Copy the contents of the package’s `AGENTS.md` into one of the following files in
   your repo:
-  - `.github/instructions/ix.instructions.md`
+  - `.github/instructions/iX.instructions.md`
   - `AGENTS.md`
   - `.github/copilot-instructions.md`
 
@@ -131,7 +133,8 @@ you need to install the npm package related to your iX package.
 - For `@siemens/ix-vue` use `@siemens/ix-mcp-vue`
 
 In this guide, instructions are provided only for `@siemens/ix-mcp`. Replace it with your technology
-stack as needed.
+stack as needed. For Angular with iX 5.0.0, install `@siemens/ix-mcp-angular@ix5.0.0`
+and run `npx @siemens/ix-mcp-angular init`.
 
 We distribute an MCP server package `@siemens/ix-mcp` for every `@siemens/ix` version. The version of
 `@siemens/ix-mcp` must match your version of `@siemens/ix`. The version number of the MCP package
@@ -147,12 +150,14 @@ the latest version of the MCP package that matches your `@siemens/ix` version an
 handling in your `package.json`.
 
 ```json
-"dependencies": {
-    "@siemens/ix": "5.0.0",
+{
+  "dependencies": {
+    "@siemens/ix": "5.0.0"
   },
   "devDependencies": {
-    "@siemens/ix-mcp": "5.0.0-v.1.4.8",
+    "@siemens/ix-mcp": "5.0.0-v.1.4.8"
   }
+}
 ```
 
 New MCP package versions on the same `ix` version are incremented like `5.0.0-v.1.4.9`,
@@ -160,20 +165,21 @@ New MCP package versions on the same `ix` version are incremented like `5.0.0-v.
 
 ## Upgrading
 
-Simply install the package again with the updated version.
+Reinstall the matching npm tag to update the MCP server. If you upgrade the design system,
+use the tag for the new version.
 
 E.g., if you want to upgrade from iX V4 to V5:
 
 ```bash
 
 # in project
-npm install --save-dev --save-exact @siemens/ix-mcp@5.0.0
+npm install --save-dev --save-exact @siemens/ix-mcp@ix5.0.0
 
 # with yarn
-yarn add -D --exact @siemens/ix-mcp@5.0.0
+yarn add -D --exact @siemens/ix-mcp@ix5.0.0
 
 # global
-npm install -g --save-exact @siemens/ix-mcp@5.0.0
+npm install -g --save-exact @siemens/ix-mcp@ix5.0.0
 ```
 
 ## Logging
@@ -317,13 +323,15 @@ For repository-level configuration, create `opencode.json` in your project root:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "ix-mcp": {
-      "type": "local",
-      "command": ["npx", "-y", "@siemens/ix-mcp"],
-      "enabled": true
+    "servers": {
+      "ix-mcp": {
+        "type": "local",
+        "command": ["npx", "-y", "@siemens/ix-mcp"],
+        "codemode": false
+      }
     }
   },
-  "instructions": ["ix.instructions.md"]
+  "instructions": ["iX.instructions.md"]
 }
 ```
 
@@ -333,10 +341,12 @@ For global configuration, edit `~/.config/opencode/opencode.json`:
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "ix-mcp": {
-      "type": "local",
-      "command": ["npx", "-y", "@siemens/ix-mcp"],
-      "enabled": true
+    "servers": {
+      "ix-mcp": {
+        "type": "local",
+        "command": ["npx", "-y", "@siemens/ix-mcp"],
+        "codemode": false
+      }
     }
   }
 }
