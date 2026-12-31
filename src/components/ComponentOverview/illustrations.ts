@@ -42,6 +42,11 @@ export const CATEGORY_ILLUSTRATIONS: CategoryIllustrations = {
     sourceUrl:
       'https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Documentation-illustrations?node-id=5186-298&t=gkh6VNlJun96I6Ac-11',
   },
+  'Date and time': {
+    imagePath: '/figma/wEptRgAezDU1z80Cn3eZ0o_8261_16.png',
+    sourceUrl:
+      'https://www.figma.com/design/wEptRgAezDU1z80Cn3eZ0o/iX-Documentation-illustrations?node-id=8261-16&t=KBKT1XmVceBg7D80-4',
+  },
   'Buttons and actions': {
     imagePath: '/figma/wEptRgAezDU1z80Cn3eZ0o_5186_305.png',
     sourceUrl:

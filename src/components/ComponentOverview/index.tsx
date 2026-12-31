@@ -64,7 +64,15 @@ export function ComponentOverview() {
   return (
     <>
       <IxLayoutGrid style={{ marginBottom: '3rem' }} no-margin>
-        <IxRow style={{ gap: '0.5rem', justifyContent: 'center' }}>
+        <IxRow
+          style={{
+            gap: '0.5rem',
+            justifyContent: 'flex-start',
+            // Limit to 4 tiles per row: 4 × 10rem tile width + 3 × 0.5rem gap
+            maxWidth: '41.5rem',
+            marginInline: 'auto',
+          }}
+        >
           {categories.map((category) => (
             <CategoryButton
               key={category.anchorId}
